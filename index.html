@@ -392,7 +392,7 @@
             <div id="offline-saved-accounts-box" class="space-y-1"></div>
           </div>
           <span class="inline-block text-[9px] font-black text-amber-800 bg-amber-100/80 border border-amber-300 px-2.5 py-0.5 rounded-full tracking-wide">
-            Versi 2.3.29 • Penalaan Suara Guru Cikgu Kiko (Sifar Tindih, Prosodi Nafas Semula Jadi & Auto-Ducking Muzik)
+            Versi 2.3.30 • Pembaikan Simpanan & Penyegerakan Markah Mod Offline (Anti-Timpa Cache & Wi-Fi Lemah)
           </span>
         </div>
 
@@ -11032,10 +11032,15 @@ Klik pautan di bawah untuk cuba sekarang (percuma & daftar nama dalam 10 saat sa
         if (curScr === 'modules') incrementDailyQuestProgress('q_mod', 1);
         if (curScr === 'quiz' || curScr === 'anzan' || curScr === 'arena') incrementDailyQuestProgress('q_arena', 1);
       }
-      if (!isDeviceOnline || !db) {
+      if (!isDeviceOnline || !db || !fbUser) {
         currentPlayer.pendingCloudSync = true;
         currentPlayer.offlineDeltaPoints = (currentPlayer.offlineDeltaPoints || 0) + addPts;
         currentPlayer.offlineDeltaStars = (currentPlayer.offlineDeltaStars || 0) + addStars;
+        currentPlayer._lastAttemptedDeltaPts = 0;
+        currentPlayer._lastAttemptedDeltaStars = 0;
+      } else {
+        currentPlayer._lastAttemptedDeltaPts = addPts;
+        currentPlayer._lastAttemptedDeltaStars = addStars;
       }
       syncPlayerUI();
       savePlayerCloud();
@@ -11806,10 +11811,15 @@ Klik pautan di bawah untuk cuba sekarang (percuma & daftar nama dalam 10 saat sa
         const aPerm = String(a.accountId || '').startsWith('acc_') ? 1 : 0;
         const bPerm = String(b.accountId || '').startsWith('acc_') ? 1 : 0;
         if (bPerm !== aPerm) return bPerm - aPerm;
+        const aPend = a.pendingCloudSync ? 1 : 0;
+        const bPend = b.pendingCloudSync ? 1 : 0;
+        if (bPend !== aPend) return bPend - aPend;
+        const bPts = Number(b.totalPoints) || 0;
+        const aPts = Number(a.totalPoints) || 0;
+        if (bPts !== aPts) return bPts - aPts;
         const bAct = Number(b.lastActiveAt || b.updatedAt || 0);
         const aAct = Number(a.lastActiveAt || a.updatedAt || 0);
-        if (bAct !== aAct) return bAct - aAct;
-        return (Number(b.totalPoints) || 0) - (Number(a.totalPoints) || 0);
+        return bAct - aAct;
       })[0];
     }
 
@@ -11861,7 +11871,7 @@ Klik pautan di bawah untuk cuba sekarang (percuma & daftar nama dalam 10 saat sa
               }
             });
             if (cloudMatches.length > 0) {
-              found = pickMostActiveAccountRecord(cloudMatches);
+              found = pickMostActiveAccountRecord([...localMatches, ...cloudMatches]);
               persistLocalAccountsToStorage();
             }
           }
@@ -12761,8 +12771,14 @@ Klik pautan di bawah untuk cuba sekarang (percuma & daftar nama dalam 10 saat sa
               currentPlayer.todaySeconds = Math.max(Number(currentPlayer.todaySeconds) || 0, Number(r.todaySeconds) || 0);
             }
             currentPlayer.playSeconds = Math.max(Number(currentPlayer.playSeconds) || 0, Number(r.playSeconds) || 0);
-            if (Array.isArray(r.unlockedModules)) {
-              currentPlayer.unlockedModules = Array.from(new Set([...(currentPlayer.unlockedModules || [1, 2]), ...r.unlockedModules]));
+            if (r.modScores && typeof r.modScores === 'object') {
+              currentPlayer.modScores = currentPlayer.modScores || {};
+              Object.entries(r.modScores).forEach(([mk, mv]) => {
+                currentPlayer.modScores[mk] = Math.max(Number(currentPlayer.modScores[mk]) || 0, Number(mv) || 0);
+              });
+            }
+            if (!isAdminAccountRecord(currentPlayer)) {
+              evaluateAndUnlockNextModules(currentPlayer);
             }
             if (Array.isArray(r.ownedAvatarItems)) {
               currentPlayer.ownedAvatarItems = Array.from(new Set([...(currentPlayer.ownedAvatarItems || []), ...r.ownedAvatarItems]));
@@ -12876,12 +12892,18 @@ Klik pautan di bawah untuk cuba sekarang (percuma & daftar nama dalam 10 saat sa
         currentPlayer.pendingCloudSync = false;
         currentPlayer.offlineDeltaPoints = 0;
         currentPlayer.offlineDeltaStars = 0;
+        currentPlayer._lastAttemptedDeltaPts = 0;
+        currentPlayer._lastAttemptedDeltaStars = 0;
         inMemoryAccounts.set(docId, JSON.parse(JSON.stringify(currentPlayer)));
         persistLocalAccountsToStorage();
         updateNetworkStatusUI();
       } catch (err) {
         fbLastError = err?.code || 'write-error';
         currentPlayer.pendingCloudSync = true;
+        currentPlayer.offlineDeltaPoints = (currentPlayer.offlineDeltaPoints || 0) + (Number(currentPlayer._lastAttemptedDeltaPts) || 0);
+        currentPlayer.offlineDeltaStars = (currentPlayer.offlineDeltaStars || 0) + (Number(currentPlayer._lastAttemptedDeltaStars) || 0);
+        currentPlayer._lastAttemptedDeltaPts = 0;
+        currentPlayer._lastAttemptedDeltaStars = 0;
         inMemoryAccounts.set(docId, JSON.parse(JSON.stringify(currentPlayer)));
         persistLocalAccountsToStorage();
         updateNetworkStatusUI();
@@ -14277,8 +14299,20 @@ Klik pautan di bawah untuk cuba sekarang (percuma & daftar nama dalam 10 saat sa
               if (id && !isAdminAccountRecord(d) && docSnap.id !== ADMIN_ACCOUNT_ID) {
                 d.accountId = id;
                 d.key = id;
-                merged.set(id, d);
-                inMemoryAccounts.set(id, d);
+                const localRec = inMemoryAccounts.get(id);
+                if (localRec && (localRec.pendingCloudSync || (Number(localRec.totalPoints) || 0) > (Number(d.totalPoints) || 0))) {
+                  const combined = {
+                    ...d,
+                    ...localRec,
+                    totalPoints: Math.max(Number(localRec.totalPoints) || 0, Number(d.totalPoints) || 0),
+                    stars: Math.max(Number(localRec.stars) || 0, Number(d.stars) || 0)
+                  };
+                  merged.set(id, combined);
+                  inMemoryAccounts.set(id, combined);
+                } else {
+                  merged.set(id, d);
+                  inMemoryAccounts.set(id, d);
+                }
               }
             });
             persistLocalAccountsToStorage();

@@ -392,7 +392,7 @@
             <div id="offline-saved-accounts-box" class="space-y-1"></div>
           </div>
           <span class="inline-block text-[9px] font-black text-amber-800 bg-amber-100/80 border border-amber-300 px-2.5 py-0.5 rounded-full tracking-wide">
-            Versi 2.3.30 • Pembaikan Simpanan & Penyegerakan Markah Mod Offline (Anti-Timpa Cache & Wi-Fi Lemah)
+            Versi 2.3.31 • Naik Taraf Pedagogi Tunjuk Cara (Pecahan Puluh/Sa & Lencana Formula Kawan Kecil/Besar/Kombinasi)
           </span>
         </div>
 
@@ -943,12 +943,16 @@
 
             <!-- Banner Animasi Tunjuk Cara Step-by-Step (0 Markah & 0 Coin) -->
             <div id="mod-demo-steps-banner" class="hidden bg-gradient-to-r from-sky-50 via-indigo-50 to-amber-50 border-3 border-sky-400 rounded-2xl p-3 space-y-2 shadow-sm">
-              <div class="flex items-center justify-between gap-2">
-                <span id="mod-demo-step-badge" class="bg-sky-600 text-white text-[10px] font-black px-2.5 py-0.5 rounded-full">🎬 Tunjuk Cara Step-by-Step</span>
+              <div class="flex flex-wrap items-center justify-between gap-1.5">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span id="mod-demo-step-badge" class="bg-sky-600 text-white text-[10px] font-black px-2.5 py-0.5 rounded-full">🎬 Tunjuk Cara Step-by-Step</span>
+                  <span id="mod-demo-formula-badge" class="bg-amber-200 text-amber-950 border border-amber-400 text-[10px] font-black px-2.5 py-0.5 rounded-full">📐 Formula: Asas</span>
+                </div>
                 <span class="bg-rose-100 text-rose-800 border border-rose-300 text-[10px] font-black px-2 py-0.5 rounded-full">0 Markah • 0 Coin</span>
               </div>
               <div id="mod-demo-step-title" class="text-xs sm:text-sm font-black text-sky-950">Menyediakan animasi langkah demi langkah...</div>
-              <div id="mod-demo-step-detail" class="text-[11px] font-bold text-slate-700 leading-snug"></div>
+              <div id="mod-demo-step-detail" class="text-[11.5px] font-bold text-slate-800 leading-relaxed bg-white/85 border border-sky-200 rounded-xl p-2"></div>
+              <div id="mod-demo-hands-breakdown" class="grid grid-cols-2 gap-1.5 text-[10.5px] font-black"></div>
               <div class="flex flex-wrap items-center justify-between gap-2 pt-1.5 border-t border-sky-200">
                 <span id="mod-demo-lock-status" class="text-[10px] font-black text-amber-800">🔒 Pilihan jawapan dikunci sehingga tunjuk cara tamat...</span>
                 <div class="flex flex-wrap items-center gap-1">
@@ -8935,19 +8939,140 @@
         return steps;
       }
 
-      // Kes 4: Operasi Rantaian Tambah & Tolak (2 hingga 4 nombor, Jari atau Sempoa)
+      // Pembantu analisis pedagogi: mengenal pasti formula tepat (Terus, Kawan Kecil 5, Kawan Besar 10, atau Kawan Gabungan 10 & 5)
+      function analyzeSingleDigitOp(currDigit, d, isAdd, unitWord, toolName) {
+        if (d === 0) {
+          return {
+            formulaTag: '⚪ Tiada Perubahan (0)',
+            formulaShort: 'Tiada perubahan',
+            actionText: `Nilai ${unitWord} kekal ${currDigit}.`,
+            voiceText: `Nilai ${unitWord} kekal ${currDigit}.`
+          };
+        }
+        const remUpper = currDigit >= 5 ? 1 : 0; // 1 bermaksud ibu jari/manik 5 aktif
+        const remLower = currDigit % 5;          // bilangan jari/manik 1 aktif (0..4)
+
+        if (isAdd) {
+          // 1. Tambah Terus (baki jari/manik mencukupi tanpa tukar 5 atau 10)
+          const needUpper = d >= 5 ? 1 : 0;
+          const needLower = d % 5;
+          if (needUpper <= (1 - remUpper) && needLower <= (4 - remLower)) {
+            return {
+              formulaTag: `🟢 Tambah Terus (+${d})`,
+              formulaShort: `Tambah Terus (+${d})`,
+              actionText: isJariTrack
+                ? `Buka terus ${d} pada ${unitWord} (${currDigit} + ${d} = ${currDigit + d}).`
+                : `Gerakkan terus manik bernilai ${d} pada tiang ${unitWord} (${currDigit} + ${d} = ${currDigit + d}).`,
+              voiceText: `Guna Tambah Terus, tambah ${d} pada ${unitWord} menjadi ${currDigit + d}.`
+            };
+          }
+          // 2. Formula Kawan Kecil 5 (+d = +5 - kawan5) apabila hasil < 10 dan d <= 4
+          if (currDigit < 5 && d <= 4 && (currDigit + d) >= 5 && (currDigit + d) < 10) {
+            const k5 = 5 - d;
+            return {
+              formulaTag: `🟡 Formula Kawan Kecil 5 (+${d} = +5 − ${k5})`,
+              formulaShort: `Kawan Kecil 5 (+5, −${k5})`,
+              actionText: isJariTrack
+                ? `Jari bernilai 1 tidak cukup untuk +${d}. Guna <b>Kawan Kecil ${d} ialah ${k5}</b>: <b>Buka Ibu Jari (+5)</b> dan <b>lipat ${k5} jari (−${k5})</b> pada ${unitWord} → <b>${currDigit + d}</b>.`
+                : `Manik Bumi tidak cukup untuk +${d}. Guna <b>Kawan Kecil ${d} ialah ${k5}</b>: <b>Turunkan manik Syurga (+5)</b> dan <b>turunkan ${k5} manik Bumi (−${k5})</b> → <b>${currDigit + d}</b>.`,
+              voiceText: `Jari tidak cukup untuk tambah ${d}. Guna Formula Kawan Kecil Lima: tambah lima, tolak ${k5}, menjadi ${currDigit + d}.`
+            };
+          }
+          // 3. Kawan Gabungan / Kombinasi (+d = +10 − 5 + (d − 5)) apabila d >= 6 dan currDigit >= 5 tetapi remLower < (d - 5)
+          if (d >= 6 && currDigit >= 5 && (currDigit + d) >= 10 && remLower < (d - 5)) {
+            const extra = d - 5;
+            const k10 = 10 - d;
+            return {
+              formulaTag: `🟣 Formula Kombinasi 10 & 5 (+${d} = +10 − 5 + ${extra})`,
+              formulaShort: `Kombinasi (+10, −5, +${extra})`,
+              actionText: isJariTrack
+                ? `Ibu jari (+5) sudah terbuka! Guna <b>Formula Kombinasi +${d}</b> (Kawan Besar ${d} ialah ${k10}): <b>Tambah +10 di Tangan Kiri (Puluh)</b>, kemudian pada Tangan Kanan <b>lipat Ibu Jari (−5) dan buka ${extra} jari (+${extra})</b> → baki Sa <b>${(currDigit + d) % 10}</b>.`
+                : `Manik Syurga sudah turun! Guna <b>Formula Kombinasi +${d}</b>: <b>Tambah +10 pada tiang Puluh</b>, kemudian pada tiang Sa <b>naikkan manik Syurga (−5) dan naikkan ${extra} manik Bumi (+${extra})</b> → baki Sa <b>${(currDigit + d) % 10}</b>.`,
+              voiceText: `Guna Formula Kombinasi Sepuluh dan Lima untuk tambah ${d}: tambah sepuluh di puluh, tolak lima dan tambah ${extra} di sa.`
+            };
+          }
+          // 4. Formula Kawan Besar 10 (+d = +10 − kawan10)
+          const k10 = 10 - d;
+          return {
+            formulaTag: `🟠 Formula Kawan Besar 10 (+${d} = +10 − ${k10})`,
+            formulaShort: `Kawan Besar 10 (+10, −${k10})`,
+            actionText: isJariTrack
+              ? `Tidak cukup jari untuk +${d} pada ${unitWord}. Guna <b>Kawan Besar ${d} ialah ${k10}</b>: <b>Tambah +10 di Tangan Kiri (Puluh)</b> dan <b>tolak ${k10} pada Tangan Kanan (Sa)</b> → baki Sa <b>${(currDigit + d) % 10}</b>.`
+              : `Tidak cukup manik untuk +${d} pada ${unitWord}. Guna <b>Kawan Besar ${d} ialah ${k10}</b>: <b>Tambah +10 di tiang Puluh</b> dan <b>tolak ${k10} di tiang Sa</b> → baki Sa <b>${(currDigit + d) % 10}</b>.`,
+            voiceText: `Tidak cukup pada ${unitWord} untuk tambah ${d}. Guna Formula Kawan Besar Sepuluh: tambah sepuluh di puluh, dan tolak ${k10} di sa.`
+          };
+        } else {
+          // TOLAK (isAdd === false)
+          const needUpper = d >= 5 ? 1 : 0;
+          const needLower = d % 5;
+          // 1. Tolak Terus
+          if (needUpper <= remUpper && needLower <= remLower) {
+            return {
+              formulaTag: `🟢 Tolak Terus (−${d})`,
+              formulaShort: `Tolak Terus (−${d})`,
+              actionText: isJariTrack
+                ? `Lipat terus ${d} pada ${unitWord} (${currDigit} − ${d} = ${currDigit - d}).`
+                : `Jauhkan terus manik bernilai ${d} pada tiang ${unitWord} (${currDigit} − ${d} = ${currDigit - d}).`,
+              voiceText: `Guna Tolak Terus, tolak ${d} pada ${unitWord} menjadi ${currDigit - d}.`
+            };
+          }
+          // 2. Formula Kawan Kecil 5 (−d = −5 + kawan5) apabila currDigit >= 5, d <= 4, dan currDigit - d < 5
+          if (currDigit >= 5 && d <= 4 && currDigit >= d && (currDigit - d) < 5) {
+            const k5 = 5 - d;
+            return {
+              formulaTag: `🟡 Formula Kawan Kecil 5 (−${d} = −5 + ${k5})`,
+              formulaShort: `Kawan Kecil 5 (−5, +${k5})`,
+              actionText: isJariTrack
+                ? `Jari bernilai 1 tidak cukup untuk −${d}. Guna <b>Kawan Kecil ${d} ialah ${k5}</b>: <b>Lipat Ibu Jari (−5)</b> dan <b>buka ${k5} jari (+${k5})</b> pada ${unitWord} → <b>${currDigit - d}</b>.`
+                : `Manik Bumi tidak cukup untuk −${d}. Guna <b>Kawan Kecil ${d} ialah ${k5}</b>: <b>Naikkan manik Syurga (−5)</b> dan <b>naikkan ${k5} manik Bumi (+${k5})</b> → <b>${currDigit - d}</b>.`,
+              voiceText: `Jari tidak cukup untuk tolak ${d}. Guna Formula Kawan Kecil Lima: tolak lima, tambah ${k5}, menjadi ${currDigit - d}.`
+            };
+          }
+          // 3. Kawan Gabungan / Kombinasi (−d = −10 + 5 − (d − 5)) apabila d >= 6 dan currDigit < d dan currDigit < 5 dan remLower >= (d - 5)
+          if (d >= 6 && currDigit < d && currDigit < 5 && remLower >= (d - 5)) {
+            const extra = d - 5;
+            const k10 = 10 - d;
+            return {
+              formulaTag: `🟣 Formula Kombinasi 10 & 5 (−${d} = −10 + 5 − ${extra})`,
+              formulaShort: `Kombinasi (−10, +5, −${extra})`,
+              actionText: isJariTrack
+                ? `Guna <b>Formula Kombinasi −${d}</b> (Kawan Besar ${d} ialah ${k10}): <b>Tolak −10 di Tangan Kiri (Puluh)</b>, kemudian pada Tangan Kanan <b>buka Ibu Jari (+5) dan lipat ${extra} jari (−${extra})</b> → baki Sa <b>${(currDigit + 10 - d) % 10}</b>.`
+                : `Guna <b>Formula Kombinasi −${d}</b>: <b>Tolak −10 pada tiang Puluh</b>, kemudian pada tiang Sa <b>turunkan manik Syurga (+5) dan turunkan ${extra} manik Bumi (−${extra})</b> → baki Sa <b>${(currDigit + 10 - d) % 10}</b>.`,
+              voiceText: `Guna Formula Kombinasi Sepuluh dan Lima untuk tolak ${d}: tolak sepuluh di puluh, tambah lima dan tolak ${extra} di sa.`
+            };
+          }
+          // 4. Formula Kawan Besar 10 (−d = −10 + kawan10)
+          const k10 = 10 - d;
+          return {
+            formulaTag: `🟠 Formula Kawan Besar 10 (−${d} = −10 + ${k10})`,
+            formulaShort: `Kawan Besar 10 (−10, +${k10})`,
+            actionText: isJariTrack
+              ? `Tidak cukup jari untuk −${d} pada ${unitWord}. Guna <b>Kawan Besar ${d} ialah ${k10}</b>: <b>Tolak −10 di Tangan Kiri (Puluh)</b> dan <b>tambah +${k10} pada Tangan Kanan (Sa)</b> → baki Sa <b>${(currDigit + 10 - d) % 10}</b>.`
+              : `Tidak cukup manik untuk −${d} pada ${unitWord}. Guna <b>Kawan Besar ${d} ialah ${k10}</b>: <b>Tolak −10 di tiang Puluh</b> dan <b>tambah +${k10} di tiang Sa</b> → baki Sa <b>${(currDigit + 10 - d) % 10}</b>.`,
+            voiceText: `Tidak cukup pada ${unitWord} untuk tolak ${d}. Guna Formula Kawan Besar Sepuluh: tolak sepuluh di puluh, dan tambah ${k10} di sa.`
+          };
+        }
+      }
+
+      // Kes 4: Operasi Rantaian Tambah & Tolak (2 hingga 4 nombor, Jari atau Sempoa) dengan pecahan Puluh -> Sa & Formula Tepat
       const cleanTokens = exprPart.replace(/,/g, '').match(/[+-]?\s*\d+(?:\.\d+)?/g);
       if (cleanTokens && cleanTokens.length >= 2) {
         const nums = cleanTokens.map(tok => Number(tok.replace(/\s+/g, '')));
         let current = nums[0];
         const toolName = isJariTrack ? 'Jari Kira' : 'Sempoa';
+        const initLeft = Math.floor(Math.abs(current) / 10) * 10;
+        const initRight = Math.abs(current) % 10;
+
         steps.push({
           val: Math.max(0, Math.round(current)),
-          title: `Langkah 1: Bentukkan Nombor Pertama (${current}) pada ${toolName}`,
+          formulaTag: '1️⃣ Nilai Awal',
+          leftInfo: `🤚 Tangan Kiri (Puluh): ${initLeft}`,
+          rightInfo: `✋ Tangan Kanan (Sa): ${initRight}`,
+          title: `Mula: Bentukkan Nombor Pertama (${current}) pada ${toolName}`,
           detail: isJariTrack
-            ? `Buka jari untuk mewakili ${current} (Tangan Kiri = ${Math.floor(Math.abs(current) / 10) * 10}, Tangan Kanan = ${Math.abs(current) % 10}).`
-            : `Gerakkan manik Syurga (5) dan Bumi (1) pada ${toolName} untuk membentuk ${current}.`,
-          voice: `Langkah satu. Bentukkan nombor ${current}.`
+            ? `Buka jari untuk mewakili <b>${current}</b>: <b>Tangan Kiri (Puluh) = ${initLeft}</b> dan <b>Tangan Kanan (Sa) = ${initRight}</b>.`
+            : `Gerakkan manik Syurga (5) dan Bumi (1) pada ${toolName} untuk membentuk <b>${current}</b>.`,
+          voice: `Langkah satu. Bentukkan nombor ${current}. Tangan kiri ${initLeft}, tangan kanan ${initRight}.`
         });
 
         for (let i = 1; i < nums.length; i++) {
@@ -8956,35 +9081,79 @@
           const next = Number((prev + delta).toFixed(2));
           const absD = Math.abs(delta);
           const isAdd = delta >= 0;
-          const prevOnes = Math.abs(Math.trunc(prev)) % 10;
-          const dOnes = Math.abs(Math.trunc(delta)) % 10;
 
-          // Kenal pasti teknik Kawan Kecil 5 atau Kawan Besar 10 jika berkaitan
-          let formulaHint = '';
-          if (Number.isInteger(prev) && Number.isInteger(delta) && absD >= 1 && absD <= 9) {
-            if (isAdd && prevOnes < 5 && prevOnes + dOnes >= 5 && prevOnes + dOnes < 10) {
-              const k5 = 5 - dOnes;
-              formulaHint = ` (Formula Kawan Kecil 5: +5, -${k5})`;
-            } else if (!isAdd && prevOnes >= 5 && prevOnes - dOnes < 5 && prevOnes >= dOnes) {
-              const k5 = 5 - dOnes;
-              formulaHint = ` (Formula Kawan Kecil 5: -5, +${k5})`;
-            } else if (isAdd && prevOnes + dOnes >= 10) {
-              const k10 = 10 - dOnes;
-              formulaHint = ` (Formula Kawan Besar 10: +10, -${k10})`;
-            } else if (!isAdd && prevOnes < dOnes) {
-              const k10 = 10 - dOnes;
-              formulaHint = ` (Formula Kawan Besar 10: -10, +${k10})`;
-            }
+          // Jika nombor bulat 2-digit (10..99) dengan kedua-dua puluh & sa bukan sifar, pecahkan kepada 2 sub-langkah: Puluh dahulu, kemudian Sa!
+          if (Number.isInteger(prev) && Number.isInteger(delta) && prev >= 0 && next >= 0 && absD >= 11 && absD <= 99 && (absD % 10 !== 0)) {
+            const dTensDigit = Math.floor(absD / 10);
+            const dTensVal = dTensDigit * 10;
+            const dOnesDigit = absD % 10;
+            const prevTensDigit = Math.floor(prev / 10);
+            const afterTensVal = isAdd ? (prev + dTensVal) : (prev - dTensVal);
+
+            // Sub-langkah A: Kira nilai Puluh (Tangan Kiri) dahulu
+            const tensAnalysis = analyzeSingleDigitOp(prevTensDigit, dTensDigit, isAdd, 'Tangan Kiri (Puluh)', toolName);
+            steps.push({
+              val: afterTensVal,
+              formulaTag: `${tensAnalysis.formulaTag}`,
+              leftInfo: `🤚 Kiri (Puluh): ${prevTensDigit * 10} ${isAdd ? '+' : '−'} ${dTensVal} = ${Math.floor(afterTensVal / 10) * 10}`,
+              rightInfo: `✋ Kanan (Sa): Kekal ${afterTensVal % 10}`,
+              title: `Operasi ${i}: ${isAdd ? `Tambah ${absD}` : `Tolak ${absD}`} — Bahagian 1 (Puluh: ${isAdd ? '+' : '−'}${dTensVal}) → ${afterTensVal}`,
+              detail: `Pecahkan <b>${absD} = ${dTensVal} + ${dOnesDigit}</b>. Kira <b>Puluh (${isAdd ? '+' : '−'}${dTensVal})</b> dahulu: ${tensAnalysis.actionText} Nilai sementara menjadi <b>${afterTensVal}</b>.`,
+              voice: `Operasi ${i}, ${isAdd ? 'tambah' : 'tolak'} ${absD}. Pecahkan kepada ${dTensVal} dan ${dOnesDigit}. Kira puluh dahulu: ${tensAnalysis.voiceText} Nilai sementara menjadi ${afterTensVal}.`
+            });
+
+            // Sub-langkah B: Kira nilai Sa (Tangan Kanan) pula
+            const afterTensOnesDigit = afterTensVal % 10;
+            const onesAnalysis = analyzeSingleDigitOp(afterTensOnesDigit, dOnesDigit, isAdd, 'Tangan Kanan (Sa)', toolName);
+            steps.push({
+              val: next,
+              formulaTag: `${onesAnalysis.formulaTag}`,
+              leftInfo: `🤚 Kiri (Puluh): ${Math.floor(next / 10) * 10}`,
+              rightInfo: `✋ Kanan (Sa): ${afterTensOnesDigit} ${isAdd ? '+' : '−'} ${dOnesDigit} → ${next % 10}`,
+              title: `Operasi ${i}: ${isAdd ? `Tambah ${absD}` : `Tolak ${absD}`} — Bahagian 2 (Sa: ${isAdd ? '+' : '−'}${dOnesDigit}) → ${next}`,
+              detail: `Seterusnya kira <b>Sa (${isAdd ? '+' : '−'}${dOnesDigit})</b> daripada <b>${afterTensVal}</b>: ${onesAnalysis.actionText} Jumlah kini menjadi <b>${next}</b>.`,
+              voice: `Sekarang kira bahagian sa, ${isAdd ? 'tambah' : 'tolak'} ${dOnesDigit}. ${onesAnalysis.voiceText} Jumlah kini menjadi ${next}.`
+            });
+          } else if (Number.isInteger(prev) && Number.isInteger(delta) && prev >= 0 && next >= 0 && absD >= 10 && absD <= 90 && (absD % 10 === 0)) {
+            // Puluh tepat (cth: +20 atau -20)
+            const dTensDigit = Math.floor(absD / 10);
+            const prevTensDigit = Math.floor(prev / 10);
+            const tensAnalysis = analyzeSingleDigitOp(prevTensDigit, dTensDigit, isAdd, 'Tangan Kiri (Puluh)', toolName);
+            steps.push({
+              val: next,
+              formulaTag: `${tensAnalysis.formulaTag}`,
+              leftInfo: `🤚 Kiri (Puluh): ${prevTensDigit * 10} ${isAdd ? '+' : '−'} ${absD} = ${Math.floor(next / 10) * 10}`,
+              rightInfo: `✋ Kanan (Sa): Kekal ${next % 10}`,
+              title: `Operasi ${i}: ${isAdd ? `Tambah ${absD}` : `Tolak ${absD}`} (Puluh Sahaja) → ${next}`,
+              detail: `Nombor <b>${absD}</b> ialah puluh tepat, jadi ubah <b>Tangan Kiri (Puluh)</b> sahaja: ${tensAnalysis.actionText} Jumlah menjadi <b>${next}</b>.`,
+              voice: `Operasi ${i}, ${isAdd ? 'tambah' : 'tolak'} ${absD} pada bahagian puluh sahaja. ${tensAnalysis.voiceText} Jumlah menjadi ${next}.`
+            });
+          } else if (Number.isInteger(prev) && Number.isInteger(delta) && prev >= 0 && next >= 0 && absD >= 1 && absD <= 9) {
+            // Sa sahaja (1..9)
+            const prevOnesDigit = prev % 10;
+            const onesAnalysis = analyzeSingleDigitOp(prevOnesDigit, absD, isAdd, 'Tangan Kanan (Sa)', toolName);
+            steps.push({
+              val: next,
+              formulaTag: `${onesAnalysis.formulaTag}`,
+              leftInfo: `🤚 Kiri (Puluh): ${Math.floor(next / 10) * 10}`,
+              rightInfo: `✋ Kanan (Sa): ${prevOnesDigit} ${isAdd ? '+' : '−'} ${absD} → ${next % 10}`,
+              title: `Operasi ${i}: ${isAdd ? `Tambah ${absD}` : `Tolak ${absD}`} (Sa) → ${next}`,
+              detail: `Kira pada <b>Tangan Kanan (Sa)</b> daripada <b>${prev}</b>: ${onesAnalysis.actionText} Jumlah menjadi <b>${next}</b>.`,
+              voice: `Operasi ${i}, ${isAdd ? 'tambah' : 'tolak'} ${absD}. ${onesAnalysis.voiceText} Jumlah menjadi ${next}.`
+            });
+          } else {
+            steps.push({
+              val: Math.max(0, Math.round(next)),
+              formulaTag: isAdd ? `➕ Tambah ${absD}` : `➖ Tolak ${absD}`,
+              leftInfo: `🤚 Kiri (Puluh): ${Math.floor(Math.max(0, next) / 10) * 10}`,
+              rightInfo: `✋ Kanan (Sa): ${Math.max(0, next) % 10}`,
+              title: `Operasi ${i}: ${isAdd ? `Tambah ${absD}` : `Tolak ${absD}`} → ${next}`,
+              detail: next < 0
+                ? `Tolak ${absD} daripada ${prev} menghasilkan nombor negatif ${next}.`
+                : `${isAdd ? 'Tambahkan' : 'Tolakkan'} ${absD} pada ${toolName} daripada ${prev} menjadi ${next}.`,
+              voice: `Operasi ${i}. ${isAdd ? 'Tambah' : 'Tolak'} ${absD}, menjadi ${next}.`
+            });
           }
-
-          steps.push({
-            val: Math.max(0, Math.round(next)),
-            title: `Langkah ${i + 1}: ${isAdd ? `Tambah ${absD}` : `Tolak ${absD}`}${formulaHint} → ${next}`,
-            detail: next < 0
-              ? `Tolak ${absD} daripada ${prev} menghasilkan nombor negatif ${next}.`
-              : `${isAdd ? 'Tambahkan' : 'Tolakkan'} ${absD} pada ${toolName} daripada ${prev} menjadi ${next}.`,
-            voice: `Langkah ${i + 1}. ${isAdd ? 'Tambah' : 'Tolak'} ${absD}${formulaHint ? ', guna ' + formulaHint.replace(/[()]/g, '') : ''}, menjadi ${next}.`
-          });
           current = next;
         }
         return steps;
@@ -8993,6 +9162,7 @@
       // Sandaran umum jika bentuk soalan khas
       steps.push({
         val: Math.max(0, Math.round(ans)),
+        formulaTag: '💡 Penyelesaian',
         title: `Langkah Tunjuk Cara: Jawapan Akhir = ${q.answer}`,
         detail: `Perhatikan susunan nilai tempat pada ${isJariTrack ? 'Jari Kira' : 'Sempoa'} untuk mendapatkan ${q.answer}.`,
         voice: `Jawapan bagi soalan ini ialah ${q.answer}.`
@@ -9044,12 +9214,34 @@
       const isLastStep = idx === steps.length - 1;
 
       const stepBadge = document.getElementById('mod-demo-step-badge');
+      const formulaBadge = document.getElementById('mod-demo-formula-badge');
       const stepTitle = document.getElementById('mod-demo-step-title');
       const stepDetail = document.getElementById('mod-demo-step-detail');
+      const handsBox = document.getElementById('mod-demo-hands-breakdown');
 
       if (stepBadge) stepBadge.innerText = `🎬 Langkah ${idx + 1} / ${steps.length}`;
+      if (formulaBadge) {
+        if (st.formulaTag) {
+          formulaBadge.innerText = st.formulaTag;
+          formulaBadge.classList.remove('hidden');
+        } else {
+          formulaBadge.classList.add('hidden');
+        }
+      }
       if (stepTitle) stepTitle.innerText = st.title;
-      if (stepDetail) stepDetail.innerText = st.detail;
+      if (stepDetail) stepDetail.innerHTML = st.detail;
+      if (handsBox) {
+        if (st.leftInfo || st.rightInfo) {
+          handsBox.innerHTML = `
+            <div class="bg-emerald-50 border border-emerald-300 text-emerald-950 rounded-xl px-2.5 py-1.5 truncate">${st.leftInfo || ''}</div>
+            <div class="bg-sky-50 border border-sky-300 text-sky-950 rounded-xl px-2.5 py-1.5 truncate">${st.rightInfo || ''}</div>
+          `;
+          handsBox.classList.remove('hidden');
+        } else {
+          handsBox.classList.add('hidden');
+          handsBox.innerHTML = '';
+        }
+      }
 
       if (modDemoIsJariTrack) {
         playClick();

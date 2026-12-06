@@ -401,7 +401,7 @@
             <div id="offline-saved-accounts-box" class="space-y-1"></div>
           </div>
           <span class="inline-block text-[9px] font-black text-amber-800 bg-amber-100/80 border border-amber-300 px-2.5 py-0.5 rounded-full tracking-wide">
-            Versi 2.3.39 • Pembaikan Global Scope & Pemisahan Skrin Khusus Hab Semi-Anzan vs Akademi Master Anzan
+            Versi 2.3.40 • Fasa 7: Menu Utama 4-Zon Berpandu, Isyarat Bunyi Blip & Titik Langkah Semi-Anzan, serta Ganjaran Coin Bertingkat
           </span>
         </div>
 
@@ -692,109 +692,144 @@
         <div id="daily-quest-list" class="grid grid-cols-1 gap-1.5 text-[11px]"></div>
       </div>
 
-        <!-- Langkah 2: Alat Latihan Bebas (Simulator Jari & Abakus) -->
-        <div class="grid grid-cols-2 gap-3">
-          <button onclick="navTo('simulator')" class="bubbly-card bg-gradient-to-br from-emerald-400 to-teal-600 border-4 border-teal-800 p-3.5 text-left text-white flex flex-col justify-between min-h-[132px]">
-            <div class="flex items-center justify-between">
-              <div class="w-11 h-11 rounded-2xl bg-white/25 flex items-center justify-center text-2xl shadow-inner">🖐️</div>
-              <span class="bg-black/20 text-white text-[9px] font-black px-2 py-0.5 rounded-full">ALAT 1</span>
-            </div>
-            <div>
-              <div id="menu-title-simulator" class="text-sm sm:text-base font-bold leading-tight">Simulator Jari</div>
-              <div id="menu-sub-simulator" class="text-[10px] font-bold text-emerald-100 mt-0.5">Cuba kira 0 – 99</div>
-            </div>
-          </button>
-
-          <button onclick="navTo('abacus')" class="bubbly-card bg-gradient-to-br from-amber-400 to-orange-500 border-4 border-orange-800 p-3.5 text-left text-white flex flex-col justify-between min-h-[132px]">
-            <div class="flex items-center justify-between">
-              <div class="w-11 h-11 rounded-2xl bg-white/25 flex items-center justify-center text-2xl shadow-inner">🧮</div>
-              <span class="bg-black/20 text-white text-[9px] font-black px-2 py-0.5 rounded-full">ALAT 2</span>
-            </div>
-            <div>
-              <div id="menu-title-abacus" class="text-sm sm:text-base font-bold leading-tight">Abakus 4-Tiang</div>
-              <div id="menu-sub-abacus" class="text-[10px] font-bold text-amber-100 mt-0.5">Cuba manik 0 – 9,999</div>
-            </div>
-          </button>
-
-          <button onclick="navTo('reflex')" class="col-span-2 bubbly-card bg-gradient-to-r from-fuchsia-500 via-pink-500 to-rose-500 border-4 border-rose-900 p-3 text-left text-white flex items-center justify-between gap-3">
-            <div class="flex items-center gap-3 min-w-0">
-              <div class="w-11 h-11 rounded-2xl bg-white/25 flex items-center justify-center text-2xl shadow-inner flex-shrink-0">⚡</div>
-              <div class="min-w-0">
-                <div class="flex items-center gap-1.5">
-                  <span class="bg-amber-300 text-amber-950 text-[9px] font-black px-2 py-0.5 rounded-full">ALAT 3 • 30 SAAT</span>
-                </div>
-                <div class="text-sm sm:text-base font-bold leading-tight truncate mt-0.5">Latihan Refleks Kawan 5 & 10</div>
-                <div class="text-[10.5px] font-bold text-pink-100 truncate">Asah tindak balas pantas pasangan nombor (<0.8s)!</div>
-              </div>
-            </div>
-            <span class="bg-white/25 px-3 py-1.5 rounded-xl text-xs font-black flex-shrink-0">Mula →</span>
-          </button>
-
-          <button onclick="openSemiAnzanHubDirect()" class="col-span-2 bubbly-card bg-gradient-to-r from-amber-500 via-orange-500 to-rose-500 border-4 border-amber-950 p-3 text-left text-white flex items-center justify-between gap-3">
-            <div class="flex items-center gap-3 min-w-0">
-              <div class="w-11 h-11 rounded-2xl bg-white/25 flex items-center justify-center text-2xl shadow-inner flex-shrink-0">🌉</div>
-              <div class="min-w-0">
-                <div class="flex items-center gap-1.5">
-                  <span class="bg-white text-amber-950 text-[9px] font-black px-2 py-0.5 rounded-full">JAMBATAN MENTAL • 3 TANGGA</span>
-                </div>
-                <div class="text-sm sm:text-base font-bold leading-tight truncate mt-0.5">Pra-Anzan & Semi-Anzan + Bengkel Formula 5/10</div>
-                <div class="text-[10.5px] font-bold text-amber-100 truncate">Kilat Gaya • Bayang Minda • Semi-Anzan Hibrid • Formula 2-Langkah</div>
-              </div>
-            </div>
-            <span class="bg-white/25 px-3 py-1.5 rounded-xl text-xs font-black flex-shrink-0">Latih →</span>
-          </button>
-        </div>
-
-        <!-- Langkah 3: Arena Ujian & Cabaran Kilat -->
-        <div class="grid grid-cols-2 gap-3">
-          <button onclick="navTo('quiz')" class="bubbly-card bg-gradient-to-br from-purple-500 to-indigo-700 border-4 border-indigo-900 p-3.5 text-left text-white flex flex-col justify-between min-h-[132px]">
-            <div class="flex items-center justify-between">
-              <div class="w-11 h-11 rounded-2xl bg-white/25 flex items-center justify-center text-2xl shadow-inner">⚡</div>
-              <span class="bg-black/20 text-white text-[9px] font-black px-2 py-0.5 rounded-full">CABARAN</span>
-            </div>
-            <div>
-              <div id="menu-title-quiz" class="text-sm sm:text-base font-bold leading-tight">Cabaran Kilat</div>
-              <div id="menu-sub-quiz" class="text-[10px] font-bold text-purple-100 mt-0.5">Uji kepantasan rawak</div>
-            </div>
-          </button>
-
-          <button onclick="navTo('anzan')" class="bubbly-card bg-gradient-to-br from-rose-500 to-pink-600 border-4 border-rose-900 p-3.5 text-left text-white flex flex-col justify-between min-h-[132px]">
-            <div class="flex items-center justify-between">
-              <div class="w-11 h-11 rounded-2xl bg-white/25 flex items-center justify-center text-2xl shadow-inner">🧠</div>
-              <span class="bg-amber-300 text-amber-950 text-[9px] font-black px-2 py-0.5 rounded-full">PRO</span>
-            </div>
-            <div>
-              <div id="menu-title-anzan" class="text-sm sm:text-base font-bold leading-tight">Akademi Anzan</div>
-              <div id="menu-sub-anzan" class="text-[10px] font-bold text-pink-100 mt-0.5">Flash, Pecut & Suara</div>
-            </div>
-          </button>
-        </div>
-
-        <!-- Langkah 4: Arena Perlawanan Online Real-Time (3 Mod Submenu) -->
-        <button onclick="navTo('arena')" class="w-full bubbly-card bg-gradient-to-r from-violet-600 via-fuchsia-600 to-rose-600 border-4 border-purple-950 p-4 text-left text-white flex items-center justify-between gap-3 relative">
-          <div class="flex items-center gap-3 min-w-0">
-            <div class="w-14 h-14 rounded-2xl bg-white/25 flex items-center justify-center text-3xl shadow-inner flex-shrink-0">⚔️</div>
-            <div class="min-w-0">
-              <div class="flex flex-wrap items-center gap-1.5 mb-0.5">
-                <span class="bg-white/25 text-white text-[10px] font-black px-2 py-0.5 rounded-full">MULTIPLAYER LIVE</span>
-                <span class="bg-emerald-300 text-emerald-950 text-[10px] font-black px-2 py-0.5 rounded-full">🟢 4 MOD SERONOK</span>
-              </div>
-              <div data-i18n="arenaTitle" class="text-base sm:text-lg font-bold leading-tight">Arena Perlawanan Online</div>
-              <div data-i18n="arenaSub" class="text-[11px] font-bold text-fuchsia-100 mt-0.5">Kuiz Kilat • Lumba Maraton • Battle Royale Anzan • Lawan Pasukan</div>
-            </div>
+        <!-- ZON 1: MAKMAL ALAT KIRA INTERAKTIF (ASAS FIZIKAL) -->
+        <div class="space-y-2 pt-1">
+          <div class="flex items-center justify-between px-1">
+            <span class="text-[11px] font-black uppercase tracking-wider text-sky-900">📘 Zon 1: Makmal Alat Kira Interaktif</span>
+            <span class="text-[10px] font-extrabold text-sky-700">Asas Jari & Manik</span>
           </div>
-          <span class="text-xl font-black flex-shrink-0">▶️</span>
-        </button>
+          <div class="grid grid-cols-2 gap-3">
+            <button onclick="navTo('simulator')" class="bubbly-card bg-gradient-to-br from-emerald-400 to-teal-600 border-4 border-teal-800 p-3.5 text-left text-white flex flex-col justify-between min-h-[126px]">
+              <div class="flex items-center justify-between">
+                <div class="w-11 h-11 rounded-2xl bg-white/25 flex items-center justify-center text-2xl shadow-inner">🖐️</div>
+                <span class="bg-black/20 text-white text-[9px] font-black px-2 py-0.5 rounded-full">ALAT 1</span>
+              </div>
+              <div>
+                <div id="menu-title-simulator" class="text-sm sm:text-base font-bold leading-tight">Simulator Jari</div>
+                <div id="menu-sub-simulator" class="text-[10px] font-bold text-emerald-100 mt-0.5">Cuba kira 0 – 99</div>
+              </div>
+            </button>
+
+            <button onclick="navTo('abacus')" class="bubbly-card bg-gradient-to-br from-amber-400 to-orange-500 border-4 border-orange-800 p-3.5 text-left text-white flex flex-col justify-between min-h-[126px]">
+              <div class="flex items-center justify-between">
+                <div class="w-11 h-11 rounded-2xl bg-white/25 flex items-center justify-center text-2xl shadow-inner">🧮</div>
+                <span class="bg-black/20 text-white text-[9px] font-black px-2 py-0.5 rounded-full">ALAT 2</span>
+              </div>
+              <div>
+                <div id="menu-title-abacus" class="text-sm sm:text-base font-bold leading-tight">Abakus 4-Tiang</div>
+                <div id="menu-sub-abacus" class="text-[10px] font-bold text-amber-100 mt-0.5">Cuba manik 0 – 9,999</div>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <!-- ZON 2: JAMBATAN KEPANTASAN & BAYANGAN MINDA (PERALIHAN FIZIKAL -> MENTAL) -->
+        <div class="space-y-2 pt-1">
+          <div class="flex items-center justify-between px-1">
+            <span class="text-[11px] font-black uppercase tracking-wider text-amber-950">🌉 Zon 2: Jambatan Kepantasan & Bayangan Minda</span>
+            <span class="text-[10px] font-extrabold text-amber-800">Peralihan Mental</span>
+          </div>
+          <div class="grid grid-cols-1 gap-2.5">
+            <button onclick="navTo('reflex')" class="bubbly-card bg-gradient-to-r from-fuchsia-500 via-pink-500 to-rose-500 border-4 border-rose-900 p-3 text-left text-white flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-11 h-11 rounded-2xl bg-white/25 flex items-center justify-center text-2xl shadow-inner flex-shrink-0">⚡</div>
+                <div class="min-w-0">
+                  <div class="flex items-center gap-1.5">
+                    <span class="bg-amber-300 text-amber-950 text-[9px] font-black px-2 py-0.5 rounded-full">REFLEKS • 30 SAAT</span>
+                  </div>
+                  <div class="text-sm sm:text-base font-bold leading-tight truncate mt-0.5">Latihan Refleks Kawan 5 & 10</div>
+                  <div class="text-[10.5px] font-bold text-pink-100 truncate">Asah tindak balas pantas pasangan nombor (&lt;0.8s)!</div>
+                </div>
+              </div>
+              <span class="bg-white/25 px-3 py-1.5 rounded-xl text-xs font-black flex-shrink-0">Mula →</span>
+            </button>
+
+            <button onclick="openSemiAnzanHubDirect('semi')" class="bubbly-card bg-gradient-to-r from-amber-500 via-orange-500 to-rose-500 border-4 border-amber-950 p-3 text-left text-white flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-11 h-11 rounded-2xl bg-white/25 flex items-center justify-center text-2xl shadow-inner flex-shrink-0">🌉</div>
+                <div class="min-w-0">
+                  <div class="flex items-center gap-1.5">
+                    <span class="bg-white text-amber-950 text-[9px] font-black px-2 py-0.5 rounded-full">SKRIN KHAS • 2 MOD</span>
+                  </div>
+                  <div class="text-sm sm:text-base font-bold leading-tight truncate mt-0.5">Hab Pra-Anzan & Semi-Anzan + Formula 5/10</div>
+                  <div class="text-[10.5px] font-bold text-amber-100 truncate">3 Tangga Bayangan Minda • Bengkel Sentuhan Formula</div>
+                </div>
+              </div>
+              <span class="bg-white/25 px-3 py-1.5 rounded-xl text-xs font-black flex-shrink-0">Latih →</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- ZON 3: CABARAN MENTAL PENUH & PERTANDINGAN -->
+        <div class="space-y-2 pt-1">
+          <div class="flex items-center justify-between px-1">
+            <span class="text-[11px] font-black uppercase tracking-wider text-indigo-950">🚀 Zon 3: Cabaran Mental Penuh & Pertandingan</span>
+            <span class="text-[10px] font-extrabold text-indigo-700">Tahap Juara</span>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <button onclick="navTo('anzan')" class="bubbly-card bg-gradient-to-br from-rose-500 to-pink-600 border-4 border-rose-900 p-3.5 text-left text-white flex flex-col justify-between min-h-[126px]">
+              <div class="flex items-center justify-between">
+                <div class="w-11 h-11 rounded-2xl bg-white/25 flex items-center justify-center text-2xl shadow-inner">🧠</div>
+                <span class="bg-amber-300 text-amber-950 text-[9px] font-black px-2 py-0.5 rounded-full">MASTER</span>
+              </div>
+              <div>
+                <div id="menu-title-anzan" class="text-sm sm:text-base font-bold leading-tight">Akademi Anzan</div>
+                <div id="menu-sub-anzan" class="text-[10px] font-bold text-pink-100 mt-0.5">Flash, Pecut & Suara</div>
+              </div>
+            </button>
+
+            <button onclick="navTo('quiz')" class="bubbly-card bg-gradient-to-br from-purple-500 to-indigo-700 border-4 border-indigo-900 p-3.5 text-left text-white flex flex-col justify-between min-h-[126px]">
+              <div class="flex items-center justify-between">
+                <div class="w-11 h-11 rounded-2xl bg-white/25 flex items-center justify-center text-2xl shadow-inner">⚡</div>
+                <span class="bg-black/20 text-white text-[9px] font-black px-2 py-0.5 rounded-full">60 SAAT</span>
+              </div>
+              <div>
+                <div id="menu-title-quiz" class="text-sm sm:text-base font-bold leading-tight">Cabaran Kilat</div>
+                <div id="menu-sub-quiz" class="text-[10px] font-bold text-purple-100 mt-0.5">Uji kepantasan rawak</div>
+              </div>
+            </button>
+
+            <button onclick="navTo('arena')" class="col-span-2 bubbly-card bg-gradient-to-r from-violet-600 via-fuchsia-600 to-rose-600 border-4 border-purple-950 p-3.5 text-left text-white flex items-center justify-between gap-3 relative">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-12 h-12 rounded-2xl bg-white/25 flex items-center justify-center text-2xl shadow-inner flex-shrink-0">⚔️</div>
+                <div class="min-w-0">
+                  <div class="flex flex-wrap items-center gap-1.5 mb-0.5">
+                    <span class="bg-white/25 text-white text-[9.5px] font-black px-2 py-0.5 rounded-full">MULTIPLAYER LIVE</span>
+                    <span class="bg-emerald-300 text-emerald-950 text-[9.5px] font-black px-2 py-0.5 rounded-full">🟢 4 MOD SERONOK</span>
+                  </div>
+                  <div data-i18n="arenaTitle" class="text-sm sm:text-base font-bold leading-tight">Arena Perlawanan Online</div>
+                  <div data-i18n="arenaSub" class="text-[10.5px] font-bold text-fuchsia-100 mt-0.5">Kuiz Kilat • Lumba Maraton • Battle Royale Anzan • Lawan Pasukan</div>
+                </div>
+              </div>
+              <span class="text-lg font-black flex-shrink-0">▶️</span>
+            </button>
+          </div>
+        </div>
       </div>
 
-      <!-- Bar Pintasan Bawah -->
+      <!-- ZON 4: GANJARAN, SIJIL & REKOD KELAS -->
+      <div class="space-y-2 pt-1">
+        <div class="flex items-center justify-between px-1">
+          <span class="text-[11px] font-black uppercase tracking-wider text-amber-900">🏅 Zon 4: Ganjaran, Sijil & Rekod Kelas</span>
+          <span class="text-[10px] font-extrabold text-amber-700">Motivasi & Pencapaian</span>
+        </div>
+        <div class="grid grid-cols-3 gap-2">
+          <button type="button" onclick="openAchievementCertificateModal()" class="bubbly-btn bg-gradient-to-b from-amber-100 to-yellow-200 border-3 border-amber-500 p-2.5 flex flex-col items-center justify-center gap-1 text-[11px] font-black text-amber-950 text-center">
+            <span class="text-lg">🎓</span>
+            <span>Sijil PNG</span>
+          </button>
+          <button id="btn-bottom-studio" data-i18n="bottomStudio" onclick="navTo('rewards')" class="bubbly-btn bg-white border-3 border-amber-400 p-2.5 flex flex-col items-center justify-center gap-1 text-[11px] font-black text-amber-900 text-center">
+            <span class="text-lg">🛍️</span>
+            <span>Kedai Avatar</span>
+          </button>
+          <button id="btn-bottom-scoreboard" data-i18n="bottomScore" onclick="navTo('scoreboard')" class="bubbly-btn bg-white border-3 border-indigo-400 p-2.5 flex flex-col items-center justify-center gap-1 text-[11px] font-black text-indigo-900 text-center">
+            <span class="text-lg">🏆</span>
+            <span>Papan Skor</span>
+          </button>
+        </div>
+      </div>
+
       <div class="grid grid-cols-2 gap-3">
-        <button id="btn-bottom-studio" data-i18n="bottomStudio" onclick="navTo('rewards')" class="bubbly-btn bg-white border-3 border-amber-400 p-3 flex items-center justify-center gap-2 text-xs font-black text-amber-900">
-          <span>🛍️</span> Kedai & Studio Avatar
-        </button>
-        <button id="btn-bottom-scoreboard" data-i18n="bottomScore" onclick="navTo('scoreboard')" class="bubbly-btn bg-white border-3 border-indigo-400 p-3 flex items-center justify-center gap-2 text-xs font-black text-indigo-900">
-          <span>🏆</span> Papan Skor Online
-        </button>
         <button id="btn-home-admin-panel" onclick="openAdminPanelWithAlerts()" class="hidden relative col-span-2 bubbly-btn bg-gradient-to-r from-rose-600 to-red-700 border-3 border-rose-950 p-3.5 flex items-center justify-center gap-2 text-xs font-black text-white">
           <span>🛡️</span>
           <span>Buka Panel Admin (Urus Akaun Pelajar & Aduan)</span>
@@ -1428,19 +1463,25 @@
           </div>
           <div>
             <label class="block text-[10px] font-black text-sky-950 mb-0.5">📊 Tahap</label>
-            <select id="semi-anzan-level" class="w-full text-xs font-black bg-white border-2 border-sky-300 rounded-xl px-2 py-1.5">
+            <select id="semi-anzan-level" onchange="updateSemiAnzanRewardPreview()" class="w-full text-xs font-black bg-white border-2 border-sky-300 rounded-xl px-2 py-1.5">
               <option value="basic" selected>Asas (1-9)</option>
               <option value="tens">Puluh (10-99)</option>
             </select>
           </div>
           <div>
             <label class="block text-[10px] font-black text-sky-950 mb-0.5">⏱️ Kelajuan</label>
-            <select id="semi-anzan-speed" class="w-full text-xs font-black bg-white border-2 border-sky-300 rounded-xl px-2 py-1.5">
+            <select id="semi-anzan-speed" onchange="updateSemiAnzanRewardPreview()" class="w-full text-xs font-black bg-white border-2 border-sky-300 rounded-xl px-2 py-1.5">
               <option value="2000">🐢 Pemula (2.0s)</option>
               <option value="1200" selected>🐇 Sederhana (1.2s)</option>
               <option value="650">⚡ Juara (0.65s)</option>
             </select>
           </div>
+        </div>
+
+        <!-- Bar Ganjaran Dinamik & Siri Tepat (Streak) -->
+        <div class="flex flex-wrap items-center justify-between gap-1.5 bg-amber-50 border border-amber-300 rounded-xl px-3 py-1.5 text-[11px] font-black text-amber-950">
+          <span id="semi-anzan-reward-preview">🏆 Ganjaran: +10 Pts • 0 Coin (3 Siri Tepat = +1 Coin)</span>
+          <span id="semi-anzan-streak-pill" class="text-[10px] bg-amber-200 text-amber-950 px-2 py-0.5 rounded-full">🔥 Siri: 0</span>
         </div>
 
         <!-- Pentas Visual Pra-Anzan / Semi-Anzan -->
@@ -1453,6 +1494,8 @@
               🏅 Rekod Mental: 0 Tepat
             </div>
           </div>
+          <!-- Penunjuk Titik Langkah Visual (● ○ ○) Supaya Murid Tahu Nombor Bertukar -->
+          <div id="semi-anzan-step-dots" class="hidden flex items-center justify-center gap-2 py-0.5"></div>
           <div id="semi-anzan-visual-box" class="w-full flex items-center justify-center py-2">
             <div class="text-xs font-bold text-amber-200 px-3">
               Tekan <b>"🚀 Mula Latihan Semi-Anzan"</b>! Rajah jari/manik akan dipaparkan 1.2 saat sebelum hilang untuk diuji dalam minda.
@@ -1469,7 +1512,7 @@
         <form id="semi-anzan-answer-form" onsubmit="submitSemiAnzanAnswer(event)" class="hidden space-y-2 pt-1">
           <div class="flex items-center justify-between gap-2">
             <label class="text-xs font-black text-slate-700">Berapa nilai akhir dalam bayangan anda?</label>
-            <span class="text-[10.5px] font-black bg-emerald-100 text-emerald-900 border border-emerald-300 px-2.5 py-0.5 rounded-full">+2 Coin & +15 Markah</span>
+            <span id="semi-anzan-form-reward-tag" class="text-[10.5px] font-black bg-emerald-100 text-emerald-900 border border-emerald-300 px-2.5 py-0.5 rounded-full">+10 Markah</span>
           </div>
           <div class="flex gap-2">
             <input id="semi-anzan-user-input" type="number" required placeholder="Taip jawapan..." class="flex-1 px-4 py-3 rounded-2xl border-2 border-amber-400 font-black text-lg text-center bg-amber-50 focus:outline-none" />
@@ -23881,6 +23924,290 @@ ${hostName} menjemput anda berlawan ${rawModeName} sekarang!
         syncSemiAnzanMasteryUI();
       };
     }
+
+    /* =========================================================================
+       FASA 7 (v2.3.40): ISYARAT BUNYI BLIP SEMI-ANZAN, TITIK LANGKAH & GANJARAN BERTINGKAT
+       ========================================================================= */
+    let prevSemiAnzanAnswer = null;
+    let semiAnzanConsecutiveStreak = 0;
+    let semiAnzanAudioCtx = null;
+
+    function playSemiAnzanBlip(kind = 'add') {
+      try {
+        const soundBtn = document.querySelector('.btn-sound-toggle');
+        if (soundBtn && soundBtn.innerText.includes('Off')) return;
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        if (!semiAnzanAudioCtx) semiAnzanAudioCtx = new AudioCtx();
+        if (semiAnzanAudioCtx.state === 'suspended') semiAnzanAudioCtx.resume();
+
+        const now = semiAnzanAudioCtx.currentTime;
+        const osc = semiAnzanAudioCtx.createOscillator();
+        const gain = semiAnzanAudioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(semiAnzanAudioCtx.destination);
+
+        if (kind === 'sub') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(520, now);
+          osc.frequency.exponentialRampToValueAtTime(340, now + 0.085);
+        } else if (kind === 'hide') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(780, now);
+          osc.frequency.exponentialRampToValueAtTime(420, now + 0.06);
+        } else {
+          // 'add' or step cue
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(560, now);
+          osc.frequency.exponentialRampToValueAtTime(760, now + 0.085);
+        }
+
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.exponentialRampToValueAtTime(0.16, now + 0.012);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.095);
+        osc.start(now);
+        osc.stop(now + 0.1);
+      } catch (e) {}
+    }
+
+    function renderSemiAnzanStepDots(activeIdx, totalSteps) {
+      const dotsEl = document.getElementById('semi-anzan-step-dots');
+      if (!dotsEl) return;
+      if (!totalSteps || totalSteps <= 0) {
+        dotsEl.classList.add('hidden');
+        dotsEl.innerHTML = '';
+        return;
+      }
+      dotsEl.classList.remove('hidden');
+      let htmlDots = '';
+      for (let i = 1; i <= totalSteps; i++) {
+        const isCurrent = i === activeIdx;
+        const isDone = i < activeIdx;
+        htmlDots += `<span class="inline-flex items-center justify-center w-6 h-6 rounded-full text-[11px] font-black transition-all ${
+          isCurrent
+            ? 'bg-amber-400 text-amber-950 scale-110 ring-2 ring-white'
+            : (isDone ? 'bg-emerald-500 text-white' : 'bg-white/20 text-white/60')
+        }">${i}</span>`;
+      }
+      dotsEl.innerHTML = htmlDots;
+    }
+
+    function computeSemiAnzanRewards() {
+      const lvl = document.getElementById('semi-anzan-level')?.value || 'basic';
+      const speedMs = parseInt(document.getElementById('semi-anzan-speed')?.value || '1200', 10) || 1200;
+      const isTens = lvl === 'tens';
+      const isChamp = speedMs <= 700;
+
+      if (activeSemiAnzanStep === 1) {
+        if (isTens || isChamp) return { pts: 15, coins: 1 };
+        return { pts: 10, coins: 0 };
+      }
+      if (activeSemiAnzanStep === 2) {
+        if (isTens || isChamp) return { pts: 20, coins: 2 };
+        return { pts: 15, coins: 1 };
+      }
+      // Tangga 3: Semi-Anzan Hibrid
+      if (isTens && isChamp) return { pts: 30, coins: 3 };
+      if (isTens || isChamp) return { pts: 25, coins: 2 };
+      return { pts: 20, coins: 2 };
+    }
+
+    window.updateSemiAnzanRewardPreview = function() {
+      const rew = computeSemiAnzanRewards();
+      const prevEl = document.getElementById('semi-anzan-reward-preview');
+      const formTag = document.getElementById('semi-anzan-form-reward-tag');
+      if (prevEl) {
+        prevEl.innerText = rew.coins > 0
+          ? `🏆 Ganjaran: +${rew.pts} Pts • +${rew.coins} Coin`
+          : `🏆 Ganjaran: +${rew.pts} Pts • 0 Coin (3 Siri Tepat = +1 Coin)`;
+      }
+      if (formTag) {
+        formTag.innerText = rew.coins > 0
+          ? `+${rew.coins} Coin & +${rew.pts} Markah`
+          : `+${rew.pts} Markah (3 Siri = +1 Coin)`;
+      }
+    };
+
+    const _origSelectSemiStep_v40 = selectSemiAnzanStep;
+    selectSemiAnzanStep = function(stepNum) {
+      _origSelectSemiStep_v40(stepNum);
+      renderSemiAnzanStepDots(0, 0);
+      updateSemiAnzanRewardPreview();
+    };
+
+    startSemiAnzanRound = function() {
+      playClick();
+      clearSemiAnzanTimers();
+      updateSemiAnzanRewardPreview();
+      const tool = document.getElementById('semi-anzan-tool')?.value || 'finger';
+      const lvl = document.getElementById('semi-anzan-level')?.value || 'basic';
+      const maxVal = lvl === 'tens' ? 89 : 9;
+      const stepMs = parseInt(document.getElementById('semi-anzan-speed')?.value || '1200', 10) || 1200;
+      const vBox = document.getElementById('semi-anzan-visual-box');
+      const opCue = document.getElementById('semi-anzan-op-cue');
+      const form = document.getElementById('semi-anzan-answer-form');
+      const fb = document.getElementById('semi-anzan-feedback');
+      const inp = document.getElementById('semi-anzan-user-input');
+
+      if (form) form.classList.add('hidden');
+      if (fb) fb.classList.add('hidden');
+      if (inp) inp.value = '';
+      if (opCue) opCue.innerText = '';
+
+      if (activeSemiAnzanStep === 1) {
+        // Tangga 1: Flash Pose (no-repeat guard)
+        let target = Math.floor(Math.random() * maxVal) + 1;
+        for (let tries = 0; tries < 8 && target === prevSemiAnzanAnswer; tries++) {
+          target = Math.floor(Math.random() * maxVal) + 1;
+        }
+        prevSemiAnzanAnswer = target;
+        semiAnzanTargetAnswer = target;
+
+        renderSemiAnzanStepDots(1, 2);
+        playSemiAnzanBlip('add');
+        if (vBox) vBox.innerHTML = renderMiniFingerOrAbacusHtml(target, tool, false);
+        if (opCue) opCue.innerText = '👀 Rakam dalam minda...';
+
+        const t1 = setTimeout(() => {
+          renderSemiAnzanStepDots(2, 2);
+          playSemiAnzanBlip('hide');
+          if (vBox) vBox.innerHTML = `<div class="text-3xl font-black text-amber-300 py-6">❓ Berapa nilai tadi?</div>`;
+          if (opCue) opCue.innerText = '';
+          if (form) form.classList.remove('hidden');
+          if (inp) inp.focus();
+        }, stepMs);
+        semiAnzanTimers.push(t1);
+      } else if (activeSemiAnzanStep === 2) {
+        // Tangga 2: Phantom Outline + 3 Sequential Operations with Blip & Step Dots
+        let n1 = 1, n2 = 1, n3 = 1, ans = 1;
+        for (let tries = 0; tries < 10; tries++) {
+          n1 = Math.floor(Math.random() * (lvl === 'tens' ? 40 : 5)) + 1;
+          n2 = Math.floor(Math.random() * (lvl === 'tens' ? 35 : 4)) + 1;
+          n3 = Math.floor(Math.random() * Math.min(n1 + n2 - 1, lvl === 'tens' ? 25 : 4)) + 1;
+          ans = n1 + n2 - n3;
+          if (ans !== prevSemiAnzanAnswer) break;
+        }
+        prevSemiAnzanAnswer = ans;
+        semiAnzanTargetAnswer = ans;
+
+        if (vBox) vBox.innerHTML = renderMiniFingerOrAbacusHtml(0, tool, true);
+
+        const steps = [
+          { idx: 1, text: `Mula: +${n1}`, kind: 'add', delay: 180 },
+          { idx: 2, text: `Tambah: +${n2}`, kind: 'add', delay: 180 + stepMs },
+          { idx: 3, text: `Tolak: −${n3}`, kind: 'sub', delay: 180 + stepMs * 2 }
+        ];
+        steps.forEach(s => {
+          semiAnzanTimers.push(setTimeout(() => {
+            renderSemiAnzanStepDots(s.idx, 3);
+            playSemiAnzanBlip(s.kind);
+            if (opCue) {
+              opCue.innerHTML = `<span class="inline-block px-3 py-0.5 rounded-xl bg-white/10 animate-pulse">${s.text}</span>`;
+            }
+            if (stepMs >= 1800 && typeof speakCikguKiko === 'function') {
+              speakCikguKiko(s.text.replace('+', 'tambah ').replace('−', 'tolak '), true);
+            }
+          }, s.delay));
+        });
+        semiAnzanTimers.push(setTimeout(() => {
+          renderSemiAnzanStepDots(0, 0);
+          playSemiAnzanBlip('hide');
+          if (opCue) opCue.innerText = '🧠 Berapa baki di atas bayangan anda?';
+          if (form) form.classList.remove('hidden');
+          if (inp) inp.focus();
+        }, 180 + stepMs * 3));
+      } else {
+        // Tangga 3: Hybrid (Initial image + 2 mental ops with blip & step dots)
+        let n1 = 1, n2 = 1, n3 = 1, ans = 1;
+        for (let tries = 0; tries < 10; tries++) {
+          n1 = Math.floor(Math.random() * (lvl === 'tens' ? 45 : 6)) + 1;
+          n2 = Math.floor(Math.random() * (lvl === 'tens' ? 30 : 3)) + 1;
+          n3 = Math.floor(Math.random() * Math.min(n1 + n2 - 1, lvl === 'tens' ? 20 : 4)) + 1;
+          ans = n1 + n2 - n3;
+          if (ans !== prevSemiAnzanAnswer) break;
+        }
+        prevSemiAnzanAnswer = ans;
+        semiAnzanTargetAnswer = ans;
+
+        renderSemiAnzanStepDots(1, 3);
+        playSemiAnzanBlip('add');
+        if (vBox) vBox.innerHTML = renderMiniFingerOrAbacusHtml(n1, tool, false);
+        if (opCue) opCue.innerText = `1️⃣ Gambar Mula (Rakam imej ini!)`;
+
+        semiAnzanTimers.push(setTimeout(() => {
+          renderSemiAnzanStepDots(2, 3);
+          playSemiAnzanBlip('add');
+          if (vBox) vBox.innerHTML = renderMiniFingerOrAbacusHtml(0, tool, true);
+          if (opCue) opCue.innerHTML = `<span class="inline-block px-3 py-0.5 rounded-xl bg-white/10 animate-pulse">2️⃣ Tambah +${n2} dalam minda!</span>`;
+        }, stepMs + 250));
+
+        semiAnzanTimers.push(setTimeout(() => {
+          renderSemiAnzanStepDots(3, 3);
+          playSemiAnzanBlip('sub');
+          if (opCue) opCue.innerHTML = `<span class="inline-block px-3 py-0.5 rounded-xl bg-white/10 animate-pulse">3️⃣ Tolak −${n3} dalam minda!</span>`;
+        }, stepMs * 2 + 450));
+
+        semiAnzanTimers.push(setTimeout(() => {
+          renderSemiAnzanStepDots(0, 0);
+          playSemiAnzanBlip('hide');
+          if (vBox) vBox.innerHTML = `<div class="text-2xl font-black text-emerald-300 py-6">✨ Selesai! Taip jawapan anda</div>`;
+          if (opCue) opCue.innerText = '';
+          if (form) form.classList.remove('hidden');
+          if (inp) inp.focus();
+        }, stepMs * 3 + 650));
+      }
+    };
+
+    submitSemiAnzanAnswer = function(e) {
+      if (e) e.preventDefault();
+      const inp = document.getElementById('semi-anzan-user-input');
+      const fb = document.getElementById('semi-anzan-feedback');
+      const form = document.getElementById('semi-anzan-answer-form');
+      const vBox = document.getElementById('semi-anzan-visual-box');
+      const tool = document.getElementById('semi-anzan-tool')?.value || 'finger';
+      const streakEl = document.getElementById('semi-anzan-streak-pill');
+      if (!inp || !fb) return;
+
+      const userVal = parseInt(inp.value, 10);
+      if (form) form.classList.add('hidden');
+      if (vBox) vBox.innerHTML = renderMiniFingerOrAbacusHtml(semiAnzanTargetAnswer, tool, false);
+
+      if (userVal === semiAnzanTargetAnswer) {
+        playCheer();
+        triggerConfetti(35);
+        semiAnzanConsecutiveStreak++;
+        const rew = computeSemiAnzanRewards();
+        const streakBonusCoin = (semiAnzanConsecutiveStreak % 3 === 0) ? 1 : 0;
+        const totalCoinsEarned = rew.coins + streakBonusCoin;
+
+        if (typeof addPlayerReward === 'function') {
+          addPlayerReward(totalCoinsEarned, rew.pts);
+        }
+        if (currentPlayer) {
+          if (!currentPlayer.semiAnzanStats) currentPlayer.semiAnzanStats = { step1: 0, step2: 0, step3: 0 };
+          const key = `step${activeSemiAnzanStep}`;
+          currentPlayer.semiAnzanStats[key] = (Number(currentPlayer.semiAnzanStats[key]) || 0) + 1;
+          syncSemiAnzanMasteryUI();
+          savePlayerCloud();
+        }
+        if (streakEl) streakEl.innerText = `🔥 Siri: ${semiAnzanConsecutiveStreak}`;
+
+        const coinNote = totalCoinsEarned > 0
+          ? ` & <b>+${totalCoinsEarned} Coin</b>${streakBonusCoin > 0 ? ' (termasuk +1 Bonus 3-Siri!)' : ''}`
+          : ` (Jawab ${3 - (semiAnzanConsecutiveStreak % 3)} lagi berturut-turut untuk +1 Bonus Coin!)`;
+
+        fb.className = 'rounded-2xl p-3 text-center text-xs font-black bg-emerald-100 text-emerald-950 border-2 border-emerald-400';
+        fb.innerHTML = `🎉 Tepat sekali! Jawapannya ialah <b>${semiAnzanTargetAnswer}</b>! Anda dapat <b>+${rew.pts} Markah</b>${coinNote}`;
+      } else {
+        playWrong();
+        semiAnzanConsecutiveStreak = 0;
+        if (streakEl) streakEl.innerText = '🔥 Siri: 0';
+        const tip = typeof diagnoseStudentMistake === 'function' ? diagnoseStudentMistake(userVal, semiAnzanTargetAnswer) : '';
+        fb.className = 'rounded-2xl p-3 text-center text-xs font-black bg-rose-100 text-rose-950 border-2 border-rose-400';
+        fb.innerHTML = `💡 Hampir tepat! Jawapan anda <b>${isNaN(userVal) ? '-' : userVal}</b>, manakala susunan sebenar ialah <b>${semiAnzanTargetAnswer}</b>.${tip ? `<br><span class="inline-block mt-1 bg-amber-100 text-amber-950 px-2 py-0.5 rounded-lg">${tip}</span>` : ''}`;
+      }
+      fb.classList.remove('hidden');
+    };
   </script>
 </body>
 

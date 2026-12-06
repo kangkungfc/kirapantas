@@ -392,7 +392,7 @@
             <div id="offline-saved-accounts-box" class="space-y-1"></div>
           </div>
           <span class="inline-block text-[9px] font-black text-amber-800 bg-amber-100/80 border border-amber-300 px-2.5 py-0.5 rounded-full tracking-wide">
-            Versi 2.3.31 • Naik Taraf Pedagogi Tunjuk Cara (Pecahan Puluh/Sa & Lencana Formula Kawan Kecil/Besar/Kombinasi)
+            Versi 2.3.33 • Fasa 1: Mod Praktis Gerak Jari/Manik Terpandu & Latihan Refleks Kawan 5/10 (30 Saat)
           </span>
         </div>
 
@@ -654,7 +654,7 @@
               <div id="home-resume-icon" class="w-14 h-14 rounded-2xl bg-white/20 flex items-center justify-center text-3xl shadow-inner flex-shrink-0">🖐️</div>
               <div class="min-w-0">
                 <div class="flex flex-wrap items-center gap-1.5 mb-0.5">
-                  <span class="bg-amber-300 text-amber-950 text-[10px] font-black px-2.5 py-0.5 rounded-full">⚡ TERUSKAN BELAJAR</span>
+                  <span id="home-resume-status-tag" class="bg-amber-300 text-amber-950 text-[10px] font-black px-2.5 py-0.5 rounded-full">⚡ TERUSKAN BELAJAR</span>
                   <span id="home-resume-track-pill" class="bg-white/20 text-white text-[10px] font-black px-2 py-0.5 rounded-full">Laluan Jari</span>
                 </div>
                 <div id="menu-title-modules" class="text-base sm:text-lg font-bold leading-tight truncate">Tahap 1: Keajaiban 10 Jari</div>
@@ -705,6 +705,20 @@
               <div id="menu-title-abacus" class="text-sm sm:text-base font-bold leading-tight">Abakus 4-Tiang</div>
               <div id="menu-sub-abacus" class="text-[10px] font-bold text-amber-100 mt-0.5">Cuba manik 0 – 9,999</div>
             </div>
+          </button>
+
+          <button onclick="navTo('reflex')" class="col-span-2 bubbly-card bg-gradient-to-r from-fuchsia-500 via-pink-500 to-rose-500 border-4 border-rose-900 p-3 text-left text-white flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-11 h-11 rounded-2xl bg-white/25 flex items-center justify-center text-2xl shadow-inner flex-shrink-0">⚡</div>
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5">
+                  <span class="bg-amber-300 text-amber-950 text-[9px] font-black px-2 py-0.5 rounded-full">ALAT 3 • 30 SAAT</span>
+                </div>
+                <div class="text-sm sm:text-base font-bold leading-tight truncate mt-0.5">Latihan Refleks Kawan 5 & 10</div>
+                <div class="text-[10.5px] font-bold text-pink-100 truncate">Asah tindak balas pantas pasangan nombor (<0.8s)!</div>
+              </div>
+            </div>
+            <span class="bg-white/25 px-3 py-1.5 rounded-xl text-xs font-black flex-shrink-0">Mula →</span>
           </button>
         </div>
 
@@ -937,6 +951,9 @@
                 <button type="button" onclick="startStepByStepDemo()" id="mod-demo-guide-btn" class="bubbly-btn bg-sky-100 hover:bg-sky-200 border-2 border-sky-500 px-2.5 py-1.5 text-[11px] font-black text-sky-950 flex items-center gap-1 flex-shrink-0">
                   <span>💡</span> <span id="mod-demo-guide-label">Tunjuk Cara (0 Markah)</span>
                 </button>
+                <button type="button" onclick="toggleKinaestheticPracticeMode()" id="mod-kinaesthetic-toggle-btn" class="bubbly-btn bg-fuchsia-100 hover:bg-fuchsia-200 border-2 border-fuchsia-500 px-2.5 py-1.5 text-[11px] font-black text-fuchsia-950 flex items-center gap-1 flex-shrink-0" title="Gerakkan jari atau manik hingga tepat menyamai jawapan untuk sahkan secara automatik!">
+                  <span>🎯</span> <span id="mod-kinaesthetic-toggle-label">Praktis Gerak: OFF</span>
+                </button>
               </div>
               <div class="flex items-center gap-1.5"><img id="mod-helper-idea-panda-img" alt="Idea Cikgu Kiko" class="w-14 h-14 sm:w-16 sm:h-16 object-contain flex-shrink-0 panda-anim-idea" /><span id="mod-helper-hint-text" class="text-[10px] font-extrabold text-slate-500 text-left sm:text-right">Praktis gerakkan jari untuk memori otot!</span></div>
             </div>
@@ -962,6 +979,12 @@
                   <button type="button" id="btn-mod-demo-replay" onclick="startStepByStepDemo()" class="hidden bubbly-btn bg-white hover:bg-sky-100 text-sky-900 border-2 border-sky-400 px-2.5 py-1 text-[10px] font-black">🔁 Ulang Demo</button>
                 </div>
               </div>
+            </div>
+
+            <!-- Panduan Mod Praktis Gerak Jari / Manik Terpandu -->
+            <div id="mod-kinaesthetic-banner" class="hidden bg-gradient-to-r from-fuchsia-50 via-purple-50 to-amber-50 border-2 border-fuchsia-400 rounded-2xl px-3 py-2 flex items-center justify-between gap-2 text-[11px] font-black text-fuchsia-950 shadow-sm">
+              <span id="mod-kinaesthetic-prompt-text">🎯 Mod Praktis Gerak Aktif: Bentukkan jawapan pada Jari / Sempoa di bawah untuk sahkan secara automatik!</span>
+              <span id="mod-kinaesthetic-match-pill" class="bg-white border border-fuchsia-300 text-fuchsia-900 px-2 py-0.5 rounded-full text-[10px] whitespace-nowrap">Menunggu Gerakan...</span>
             </div>
 
             <!-- Simulator Jari Bantu Kira (0 - 99) -->
@@ -998,6 +1021,67 @@
               <button type="button" onclick="restAndSaveModuleCheckpoint()" class="bubbly-btn bg-white text-slate-700 border-2 border-slate-300 py-2.5 text-xs font-black">🏠 Rehat Dulu</button>
               <button type="button" onclick="continueToNextModuleStar()" class="bubbly-btn bg-emerald-600 text-white border-2 border-emerald-900 py-2.5 text-xs font-black">🚀 Bintang Seterusnya!</button>
             </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================
+         SKRIN 2B: MINI-LATIHAN REFLEKS KAWAN 5 & KAWAN 10 (30 SAAT)
+         ======================================================== -->
+    <section id="screen-reflex" class="hidden space-y-3">
+      <div class="flex items-center justify-between">
+        <button type="button" onclick="stopReflexDrillAndGoHome()" class="bubbly-btn bg-white border-2 border-slate-300 px-3 py-2 text-xs font-black text-slate-700">⬅️ Menu Utama</button>
+        <div class="flex items-center gap-2">
+          <h2 class="text-base sm:text-lg font-black text-fuchsia-950">⚡ Refleks Kawan 5 & 10</h2>
+        </div>
+      </div>
+
+      <div class="bubbly-card bg-white border-4 border-fuchsia-400 p-4 space-y-3">
+        <!-- Pemilih Mod Kawan Kecil 5 / Kawan Besar 10 / Campuran -->
+        <div class="grid grid-cols-3 gap-1.5">
+          <button type="button" onclick="selectReflexMode('k5')" id="reflex-mode-k5" class="bubbly-btn bg-amber-400 text-amber-950 border-2 border-amber-700 py-2 px-1 text-[11px] font-black">✋ Kawan 5</button>
+          <button type="button" onclick="selectReflexMode('k10')" id="reflex-mode-k10" class="bubbly-btn bg-white text-slate-700 border-2 border-slate-300 py-2 px-1 text-[11px] font-black">🙌 Kawan 10</button>
+          <button type="button" onclick="selectReflexMode('mix')" id="reflex-mode-mix" class="bubbly-btn bg-white text-slate-700 border-2 border-slate-300 py-2 px-1 text-[11px] font-black">🔥 Campuran</button>
+        </div>
+
+        <!-- Bar Status Pemasa 30s, Skor & Purata Refleks -->
+        <div class="grid grid-cols-3 gap-2 text-center">
+          <div class="bg-rose-50 border-2 border-rose-300 rounded-2xl p-2">
+            <div class="text-[10px] font-black text-rose-700">⏱️ MASA</div>
+            <div id="reflex-timer-val" class="text-lg sm:text-xl font-black text-rose-950">30.0s</div>
+          </div>
+          <div class="bg-emerald-50 border-2 border-emerald-300 rounded-2xl p-2">
+            <div class="text-[10px] font-black text-emerald-700">🎯 BETUL</div>
+            <div id="reflex-score-val" class="text-lg sm:text-xl font-black text-emerald-950">0</div>
+          </div>
+          <div class="bg-sky-50 border-2 border-sky-300 rounded-2xl p-2">
+            <div class="text-[10px] font-black text-sky-700">⚡ PURATA</div>
+            <div id="reflex-avg-speed-val" class="text-lg sm:text-xl font-black text-sky-950">-</div>
+          </div>
+        </div>
+
+        <!-- Pentas Soalan Refleks -->
+        <div id="reflex-play-stage" class="bg-gradient-to-br from-fuchsia-50 via-purple-50 to-amber-50 border-3 border-fuchsia-300 rounded-3xl p-4 text-center space-y-3">
+          <div id="reflex-rule-pill" class="inline-block bg-fuchsia-600 text-white text-[10px] font-black px-3 py-1 rounded-full">Pasangan Kawan Kecil 5 (Jumlah = 5)</div>
+          <div id="reflex-question-text" class="text-2xl sm:text-3xl font-black text-slate-900 py-2">Tekan Mula Untuk Berlatih!</div>
+          <div id="reflex-visual-hint" class="flex justify-center gap-1.5 flex-wrap text-xs font-black text-slate-600">
+            <span class="bg-white border border-amber-300 px-2.5 py-1 rounded-xl">1 ↔ 4</span>
+            <span class="bg-white border border-amber-300 px-2.5 py-1 rounded-xl">2 ↔ 3</span>
+          </div>
+          <div id="reflex-options-grid" class="grid grid-cols-2 gap-2.5 pt-1">
+            <button type="button" onclick="startReflexDrillSession()" class="col-span-2 bubbly-btn bg-gradient-to-r from-emerald-400 to-teal-600 text-white border-3 border-teal-900 py-3.5 text-base font-black">🚀 Mula Pecutan 30 Saat!</button>
+          </div>
+        </div>
+
+        <!-- Kad Keputusan Tamat 30 Saat -->
+        <div id="reflex-result-card" class="hidden bg-gradient-to-br from-amber-200 via-yellow-100 to-emerald-100 border-3 border-amber-500 rounded-3xl p-4 text-center space-y-2.5">
+          <div class="text-2xl">🏆⚡🎉</div>
+          <div id="reflex-result-title" class="text-base sm:text-lg font-black text-amber-950">Pecutan Refleks Tamat!</div>
+          <p id="reflex-result-summary" class="text-xs font-bold text-slate-800"></p>
+          <div class="grid grid-cols-2 gap-2 pt-1">
+            <button type="button" onclick="stopReflexDrillAndGoHome()" class="bubbly-btn bg-white text-slate-700 border-2 border-slate-300 py-2.5 text-xs font-black">🏠 Menu Utama</button>
+            <button type="button" onclick="startReflexDrillSession()" class="bubbly-btn bg-fuchsia-600 text-white border-2 border-fuchsia-900 py-2.5 text-xs font-black">🔁 Pecut Lagi!</button>
           </div>
         </div>
       </div>
@@ -8361,6 +8445,10 @@
       if (side === 'left') helperFingerLeft[idx] = !helperFingerLeft[idx];
       else helperFingerRight[idx] = !helperFingerRight[idx];
       renderHelperFingersBoard();
+      if (typeof evaluateKinaestheticPracticeMatch === 'function') {
+        const calcVal = (arr, mult) => (arr[0] ? 5 * mult : 0) + [1,2,3,4].reduce((s, i) => s + (arr[i] ? mult : 0), 0);
+        evaluateKinaestheticPracticeMatch(calcVal(helperFingerLeft, 10) + calcVal(helperFingerRight, 1), 'jari');
+      }
     };
 
     window.resetHelperFingers = function(silent = false) {
@@ -8566,6 +8654,13 @@
         showAppToast(`🔒 Tahap ini masih terkunci! Capai ${MODULE_UNLOCK_PASS_SCORE}/50 pada ${prereqLabel} terlebih dahulu.`);
         navTo('modules');
         return;
+      }
+      if (currentPlayer) {
+        currentPlayer.lastVisitedModuleId = modId;
+        currentPlayer.lastVisitedModuleAt = Date.now();
+        if (!currentPlayer.isGuest && typeof savePlayerCloud === 'function') {
+          savePlayerCloud();
+        }
       }
       const isJariTrack = JARI_TRACK_IDS.includes(modId);
       const stepNumber = isJariTrack ? (JARI_TRACK_IDS.indexOf(modId) + 1) : (SEMPOA_TRACK_IDS.indexOf(modId) + 1);
@@ -9395,12 +9490,98 @@
       renderAndNarrateModDemoStep(0, true, sessionId);
     };
 
+    let userKinaestheticModePref = null; // null = automatik aktif pada Bintang 1-2 (soalan 1..20) bagi soalan kiraan
+    let isKinaestheticPracticeActive = false;
+    let kinaestheticAutoSubmitted = false;
+
+    function updateKinaestheticPracticeUI() {
+      const btn = document.getElementById('mod-kinaesthetic-toggle-btn');
+      const lbl = document.getElementById('mod-kinaesthetic-toggle-label');
+      const banner = document.getElementById('mod-kinaesthetic-banner');
+      const promptEl = document.getElementById('mod-kinaesthetic-prompt-text');
+      const pillEl = document.getElementById('mod-kinaesthetic-match-pill');
+
+      if (btn && lbl) {
+        if (isKinaestheticPracticeActive) {
+          btn.className = 'bubbly-btn bg-fuchsia-600 text-white border-2 border-fuchsia-900 px-2.5 py-1.5 text-[11px] font-black flex items-center gap-1 flex-shrink-0 shadow-sm';
+          lbl.innerText = 'Praktis Gerak: ON';
+        } else {
+          btn.className = 'bubbly-btn bg-fuchsia-100 hover:bg-fuchsia-200 border-2 border-fuchsia-500 px-2.5 py-1.5 text-[11px] font-black text-fuchsia-950 flex items-center gap-1 flex-shrink-0';
+          lbl.innerText = 'Praktis Gerak: OFF';
+        }
+      }
+      if (banner) {
+        banner.classList.toggle('hidden', !isKinaestheticPracticeActive);
+      }
+      if (isKinaestheticPracticeActive && promptEl && pillEl) {
+        const isJariTrack = JARI_TRACK_IDS.includes(activeModId);
+        promptEl.innerText = isJariTrack
+          ? '🎯 Mod Praktis Gerak: Buka/lipat jari di bawah hingga membentuk jawapan!'
+          : '🎯 Mod Praktis Gerak: Gerakkan manik sempoa di bawah hingga membentuk jawapan!';
+        pillEl.className = 'bg-white border border-fuchsia-300 text-fuchsia-900 px-2 py-0.5 rounded-full text-[10px] whitespace-nowrap';
+        pillEl.innerText = 'Memori Otot Aktif';
+      }
+    }
+
+    window.toggleKinaestheticPracticeMode = function() {
+      playClick();
+      const nextVal = !isKinaestheticPracticeActive;
+      userKinaestheticModePref = nextVal;
+      isKinaestheticPracticeActive = nextVal;
+      kinaestheticAutoSubmitted = false;
+      if (nextVal) {
+        const isJariTrack = JARI_TRACK_IDS.includes(activeModId);
+        if (isJariTrack) {
+          setHelperFingersVisibility(true);
+        } else {
+          setHelperAbacusVisibility('mod', true);
+        }
+      }
+      updateKinaestheticPracticeUI();
+    };
+
+    function evaluateKinaestheticPracticeMatch(currentVal, sourceKind) {
+      if (!isKinaestheticPracticeActive || isCurrentModDemoRunning || kinaestheticAutoSubmitted) return;
+      const modView = document.getElementById('module-detail-view');
+      if (!modView || modView.classList.contains('hidden')) return;
+      const q = activeModQuestions[activeModIndex];
+      if (!q) return;
+      const targetAns = Number(q.answer);
+      if (!Number.isFinite(targetAns) || targetAns <= 0) return;
+
+      const isJariTrack = JARI_TRACK_IDS.includes(activeModId);
+      if (isJariTrack && sourceKind !== 'jari') return;
+      if (!isJariTrack && sourceKind !== 'sempoa') return;
+
+      const pillEl = document.getElementById('mod-kinaesthetic-match-pill');
+      if (currentVal === targetAns) {
+        kinaestheticAutoSubmitted = true;
+        if (pillEl) {
+          pillEl.className = 'bg-emerald-600 text-white border border-emerald-900 px-2 py-0.5 rounded-full text-[10px] whitespace-nowrap animate-bounce';
+          pillEl.innerText = `✅ Tepat ${targetAns}!`;
+        }
+        const optBtns = Array.from(document.querySelectorAll('#mod-q-options button'));
+        const matchingBtn = optBtns.find(b => String(b.innerText).trim() === String(q.answer).trim() && !b.disabled);
+        if (matchingBtn) {
+          setTimeout(() => {
+            if (!matchingBtn.disabled) {
+              checkModuleQuestionAnswer(q.answer, matchingBtn);
+            }
+          }, 260);
+        }
+      } else if (pillEl) {
+        pillEl.className = 'bg-amber-100 border border-amber-400 text-amber-950 px-2 py-0.5 rounded-full text-[10px] whitespace-nowrap';
+        pillEl.innerText = `Bacaan: ${currentVal}`;
+      }
+    }
+
     function renderCurrentModuleQuestion() {
       const q = activeModQuestions[activeModIndex];
       if (!q) return;
 
       clearModDemoTimers();
       isCurrentModQuestionDemoUsed = false;
+      kinaestheticAutoSubmitted = false;
 
       const demoBanner = document.getElementById('mod-demo-steps-banner');
       if (demoBanner) demoBanner.classList.add('hidden');
@@ -9411,6 +9592,16 @@
       const isVisualReadQ = isQuestionVisualReadingType(q);
       const isJariTrack = JARI_TRACK_IDS.includes(activeModId);
       const hintTextEl = document.getElementById('mod-helper-hint-text');
+      const numericAns = Number(q.answer);
+      const canUseKinaesthetic = !isVisualReadQ && Number.isFinite(numericAns) && numericAns > 0 && (
+        (isJariTrack && numericAns <= 99) || (!isJariTrack && activeModId >= 2 && activeModId <= 4 && numericAns <= 9999)
+      );
+      const autoKinaestheticDefault = canUseKinaesthetic && activeModIndex < 20 && (activeModId === 1 || activeModId === 'jari2' || activeModId === 2 || activeModId === 3);
+      isKinaestheticPracticeActive = canUseKinaesthetic
+        ? (userKinaestheticModePref !== null ? userKinaestheticModePref : autoKinaestheticDefault)
+        : false;
+      updateKinaestheticPracticeUI();
+
       if (isVisualReadQ) {
         // Soalan sudah memaparkan rajah jari/sempoa: sembunyikan papan bantu supaya soalan & 4 pilihan jawapan muat 1 skrin
         setHelperFingersVisibility(false);
@@ -9423,11 +9614,12 @@
       } else {
         if (isJariTrack) {
           const defaultJariOpen = (activeModId === 1 || activeModId === 'jari2');
-          const shouldShowFingers = (userPreferredHelperFingers !== null) ? userPreferredHelperFingers : defaultJariOpen;
+          const shouldShowFingers = isKinaestheticPracticeActive || ((userPreferredHelperFingers !== null) ? userPreferredHelperFingers : defaultJariOpen);
           setHelperFingersVisibility(shouldShowFingers);
           if (hintTextEl) hintTextEl.innerText = '🖐️ Tekan jari di bawah untuk praktis buka & lipat jari!';
         } else {
-          setHelperAbacusVisibility('mod', activeModId >= 2 && activeModId <= 4);
+          const shouldShowAbacus = isKinaestheticPracticeActive || (activeModId >= 2 && activeModId <= 4);
+          setHelperAbacusVisibility('mod', shouldShowAbacus);
           if (hintTextEl) {
             hintTextEl.innerText = (activeModId >= 2 && activeModId <= 4)
               ? '🧮 Praktis gerakkan manik sempoa untuk memori otot!'
@@ -9724,6 +9916,9 @@
 
       const total = st.rods.reduce((sum, r) => sum + ((r.top ? 5 : 0) + r.bot) * r.mult, 0);
       if (valEl) valEl.innerText = total.toLocaleString();
+      if (ctxKey === 'mod' && typeof evaluateKinaestheticPracticeMatch === 'function') {
+        evaluateKinaestheticPracticeMatch(total, 'sempoa');
+      }
     }
 
     window.toggleHelperAbacus = function(ctxKey) {
@@ -12404,32 +12599,74 @@ Klik pautan di bawah untuk cuba sekarang (percuma & daftar nama dalam 10 saat sa
         xpFillEl.style.width = `${pct}%`;
       }
 
-      // Kesan tahap paling sesuai untuk disambung oleh pelajar (mengikut penguncian berperingkat)
+      // Kesan tahap paling sesuai untuk disambung oleh pelajar (mengutamakan checkpoint aktif atau tahap terakhir dibuka oleh murid)
       evaluateAndUnlockNextModules(currentPlayer);
       const unlockedArr = Array.isArray(currentPlayer.unlockedModules) ? currentPlayer.unlockedModules : [1, 2];
-      let recModId = 1;
+      let defaultNextModId = 1;
       for (const id of allTrackIds) {
         if (unlockedArr.includes(id) && (modScoresMap[id] || 0) < 50) {
-          recModId = id;
+          defaultNextModId = id;
           break;
         }
       }
+
+      // Semak jika ada checkpoint aktif ("Rehat & Simpan") atau tahap terakhir yang murid sendiri pilih untuk ulang kaji
+      let recModId = defaultNextModId;
+      let resumeReasonTag = '⚡ TERUSKAN BELAJAR';
+      const cpMap = currentPlayer.modCheckpoints && typeof currentPlayer.modCheckpoints === 'object' ? currentPlayer.modCheckpoints : {};
+      let latestCpId = null;
+      let latestCpTime = 0;
+      Object.entries(cpMap).forEach(([k, cpVal]) => {
+        const parsedId = isNaN(Number(k)) ? k : Number(k);
+        if (cpVal && unlockedArr.includes(parsedId) && (Number(cpVal.updatedAt) || 0) >= latestCpTime) {
+          latestCpTime = Number(cpVal.updatedAt) || 0;
+          latestCpId = parsedId;
+        }
+      });
+
+      const lastVisitedId = currentPlayer.lastVisitedModuleId;
+      if (latestCpId !== null && latestCpTime >= (Number(currentPlayer.lastVisitedModuleAt) || 0)) {
+        recModId = latestCpId;
+        resumeReasonTag = '💾 SAMBUNG SIMPANAN';
+      } else if (lastVisitedId && unlockedArr.includes(lastVisitedId)) {
+        recModId = lastVisitedId;
+        resumeReasonTag = (lastVisitedId !== defaultNextModId) ? '🔁 ULANG KAJI AKTIF' : '⚡ TERUSKAN BELAJAR';
+      }
+
       window._recommendedResumeModuleId = recModId;
       const recMeta = typeof MODULES_META !== 'undefined' ? MODULES_META[recModId] : null;
       if (recMeta) {
         const isJariRec = JARI_TRACK_IDS.includes(recModId);
         const stepIdx = isJariRec ? (JARI_TRACK_IDS.indexOf(recModId) + 1) : (SEMPOA_TRACK_IDS.indexOf(recModId) + 1);
         const recBest = modScoresMap[recModId] || 0;
+        const cpObj = cpMap[String(recModId)];
+        const rTag = document.getElementById('home-resume-status-tag');
         const rIcon = document.getElementById('home-resume-icon');
         const rPill = document.getElementById('home-resume-track-pill');
         const rTitle = document.getElementById('menu-title-modules');
         const rSub = document.getElementById('menu-sub-modules');
         const rBtnTxt = document.getElementById('btn-home-resume-text');
+        if (rTag) rTag.innerText = resumeReasonTag;
         if (rIcon) rIcon.innerText = recMeta.icon || '📚';
         if (rPill) rPill.innerText = isJariRec ? `🖐️ Laluan Jari • Tahap ${stepIdx}` : `🧮 Laluan Sempoa • Tahap ${stepIdx}`;
         if (rTitle) rTitle.innerText = recMeta.shortTitle || recMeta.title;
-        if (rSub) rSub.innerText = `Rekod Terbaik: ${recBest}/50 Soalan • Tekan untuk terus berlatih!`;
-        if (rBtnTxt) rBtnTxt.innerText = recBest > 0 ? `Sambung Tahap ${stepIdx}` : `Mula Tahap ${stepIdx}`;
+        if (rSub) {
+          if (cpObj && cpObj.nextIndex > 0) {
+            const starNo = Math.floor(cpObj.nextIndex / 10) + 1;
+            rSub.innerText = `Disimpan di Bintang ${starNo}/5 (Soalan ${cpObj.nextIndex + 1}/50) • Rekod: ${recBest}/50`;
+          } else if (recModId !== defaultNextModId) {
+            const nextMeta = MODULES_META[defaultNextModId];
+            const nextIsJari = JARI_TRACK_IDS.includes(defaultNextModId);
+            const nextStep = nextIsJari ? (JARI_TRACK_IDS.indexOf(defaultNextModId) + 1) : (SEMPOA_TRACK_IDS.indexOf(defaultNextModId) + 1);
+            const nextLabel = nextMeta ? `${nextIsJari ? 'Jari' : 'Sempoa'} Tahap ${nextStep}` : '';
+            rSub.innerText = `Rekod: ${recBest}/50 Soalan • Tahap Seterusnya: ${nextLabel}`;
+          } else {
+            rSub.innerText = `Rekod Terbaik: ${recBest}/50 Soalan • Tekan untuk terus berlatih!`;
+          }
+        }
+        if (rBtnTxt) rBtnTxt.innerText = (cpObj && cpObj.nextIndex > 0)
+          ? `Sambung Soalan ${cpObj.nextIndex + 1}/50`
+          : (recBest > 0 ? `Sambung Tahap ${stepIdx}` : `Mula Tahap ${stepIdx}`);
       }
       if (hTime) hTime.innerText = formatDurationMMSS(currentPlayer.playSeconds || 0);
 
@@ -13071,6 +13308,8 @@ Klik pautan di bawah untuk cuba sekarang (percuma & daftar nama dalam 10 saat sa
           unlockedModules: currentPlayer.unlockedModules || [1, 2],
           modScores: currentPlayer.modScores || {},
           modCheckpoints: currentPlayer.modCheckpoints || {},
+          lastVisitedModuleId: currentPlayer.lastVisitedModuleId || null,
+          lastVisitedModuleAt: currentPlayer.lastVisitedModuleAt || 0,
           avatarConfig: currentPlayer.avatarConfig,
           ownedAvatarItems: currentPlayer.ownedAvatarItems || [],
           targetAvatarSetId: currentPlayer.targetAvatarSetId || '',
@@ -14537,18 +14776,215 @@ Klik pautan di bawah untuk cuba sekarang (percuma & daftar nama dalam 10 saat sa
       location.reload();
     };
 
+    /* MINI-LATIHAN REFLEKS KAWAN 5 & 10 (30 SAAT) */
+    let reflexMode = 'k5';
+    let reflexTimerInterval = null;
+    let reflexTimeLeft = 30.0;
+    let reflexCorrectCount = 0;
+    let reflexQuestionStartMs = 0;
+    let reflexReactionTimesMs = [];
+    let reflexCurrentAnswer = 0;
+    let reflexIsRunning = false;
+
+    function clearReflexDrillTimer() {
+      if (reflexTimerInterval) {
+        clearInterval(reflexTimerInterval);
+        reflexTimerInterval = null;
+      }
+      reflexIsRunning = false;
+    }
+
+    window.stopReflexDrillAndGoHome = function() {
+      clearReflexDrillTimer();
+      navTo('home');
+    };
+
+    window.selectReflexMode = function(modeKey) {
+      playClick();
+      clearReflexDrillTimer();
+      reflexMode = modeKey;
+      ['k5', 'k10', 'mix'].forEach(k => {
+        const btn = document.getElementById(`reflex-mode-${k}`);
+        if (!btn) return;
+        btn.className = (k === modeKey)
+          ? 'bubbly-btn bg-amber-400 text-amber-950 border-2 border-amber-700 py-2 px-1 text-[11px] font-black'
+          : 'bubbly-btn bg-white text-slate-700 border-2 border-slate-300 py-2 px-1 text-[11px] font-black';
+      });
+      initReflexScreenUI();
+    };
+
+    function initReflexScreenUI() {
+      clearReflexDrillTimer();
+      const timerEl = document.getElementById('reflex-timer-val');
+      const scoreEl = document.getElementById('reflex-score-val');
+      const avgEl = document.getElementById('reflex-avg-speed-val');
+      const rulePill = document.getElementById('reflex-rule-pill');
+      const qText = document.getElementById('reflex-question-text');
+      const hintEl = document.getElementById('reflex-visual-hint');
+      const optGrid = document.getElementById('reflex-options-grid');
+      const resCard = document.getElementById('reflex-result-card');
+      const playStage = document.getElementById('reflex-play-stage');
+
+      if (timerEl) timerEl.innerText = '30.0s';
+      if (scoreEl) scoreEl.innerText = '0';
+      if (avgEl) avgEl.innerText = '-';
+      if (resCard) resCard.classList.add('hidden');
+      if (playStage) playStage.classList.remove('hidden');
+
+      if (rulePill && hintEl) {
+        if (reflexMode === 'k5') {
+          rulePill.innerText = '✋ Pasangan Kawan Kecil 5 (Jumlah = 5)';
+          hintEl.innerHTML = '<span class="bg-white border border-amber-300 px-2.5 py-1 rounded-xl">1 ↔ 4</span><span class="bg-white border border-amber-300 px-2.5 py-1 rounded-xl">2 ↔ 3</span>';
+        } else if (reflexMode === 'k10') {
+          rulePill.innerText = '🙌 Pasangan Kawan Besar 10 (Jumlah = 10)';
+          hintEl.innerHTML = '<span class="bg-white border border-amber-300 px-2 py-0.5 rounded-xl">1↔9</span><span class="bg-white border border-amber-300 px-2 py-0.5 rounded-xl">2↔8</span><span class="bg-white border border-amber-300 px-2 py-0.5 rounded-xl">3↔7</span><span class="bg-white border border-amber-300 px-2 py-0.5 rounded-xl">4↔6</span><span class="bg-white border border-amber-300 px-2 py-0.5 rounded-xl">5↔5</span>';
+        } else {
+          rulePill.innerText = '🔥 Campuran Kilat Kawan 5 & Kawan 10';
+          hintEl.innerHTML = '<span class="bg-white border border-fuchsia-300 px-2.5 py-1 rounded-xl">Gabungan Kawan 5 & Kawan 10</span>';
+        }
+      }
+      if (qText) qText.innerText = 'Sedia Pecut 30 Saat?';
+      if (optGrid) {
+        optGrid.innerHTML = '<button type="button" onclick="startReflexDrillSession()" class="col-span-2 bubbly-btn bg-gradient-to-r from-emerald-400 to-teal-600 text-white border-3 border-teal-900 py-3.5 text-base font-black">🚀 Mula Pecutan 30 Saat!</button>';
+      }
+    }
+
+    function nextReflexQuestion() {
+      const useK5 = reflexMode === 'k5' || (reflexMode === 'mix' && Math.random() < 0.45);
+      const base = useK5 ? 5 : 10;
+      const given = useK5 ? (Math.floor(Math.random() * 4) + 1) : (Math.floor(Math.random() * 9) + 1);
+      reflexCurrentAnswer = base - given;
+      reflexQuestionStartMs = performance.now();
+
+      const rulePill = document.getElementById('reflex-rule-pill');
+      const qText = document.getElementById('reflex-question-text');
+      const optGrid = document.getElementById('reflex-options-grid');
+
+      if (rulePill) {
+        rulePill.innerText = useK5 ? '✋ Kawan Kecil 5' : '🙌 Kawan Besar 10';
+      }
+      if (qText) {
+        qText.innerHTML = useK5
+          ? `Kawan Kecil <span class="text-fuchsia-600">${given}</span> = <span class="text-amber-600">?</span>`
+          : `Kawan Besar <span class="text-sky-600">${given}</span> = <span class="text-amber-600">?</span>`;
+      }
+
+      const pool = useK5 ? [1, 2, 3, 4] : [1, 2, 3, 4, 5, 6, 7, 8, 9];
+      const distractors = pool.filter(x => x !== reflexCurrentAnswer).sort(() => Math.random() - 0.5).slice(0, 3);
+      const choices = [reflexCurrentAnswer, ...distractors].sort(() => Math.random() - 0.5);
+
+      if (optGrid) {
+        optGrid.innerHTML = choices.map(val => `
+          <button type="button" onclick="answerReflexQuestion(${val})" class="bubbly-btn bg-white hover:bg-amber-100 border-3 border-fuchsia-300 py-3.5 text-xl font-black text-slate-900 active:scale-95">
+            ${val}
+          </button>
+        `).join('');
+      }
+    }
+
+    window.startReflexDrillSession = function() {
+      playClick();
+      clearReflexDrillTimer();
+      reflexTimeLeft = 30.0;
+      reflexCorrectCount = 0;
+      reflexReactionTimesMs = [];
+      reflexIsRunning = true;
+
+      const resCard = document.getElementById('reflex-result-card');
+      const playStage = document.getElementById('reflex-play-stage');
+      const scoreEl = document.getElementById('reflex-score-val');
+      const avgEl = document.getElementById('reflex-avg-speed-val');
+      if (resCard) resCard.classList.add('hidden');
+      if (playStage) playStage.classList.remove('hidden');
+      if (scoreEl) scoreEl.innerText = '0';
+      if (avgEl) avgEl.innerText = '-';
+
+      nextReflexQuestion();
+      reflexTimerInterval = setInterval(() => {
+        reflexTimeLeft = Math.max(0, Number((reflexTimeLeft - 0.1).toFixed(1)));
+        const timerEl = document.getElementById('reflex-timer-val');
+        if (timerEl) timerEl.innerText = `${reflexTimeLeft.toFixed(1)}s`;
+        if (reflexTimeLeft <= 0) {
+          finishReflexDrillSession();
+        }
+      }, 100);
+    };
+
+    window.answerReflexQuestion = function(chosenVal) {
+      if (!reflexIsRunning) return;
+      if (chosenVal === reflexCurrentAnswer) {
+        playCorrect();
+        const rt = Math.max(120, performance.now() - reflexQuestionStartMs);
+        reflexReactionTimesMs.push(rt);
+        reflexCorrectCount++;
+        const scoreEl = document.getElementById('reflex-score-val');
+        const avgEl = document.getElementById('reflex-avg-speed-val');
+        if (scoreEl) scoreEl.innerText = String(reflexCorrectCount);
+        if (avgEl) {
+          const avgSec = (reflexReactionTimesMs.reduce((a, b) => a + b, 0) / reflexReactionTimesMs.length) / 1000;
+          avgEl.innerText = `${avgSec.toFixed(2)}s`;
+        }
+        nextReflexQuestion();
+      } else {
+        playWrong();
+      }
+    };
+
+    function finishReflexDrillSession() {
+      clearReflexDrillTimer();
+      const playStage = document.getElementById('reflex-play-stage');
+      const resCard = document.getElementById('reflex-result-card');
+      const titleEl = document.getElementById('reflex-result-title');
+      const sumEl = document.getElementById('reflex-result-summary');
+
+      const avgSec = reflexReactionTimesMs.length > 0
+        ? ((reflexReactionTimesMs.reduce((a, b) => a + b, 0) / reflexReactionTimesMs.length) / 1000).toFixed(2)
+        : '0.00';
+      const ptsReward = reflexCorrectCount * 5;
+      const coinReward = Math.floor(reflexCorrectCount / 4);
+
+      if (currentPlayer && ptsReward > 0 && typeof addPlayerReward === 'function') {
+        addPlayerReward(ptsReward, coinReward);
+        if (typeof incrementDailyQuestProgress === 'function') {
+          incrementDailyQuestProgress('q_tool', 1);
+        }
+      }
+
+      if (playStage) playStage.classList.add('hidden');
+      if (resCard) resCard.classList.remove('hidden');
+      if (titleEl) {
+        titleEl.innerText = Number(avgSec) > 0 && Number(avgSec) <= 0.85
+          ? '⚡ Kilat! Refleks Tahap Master!'
+          : '🎉 Pecutan Refleks 30 Saat Selesai!';
+      }
+      if (sumEl) {
+        sumEl.innerText = `Anda menjawab ${reflexCorrectCount} pasangan dengan purata ${avgSec}s setiap soalan (+${ptsReward} Pts${coinReward > 0 ? `, +${coinReward} Coin` : ''})!`;
+      }
+      if (reflexCorrectCount >= 10) {
+        playCheer();
+        if (typeof triggerConfetti === 'function') triggerConfetti();
+      }
+    }
+
     window.navTo = function(screenName) {
       if (typeof syncPandaMascotImages === 'function') syncPandaMascotImages();
       playClick();
       if (screenName === 'arena') setAdaptiveBgmScene('arena');
       else if (screenName === 'anzan') setAdaptiveBgmScene('muted_focus');
       else setAdaptiveBgmScene('study');
-      ['home', 'modules', 'simulator', 'abacus', 'quiz', 'rewards', 'scoreboard', 'anzan', 'account', 'admin', 'arena', 'parent'].forEach(s => {
+      if (screenName !== 'reflex' && typeof clearReflexDrillTimer === 'function') {
+        clearReflexDrillTimer();
+      }
+      ['home', 'modules', 'reflex', 'simulator', 'abacus', 'quiz', 'rewards', 'scoreboard', 'anzan', 'account', 'admin', 'arena', 'parent'].forEach(s => {
         const el = document.getElementById(`screen-${s}`);
         if (el) el.classList.add('hidden');
       });
       const target = document.getElementById(`screen-${screenName}`);
       if (target) target.classList.remove('hidden');
+      if (screenName === 'reflex' && typeof initReflexScreenUI === 'function') {
+        setPlayerCurrentActivity('Latihan Refleks Kawan 5 & 10');
+        initReflexScreenUI();
+      }
 
       if (screenName === 'home') {
         setPlayerCurrentActivity('Menu Utama');

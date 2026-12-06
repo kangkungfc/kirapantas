@@ -401,7 +401,7 @@
             <div id="offline-saved-accounts-box" class="space-y-1"></div>
           </div>
           <span class="inline-block text-[9px] font-black text-amber-800 bg-amber-100/80 border border-amber-300 px-2.5 py-0.5 rounded-full tracking-wide">
-            Versi 2.3.36 • Fasa 4: Hab Jambatan Pra-Anzan & Semi-Anzan (3 Tangga Peralihan Fizikal ke Mental)
+            Versi 2.3.37 • Fasa 5: Bengkel Formula Kawan 5/10 (2-Langkah), Pintasan Semi-Anzan & Diagnosis Kesilapan Pintar
           </span>
         </div>
 
@@ -728,6 +728,20 @@
               </div>
             </div>
             <span class="bg-white/25 px-3 py-1.5 rounded-xl text-xs font-black flex-shrink-0">Mula →</span>
+          </button>
+
+          <button onclick="openSemiAnzanHubDirect()" class="col-span-2 bubbly-card bg-gradient-to-r from-amber-500 via-orange-500 to-rose-500 border-4 border-amber-950 p-3 text-left text-white flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-11 h-11 rounded-2xl bg-white/25 flex items-center justify-center text-2xl shadow-inner flex-shrink-0">🌉</div>
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5">
+                  <span class="bg-white text-amber-950 text-[9px] font-black px-2 py-0.5 rounded-full">JAMBATAN MENTAL • 3 TANGGA</span>
+                </div>
+                <div class="text-sm sm:text-base font-bold leading-tight truncate mt-0.5">Pra-Anzan & Semi-Anzan + Bengkel Formula 5/10</div>
+                <div class="text-[10.5px] font-bold text-amber-100 truncate">Kilat Gaya • Bayang Minda • Semi-Anzan Hibrid • Formula 2-Langkah</div>
+              </div>
+            </div>
+            <span class="bg-white/25 px-3 py-1.5 rounded-xl text-xs font-black flex-shrink-0">Latih →</span>
           </button>
         </div>
 
@@ -1367,18 +1381,21 @@
         <div class="flex items-center gap-2"><img id="anzan-ops-panda-img" alt="Cikgu Kiko Anzan" class="w-16 h-16 sm:w-20 sm:h-20 object-contain flex-shrink-0 drop-shadow-sm panda-anim-teach" /><h2 id="anzan-screen-title" class="text-lg font-bold text-rose-950">🧠 Akademi Master Anzan</h2></div>
       </div>
 
-      <!-- Tab 4 Latihan Teras Master Abakus & Jari (Termasuk Jambatan Pra-Anzan & Semi-Anzan) -->
-      <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
-        <button onclick="switchAnzanTab('semi')" id="tab-anzan-semi" class="anzan-tab bubbly-btn bg-white text-slate-700 border-2 border-slate-300 py-2.5 px-2 text-xs font-black">
+      <!-- Tab 5 Latihan Teras Master Abakus & Jari (Jambatan Semi-Anzan + Bengkel Formula 5/10) -->
+      <div class="grid grid-cols-2 sm:grid-cols-5 gap-1.5">
+        <button onclick="switchAnzanTab('semi')" id="tab-anzan-semi" class="anzan-tab bubbly-btn bg-white text-slate-700 border-2 border-slate-300 py-2 px-1.5 text-[11px] font-black">
           🌉 Semi-Anzan
         </button>
-        <button onclick="switchAnzanTab('flash')" id="tab-anzan-flash" class="anzan-tab bubbly-btn bg-rose-500 text-white border-2 border-rose-800 py-2.5 px-2 text-xs font-black">
+        <button onclick="switchAnzanTab('formula')" id="tab-anzan-formula" class="anzan-tab bubbly-btn bg-white text-slate-700 border-2 border-slate-300 py-2 px-1.5 text-[11px] font-black">
+          🧩 Formula 5/10
+        </button>
+        <button onclick="switchAnzanTab('flash')" id="tab-anzan-flash" class="anzan-tab bubbly-btn bg-rose-500 text-white border-2 border-rose-800 py-2 px-1.5 text-[11px] font-black">
           ⚡ Flash Anzan
         </button>
-        <button onclick="switchAnzanTab('drill')" id="tab-anzan-drill" class="anzan-tab bubbly-btn bg-white text-slate-700 border-2 border-slate-300 py-2.5 px-2 text-xs font-black">
+        <button onclick="switchAnzanTab('drill')" id="tab-anzan-drill" class="anzan-tab bubbly-btn bg-white text-slate-700 border-2 border-slate-300 py-2 px-1.5 text-[11px] font-black">
           🎯 Pecut Jari/Manik
         </button>
-        <button onclick="switchAnzanTab('dictation')" id="tab-anzan-dictation" class="anzan-tab bubbly-btn bg-white text-slate-700 border-2 border-slate-300 py-2.5 px-2 text-xs font-black">
+        <button onclick="switchAnzanTab('dictation')" id="tab-anzan-dictation" class="anzan-tab bubbly-btn bg-white text-slate-700 border-2 border-slate-300 py-2 px-1.5 text-[11px] font-black col-span-2 sm:col-span-1">
           👂 Dikte Suara
         </button>
       </div>
@@ -1403,20 +1420,28 @@
           </button>
         </div>
 
-        <!-- Tetapan Alat (Jari vs Sempoa) & Tahap -->
-        <div class="grid grid-cols-2 gap-2 bg-sky-50 p-2.5 rounded-2xl border-2 border-sky-200">
+        <!-- Tetapan Alat, Tahap & Kelajuan Mesra Umur -->
+        <div class="grid grid-cols-3 gap-1.5 bg-sky-50 p-2.5 rounded-2xl border-2 border-sky-200">
           <div>
-            <label class="block text-[10px] font-black text-sky-950 mb-0.5">🖐️ / 🧮 Mod Bayangan</label>
+            <label class="block text-[10px] font-black text-sky-950 mb-0.5">🖐️/🧮 Alat</label>
             <select id="semi-anzan-tool" class="w-full text-xs font-black bg-white border-2 border-sky-300 rounded-xl px-2 py-1.5">
-              <option value="finger" selected>🖐️ Jari Chisanbop (0 - 99)</option>
-              <option value="abacus">🧮 Sempoa Soroban (1 - 99)</option>
+              <option value="finger" selected>🖐️ Jari (0-99)</option>
+              <option value="abacus">🧮 Sempoa (1-99)</option>
             </select>
           </div>
           <div>
-            <label class="block text-[10px] font-black text-sky-950 mb-0.5">📊 Tahap Kesukaran</label>
+            <label class="block text-[10px] font-black text-sky-950 mb-0.5">📊 Tahap</label>
             <select id="semi-anzan-level" class="w-full text-xs font-black bg-white border-2 border-sky-300 rounded-xl px-2 py-1.5">
-              <option value="basic" selected>Asas (1 - 9)</option>
-              <option value="tens">Puluh (10 - 99)</option>
+              <option value="basic" selected>Asas (1-9)</option>
+              <option value="tens">Puluh (10-99)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[10px] font-black text-sky-950 mb-0.5">⏱️ Kelajuan</label>
+            <select id="semi-anzan-speed" class="w-full text-xs font-black bg-white border-2 border-sky-300 rounded-xl px-2 py-1.5">
+              <option value="2000">🐢 Pemula (2.0s)</option>
+              <option value="1200" selected>🐇 Sederhana (1.2s)</option>
+              <option value="650">⚡ Juara (0.65s)</option>
             </select>
           </div>
         </div>
@@ -1451,6 +1476,56 @@
         </form>
 
         <div id="semi-anzan-feedback" class="hidden rounded-2xl p-3 text-center text-xs font-black"></div>
+      </div>
+
+      <!-- 0B. BENGKEL FORMULA KAWAN KECIL 5 & KAWAN BESAR 10 (LATIHAN 2-LANGKAH BERPANDU) -->
+      <div id="anzan-panel-formula" class="hidden bubbly-card bg-white border-4 border-teal-400 p-4 space-y-3">
+        <div class="text-center">
+          <div class="text-sm font-black text-teal-950">🧩 Bengkel Formula Kawan Kecil 5 & Kawan Besar 10</div>
+          <p class="text-[11px] font-bold text-slate-600">Kuasai teknik pinjaman 2-pergerakan pada sempoa & jari langkah demi langkah!</p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2 bg-teal-50 p-2.5 rounded-2xl border-2 border-teal-200">
+          <div>
+            <label class="block text-[10px] font-black text-teal-950 mb-0.5">🎯 Pilih Keluarga Formula</label>
+            <select id="formula-ws-family" onchange="startFormulaWorkshopRound()" class="w-full text-xs font-black bg-white border-2 border-teal-300 rounded-xl px-2 py-1.5">
+              <option value="k5_add" selected>✋ Kawan Kecil 5 (+4, +3, +2, +1)</option>
+              <option value="k5_sub">✋ Kawan Kecil 5 (-4, -3, -2, -1)</option>
+              <option value="k10_add">🔟 Kawan Besar 10 (+9 hingga +1)</option>
+              <option value="k10_sub">🔟 Kawan Besar 10 (-9 hingga -1)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[10px] font-black text-teal-950 mb-0.5">🖐️ / 🧮 Mod Paparan</label>
+            <select id="formula-ws-tool" onchange="renderFormulaWorkshopBoard()" class="w-full text-xs font-black bg-white border-2 border-teal-300 rounded-xl px-2 py-1.5">
+              <option value="abacus" selected>🧮 Sempoa 2-Tiang (Puluh & Sa)</option>
+              <option value="finger">🖐️ Jari Chisanbop (0 - 99)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Kad Soalan & Panduan 2-Langkah Cikgu Kiko -->
+        <div class="bg-gradient-to-br from-teal-900 to-emerald-950 text-white rounded-3xl p-4 text-center border-4 border-teal-500 space-y-2.5">
+          <div id="formula-ws-equation" class="text-2xl sm:text-3xl font-display font-bold text-amber-300">3 + 4 = ?</div>
+          <div id="formula-ws-rule-pill" class="inline-block text-xs font-black bg-white/15 text-emerald-200 px-3 py-1 rounded-full">
+            Formula: +4 = +5 (Turun Langit) − 1 (Turun Bumi)
+          </div>
+          <div id="formula-ws-step-instruction" class="text-xs sm:text-sm font-black bg-amber-400 text-amber-950 rounded-2xl px-3 py-2 shadow">
+            Langkah 1: Sediakan nilai permulaan 3, kemudian gerakkan +5!
+          </div>
+          <div id="formula-ws-board" class="flex items-center justify-center py-1"></div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" id="btn-formula-ws-step" onclick="advanceFormulaWorkshopStep()" class="bubbly-btn bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs sm:text-sm py-3 px-3 border-2 border-emerald-950">
+            ▶️ Jalankan Langkah 1
+          </button>
+          <button type="button" onclick="startFormulaWorkshopRound()" class="bubbly-btn bg-amber-300 hover:bg-amber-400 text-amber-950 font-black text-xs sm:text-sm py-3 px-3 border-2 border-amber-700">
+            🔄 Soalan Formula Baharu
+          </button>
+        </div>
+
+        <div id="formula-ws-feedback" class="hidden rounded-2xl p-3 text-center text-xs font-black bg-emerald-100 text-emerald-950 border-2 border-emerald-400"></div>
       </div>
 
       <!-- 1. LATIHAN FLASH ANZAN (KILAS NOMBOR MINDA) -->
@@ -20102,7 +20177,7 @@ ${hostName} menjemput anda berlawan ${rawModeName} sekarang!
 
     window.switchAnzanTab = function(tabName) {
       playClick();
-      ['semi', 'flash', 'drill', 'dictation'].forEach(t => {
+      ['semi', 'formula', 'flash', 'drill', 'dictation'].forEach(t => {
         const panel = document.getElementById(`anzan-panel-${t}`);
         const btn = document.getElementById(`tab-anzan-${t}`);
         if (panel) panel.classList.toggle('hidden', t !== tabName);
@@ -20114,10 +20189,14 @@ ${hostName} menjemput anda berlawan ${rawModeName} sekarang!
       });
       const anzanLabels = {
         semi: 'Jambatan Pra-Anzan & Semi-Anzan',
+        formula: 'Bengkel Formula Kawan 5 & 10',
         flash: 'Akademi Flash Anzan',
         drill: 'Pecut Bentuk Jari/Manik',
         dictation: 'Dikte Kiraan Suara'
       };
+      if (tabName === 'formula' && typeof startFormulaWorkshopRound === 'function') {
+        startFormulaWorkshopRound();
+      }
       setPlayerCurrentActivity(anzanLabels[tabName] || 'Akademi Master Anzan');
       updateAnzanRewardPreviews();
       if (tabName === 'drill') startNewSpeedDrill();
@@ -23198,6 +23277,7 @@ ${hostName} menjemput anda berlawan ${rawModeName} sekarang!
       const tool = document.getElementById('semi-anzan-tool')?.value || 'finger';
       const lvl = document.getElementById('semi-anzan-level')?.value || 'basic';
       const maxVal = lvl === 'tens' ? 89 : 9;
+      const stepMs = parseInt(document.getElementById('semi-anzan-speed')?.value || '1200', 10) || 1200;
       const vBox = document.getElementById('semi-anzan-visual-box');
       const opCue = document.getElementById('semi-anzan-op-cue');
       const form = document.getElementById('semi-anzan-answer-form');
@@ -23222,7 +23302,7 @@ ${hostName} menjemput anda berlawan ${rawModeName} sekarang!
           if (opCue) opCue.innerText = '';
           if (form) form.classList.remove('hidden');
           if (inp) inp.focus();
-        }, 1200);
+        }, stepMs);
         semiAnzanTimers.push(t1);
       } else if (activeSemiAnzanStep === 2) {
         // Tangga 2: Phantom Outline + 3 Sequential Operations
@@ -23234,8 +23314,8 @@ ${hostName} menjemput anda berlawan ${rawModeName} sekarang!
 
         const steps = [
           { text: `Mula: +${n1}`, delay: 200 },
-          { text: `Tambah: +${n2}`, delay: 1600 },
-          { text: `Tolak: -${n3}`, delay: 3000 }
+          { text: `Tambah: +${n2}`, delay: 200 + stepMs },
+          { text: `Tolak: -${n3}`, delay: 200 + stepMs * 2 }
         ];
         steps.forEach(s => {
           semiAnzanTimers.push(setTimeout(() => {
@@ -23247,7 +23327,7 @@ ${hostName} menjemput anda berlawan ${rawModeName} sekarang!
           if (opCue) opCue.innerText = '🧠 Berapa baki di atas bayangan anda?';
           if (form) form.classList.remove('hidden');
           if (inp) inp.focus();
-        }, 4400));
+        }, 200 + stepMs * 3));
       } else {
         // Tangga 3: Hybrid (First number shown as actual Finger/Abacus image, followed by 2 mental ops)
         const n1 = Math.floor(Math.random() * (lvl === 'tens' ? 45 : 6)) + 1;
@@ -23261,18 +23341,18 @@ ${hostName} menjemput anda berlawan ${rawModeName} sekarang!
         semiAnzanTimers.push(setTimeout(() => {
           if (vBox) vBox.innerHTML = renderMiniFingerOrAbacusHtml(0, tool, true);
           if (opCue) opCue.innerText = `2️⃣ Tambah +${n2} dalam minda!`;
-        }, 1600));
+        }, stepMs + 300));
 
         semiAnzanTimers.push(setTimeout(() => {
           if (opCue) opCue.innerText = `3️⃣ Tolak -${n3} dalam minda!`;
-        }, 3200));
+        }, stepMs * 2 + 500));
 
         semiAnzanTimers.push(setTimeout(() => {
           if (vBox) vBox.innerHTML = `<div class="text-2xl font-black text-emerald-300 py-6">✨ Selesai! Taip jawapan anda</div>`;
           if (opCue) opCue.innerText = '';
           if (form) form.classList.remove('hidden');
           if (inp) inp.focus();
-        }, 4700));
+        }, stepMs * 3 + 700));
       }
     };
 
@@ -23304,6 +23384,169 @@ ${hostName} menjemput anda berlawan ${rawModeName} sekarang!
       }
       fb.classList.remove('hidden');
     };
+
+    /* =========================================================================
+       FASA 5 (v2.3.37): BENGKEL FORMULA KAWAN 5/10 & DIAGNOSIS KESILAPAN PINTAR
+       ========================================================================= */
+    window.openSemiAnzanHubDirect = function() {
+      navTo('anzan');
+      if (typeof switchAnzanTab === 'function') {
+        switchAnzanTab('semi');
+      }
+    };
+
+    let formulaWsState = {
+      startVal: 3,
+      deltaVal: 4,
+      step1Val: 8,
+      finalVal: 7,
+      currentStep: 0, // 0 = initial, 1 = after step 1, 2 = completed
+      eqText: '3 + 4 = ?',
+      ruleText: '+4 = +5 − 1',
+      step1Hint: 'Langkah 1: Tambah +5 (turunkan manik langit / buka ibu jari)',
+      step2Hint: 'Langkah 2: Tolak −1 (turunkan 1 manik bumi / lipat 1 jari)'
+    };
+
+    function buildFormulaWorkshopProblem(family) {
+      if (family === 'k5_add') {
+        const pairs = [
+          { s: 3, d: 4, s1: 8, f: 7, rule: '+4 = +5 − 1', h1: 'Langkah 1: Tambah +5 (manik atas / ibu jari)', h2: 'Langkah 2: Tolak −1 untuk lengkapkan +4' },
+          { s: 4, d: 3, s1: 9, f: 7, rule: '+3 = +5 − 2', h1: 'Langkah 1: Tambah +5 (manik atas / ibu jari)', h2: 'Langkah 2: Tolak −2 untuk lengkapkan +3' },
+          { s: 4, d: 2, s1: 9, f: 6, rule: '+2 = +5 − 3', h1: 'Langkah 1: Tambah +5 (manik atas / ibu jari)', h2: 'Langkah 2: Tolak −3 untuk lengkapkan +2' },
+          { s: 4, d: 1, s1: 9, f: 5, rule: '+1 = +5 − 4', h1: 'Langkah 1: Tambah +5 (manik atas / ibu jari)', h2: 'Langkah 2: Tolak −4 untuk lengkapkan +1' }
+        ];
+        const p = pairs[Math.floor(Math.random() * pairs.length)];
+        return { startVal: p.s, deltaVal: p.d, step1Val: p.s1, finalVal: p.f, currentStep: 0, eqText: `${p.s} + ${p.d} = ?`, ruleText: `Formula: ${p.rule}`, step1Hint: p.h1, step2Hint: p.h2 };
+      }
+      if (family === 'k5_sub') {
+        const pairs = [
+          { s: 7, d: -4, s1: 2, f: 3, rule: '−4 = −5 + 1', h1: 'Langkah 1: Tolak −5 (naikkan manik atas / lipat ibu jari)', h2: 'Langkah 2: Tambah +1 sebagai baki Kawan 5' },
+          { s: 6, d: -3, s1: 1, f: 3, rule: '−3 = −5 + 2', h1: 'Langkah 1: Tolak −5 (naikkan manik atas / lipat ibu jari)', h2: 'Langkah 2: Tambah +2 sebagai baki Kawan 5' },
+          { s: 5, d: -2, s1: 0, f: 3, rule: '−2 = −5 + 3', h1: 'Langkah 1: Tolak −5 (naikkan manik atas / lipat ibu jari)', h2: 'Langkah 2: Tambah +3 sebagai baki Kawan 5' },
+          { s: 5, d: -1, s1: 0, f: 4, rule: '−1 = −5 + 4', h1: 'Langkah 1: Tolak −5 (naikkan manik atas / lipat ibu jari)', h2: 'Langkah 2: Tambah +4 sebagai baki Kawan 5' }
+        ];
+        const p = pairs[Math.floor(Math.random() * pairs.length)];
+        return { startVal: p.s, deltaVal: p.d, step1Val: p.s1, finalVal: p.f, currentStep: 0, eqText: `${p.s} − ${Math.abs(p.d)} = ?`, ruleText: `Formula: ${p.rule}`, step1Hint: p.h1, step2Hint: p.h2 };
+      }
+      if (family === 'k10_add') {
+        const pairs = [
+          { s: 4, d: 9, s1: 14, f: 13, rule: '+9 = +10 − 1', h1: 'Langkah 1: Naikkan +10 di tiang Puluh / tangan kiri', h2: 'Langkah 2: Tolak −1 di tiang Sa / tangan kanan' },
+          { s: 5, d: 8, s1: 15, f: 13, rule: '+8 = +10 − 2', h1: 'Langkah 1: Naikkan +10 di tiang Puluh / tangan kiri', h2: 'Langkah 2: Tolak −2 di tiang Sa / tangan kanan' },
+          { s: 6, d: 7, s1: 16, f: 13, rule: '+7 = +10 − 3', h1: 'Langkah 1: Naikkan +10 di tiang Puluh / tangan kiri', h2: 'Langkah 2: Tolak −3 di tiang Sa / tangan kanan' },
+          { s: 7, d: 6, s1: 17, f: 13, rule: '+6 = +10 − 4', h1: 'Langkah 1: Naikkan +10 di tiang Puluh / tangan kiri', h2: 'Langkah 2: Tolak −4 di tiang Sa / tangan kanan' }
+        ];
+        const p = pairs[Math.floor(Math.random() * pairs.length)];
+        return { startVal: p.s, deltaVal: p.d, step1Val: p.s1, finalVal: p.f, currentStep: 0, eqText: `${p.s} + ${p.d} = ?`, ruleText: `Formula: ${p.rule}`, step1Hint: p.h1, step2Hint: p.h2 };
+      }
+      const pairs = [
+        { s: 13, d: -9, s1: 3, f: 4, rule: '−9 = −10 + 1', h1: 'Langkah 1: Tolak −10 di tiang Puluh / tangan kiri', h2: 'Langkah 2: Tambah +1 di tiang Sa / tangan kanan' },
+        { s: 12, d: -8, s1: 2, f: 4, rule: '−8 = −10 + 2', h1: 'Langkah 1: Tolak −10 di tiang Puluh / tangan kiri', h2: 'Langkah 2: Tambah +2 di tiang Sa / tangan kanan' },
+        { s: 11, d: -7, s1: 1, f: 4, rule: '−7 = −10 + 3', h1: 'Langkah 1: Tolak −10 di tiang Puluh / tangan kiri', h2: 'Langkah 2: Tambah +3 di tiang Sa / tangan kanan' },
+        { s: 12, d: -6, s1: 2, f: 6, rule: '−6 = −10 + 4', h1: 'Langkah 1: Tolak −10 di tiang Puluh / tangan kiri', h2: 'Langkah 2: Tambah +4 di tiang Sa / tangan kanan' }
+      ];
+      const p = pairs[Math.floor(Math.random() * pairs.length)];
+      return { startVal: p.s, deltaVal: p.d, step1Val: p.s1, finalVal: p.f, currentStep: 0, eqText: `${p.s} − ${Math.abs(p.d)} = ?`, ruleText: `Formula: ${p.rule}`, step1Hint: p.h1, step2Hint: p.h2 };
+    }
+
+    window.renderFormulaWorkshopBoard = function() {
+      const board = document.getElementById('formula-ws-board');
+      const tool = document.getElementById('formula-ws-tool')?.value || 'abacus';
+      if (!board) return;
+      const displayVal = formulaWsState.currentStep === 0
+        ? formulaWsState.startVal
+        : (formulaWsState.currentStep === 1 ? formulaWsState.step1Val : formulaWsState.finalVal);
+      board.innerHTML = renderMiniFingerOrAbacusHtml(displayVal, tool, false);
+    };
+
+    window.startFormulaWorkshopRound = function() {
+      playClick();
+      const family = document.getElementById('formula-ws-family')?.value || 'k5_add';
+      formulaWsState = buildFormulaWorkshopProblem(family);
+
+      const eqEl = document.getElementById('formula-ws-equation');
+      const ruleEl = document.getElementById('formula-ws-rule-pill');
+      const instEl = document.getElementById('formula-ws-step-instruction');
+      const btnEl = document.getElementById('btn-formula-ws-step');
+      const fbEl = document.getElementById('formula-ws-feedback');
+
+      if (eqEl) eqEl.innerText = formulaWsState.eqText;
+      if (ruleEl) ruleEl.innerText = formulaWsState.ruleText;
+      if (instEl) instEl.innerText = `Nilai Mula: ${formulaWsState.startVal} • ${formulaWsState.step1Hint}`;
+      if (btnEl) {
+        btnEl.disabled = false;
+        btnEl.innerText = '▶️ Jalankan Langkah 1';
+      }
+      if (fbEl) fbEl.classList.add('hidden');
+      renderFormulaWorkshopBoard();
+    };
+
+    window.advanceFormulaWorkshopStep = function() {
+      playClick();
+      const eqEl = document.getElementById('formula-ws-equation');
+      const instEl = document.getElementById('formula-ws-step-instruction');
+      const btnEl = document.getElementById('btn-formula-ws-step');
+      const fbEl = document.getElementById('formula-ws-feedback');
+
+      if (formulaWsState.currentStep === 0) {
+        formulaWsState.currentStep = 1;
+        renderFormulaWorkshopBoard();
+        if (instEl) instEl.innerText = `Bacaan Semasa: ${formulaWsState.step1Val} • ${formulaWsState.step2Hint}`;
+        if (btnEl) btnEl.innerText = '✅ Jalankan Langkah 2';
+        if (typeof speakCikguKiko === 'function') speakCikguKiko(formulaWsState.step2Hint, true);
+      } else if (formulaWsState.currentStep === 1) {
+        formulaWsState.currentStep = 2;
+        renderFormulaWorkshopBoard();
+        playCheer();
+        triggerConfetti(25);
+        if (typeof addPlayerReward === 'function') addPlayerReward(1, 10);
+        if (eqEl) eqEl.innerText = formulaWsState.eqText.replace('?', String(formulaWsState.finalVal));
+        if (instEl) instEl.innerText = `🎉 Selesai! Nilai Akhir = ${formulaWsState.finalVal}`;
+        if (btnEl) {
+          btnEl.disabled = true;
+          btnEl.innerText = '🌟 Formula Selesai!';
+        }
+        if (fbEl) {
+          fbEl.innerHTML = `👏 Bagus! Anda berjaya mengaplikasikan <b>${formulaWsState.ruleText}</b> (+1 Coin & +10 Markah)!`;
+          fbEl.classList.remove('hidden');
+        }
+      }
+    };
+
+    // Smart Diagnostic Error Feedback (Cikgu Kiko detects ±5 / ±4 upper-bead slips or swapped tens/ones digits)
+    function diagnoseStudentMistake(chosenVal, correctVal) {
+      const c = Number(chosenVal);
+      const a = Number(correctVal);
+      if (!Number.isFinite(c) || !Number.isFinite(a) || c === a) return '';
+      const diff = Math.abs(c - a);
+      if (diff === 5) {
+        return '🔍 Tip Cikgu Kiko: Beza tepat <b>5</b> — semak semula manik atas (manik langit) atau ibu jari anda!';
+      }
+      if (diff === 4) {
+        return '🔍 Tip Cikgu Kiko: Beza <b>4</b> — pastikan nilai manik atas/ibu jari dikira sebagai <b>5</b>, bukan 1!';
+      }
+      if (a >= 10 && a <= 99 && c >= 10 && c <= 99) {
+        const swapped = (a % 10) * 10 + Math.floor(a / 10);
+        if (c === swapped && swapped !== a) {
+          return '🔍 Tip Cikgu Kiko: Digit Puluh & Sa tertukar — ingat tangan kiri / tiang kiri ialah <b>Puluh</b>!';
+        }
+      }
+      return '';
+    }
+
+    if (typeof checkModuleQuestionAnswer === 'function') {
+      const _origCheckAns_v37 = checkModuleQuestionAnswer;
+      checkModuleQuestionAnswer = function(chosen, btnEl) {
+        const q = activeModQuestions[activeModIndex];
+        _origCheckAns_v37(chosen, btnEl);
+        if (q && Number(chosen) !== Number(q.answer)) {
+          const tip = diagnoseStudentMistake(chosen, q.answer);
+          const fb = document.getElementById('mod-q-feedback');
+          if (tip && fb && !fb.innerHTML.includes('Tip Cikgu Kiko')) {
+            fb.innerHTML += `<br><span class="inline-block mt-1 bg-amber-100 text-amber-950 border border-amber-400 px-2.5 py-0.5 rounded-lg text-[11px]">${tip}</span>`;
+          }
+        }
+      };
+    }
   </script>
 </body>
 

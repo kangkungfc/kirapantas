@@ -401,7 +401,7 @@
             <div id="offline-saved-accounts-box" class="space-y-1"></div>
           </div>
           <span class="inline-block text-[9px] font-black text-amber-800 bg-amber-100/80 border border-amber-300 px-2.5 py-0.5 rounded-full tracking-wide">
-            Versi 2.3.35 • Fasa 3: Petunjuk Denyutan Jari/Manik (4s), Mod Kira Dengar & Cuba Kira 60 Saat
+            Versi 2.3.36 • Fasa 4: Hab Jambatan Pra-Anzan & Semi-Anzan (3 Tangga Peralihan Fizikal ke Mental)
           </span>
         </div>
 
@@ -1367,8 +1367,11 @@
         <div class="flex items-center gap-2"><img id="anzan-ops-panda-img" alt="Cikgu Kiko Anzan" class="w-16 h-16 sm:w-20 sm:h-20 object-contain flex-shrink-0 drop-shadow-sm panda-anim-teach" /><h2 id="anzan-screen-title" class="text-lg font-bold text-rose-950">🧠 Akademi Master Anzan</h2></div>
       </div>
 
-      <!-- Tab 3 Latihan Teras Master Abakus & Jari -->
-      <div class="grid grid-cols-3 gap-2">
+      <!-- Tab 4 Latihan Teras Master Abakus & Jari (Termasuk Jambatan Pra-Anzan & Semi-Anzan) -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
+        <button onclick="switchAnzanTab('semi')" id="tab-anzan-semi" class="anzan-tab bubbly-btn bg-white text-slate-700 border-2 border-slate-300 py-2.5 px-2 text-xs font-black">
+          🌉 Semi-Anzan
+        </button>
         <button onclick="switchAnzanTab('flash')" id="tab-anzan-flash" class="anzan-tab bubbly-btn bg-rose-500 text-white border-2 border-rose-800 py-2.5 px-2 text-xs font-black">
           ⚡ Flash Anzan
         </button>
@@ -1378,6 +1381,76 @@
         <button onclick="switchAnzanTab('dictation')" id="tab-anzan-dictation" class="anzan-tab bubbly-btn bg-white text-slate-700 border-2 border-slate-300 py-2.5 px-2 text-xs font-black">
           👂 Dikte Suara
         </button>
+      </div>
+
+      <!-- 0. HAB PRA-ANZAN & SEMI-ANZAN (3 TANGGA PERALIHAN FIZIKAL -> MENTAL) -->
+      <div id="anzan-panel-semi" class="hidden bubbly-card bg-white border-4 border-amber-400 p-4 space-y-3">
+        <div class="text-center">
+          <div class="text-sm font-black text-amber-950">🌉 Jambatan Pra-Anzan & Semi-Anzan (3 Tangga)</div>
+          <p class="text-[11px] font-bold text-slate-600">Latih otak merakam bayangan jari & manik secara berperingkat sebelum beralih ke Anzan penuh!</p>
+        </div>
+
+        <!-- Pemilih 3 Tangga Peralihan -->
+        <div class="grid grid-cols-3 gap-1.5 bg-amber-50 p-1.5 rounded-2xl border-2 border-amber-200">
+          <button type="button" onclick="selectSemiAnzanStep(1)" id="semi-step-btn-1" class="bubbly-btn bg-amber-400 text-amber-950 border-2 border-amber-700 py-2 px-1 text-[10.5px] font-black leading-tight">
+            1️⃣ Kilat Gaya (1.2s)
+          </button>
+          <button type="button" onclick="selectSemiAnzanStep(2)" id="semi-step-btn-2" class="bubbly-btn bg-white text-slate-700 border-2 border-slate-300 py-2 px-1 text-[10.5px] font-black leading-tight">
+            2️⃣ Bayang Minda
+          </button>
+          <button type="button" onclick="selectSemiAnzanStep(3)" id="semi-step-btn-3" class="bubbly-btn bg-white text-slate-700 border-2 border-slate-300 py-2 px-1 text-[10.5px] font-black leading-tight">
+            3️⃣ Semi-Anzan Hibrid
+          </button>
+        </div>
+
+        <!-- Tetapan Alat (Jari vs Sempoa) & Tahap -->
+        <div class="grid grid-cols-2 gap-2 bg-sky-50 p-2.5 rounded-2xl border-2 border-sky-200">
+          <div>
+            <label class="block text-[10px] font-black text-sky-950 mb-0.5">🖐️ / 🧮 Mod Bayangan</label>
+            <select id="semi-anzan-tool" class="w-full text-xs font-black bg-white border-2 border-sky-300 rounded-xl px-2 py-1.5">
+              <option value="finger" selected>🖐️ Jari Chisanbop (0 - 99)</option>
+              <option value="abacus">🧮 Sempoa Soroban (1 - 99)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[10px] font-black text-sky-950 mb-0.5">📊 Tahap Kesukaran</label>
+            <select id="semi-anzan-level" class="w-full text-xs font-black bg-white border-2 border-sky-300 rounded-xl px-2 py-1.5">
+              <option value="basic" selected>Asas (1 - 9)</option>
+              <option value="tens">Puluh (10 - 99)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Pentas Visual Pra-Anzan / Semi-Anzan -->
+        <div id="semi-anzan-stage" class="bg-gradient-to-b from-slate-900 to-indigo-950 text-white rounded-3xl p-4 text-center border-4 border-amber-500 min-h-[210px] flex flex-col items-center justify-center space-y-2">
+          <div id="semi-anzan-badge" class="text-[10px] font-black uppercase tracking-wider bg-amber-400 text-amber-950 px-3 py-0.5 rounded-full">
+            Tangga 1: Kilat Gaya Jari/Manik (1.2 Saat)
+          </div>
+          <div id="semi-anzan-visual-box" class="w-full flex items-center justify-center py-2">
+            <div class="text-xs font-bold text-amber-200 px-3">
+              Tekan <b>"🚀 Mula Latihan Semi-Anzan"</b>! Rajah jari/manik akan dipaparkan 1.2 saat sebelum hilang untuk diuji dalam minda.
+            </div>
+          </div>
+          <div id="semi-anzan-op-cue" class="text-lg sm:text-xl font-display font-bold text-emerald-300 min-h-[28px]"></div>
+        </div>
+
+        <button type="button" id="btn-start-semi-anzan" onclick="startSemiAnzanRound()" class="w-full bubbly-btn bg-gradient-to-r from-amber-400 via-yellow-300 to-orange-400 text-amber-950 font-black text-sm py-3 border-2 border-amber-700 shadow">
+          🚀 Mula Latihan Semi-Anzan
+        </button>
+
+        <!-- Borang Jawapan Semi-Anzan -->
+        <form id="semi-anzan-answer-form" onsubmit="submitSemiAnzanAnswer(event)" class="hidden space-y-2 pt-1">
+          <div class="flex items-center justify-between gap-2">
+            <label class="text-xs font-black text-slate-700">Berapa nilai akhir dalam bayangan anda?</label>
+            <span class="text-[10.5px] font-black bg-emerald-100 text-emerald-900 border border-emerald-300 px-2.5 py-0.5 rounded-full">+2 Coin & +15 Markah</span>
+          </div>
+          <div class="flex gap-2">
+            <input id="semi-anzan-user-input" type="number" required placeholder="Taip jawapan..." class="flex-1 px-4 py-3 rounded-2xl border-2 border-amber-400 font-black text-lg text-center bg-amber-50 focus:outline-none" />
+            <button type="submit" class="bubbly-btn bg-emerald-600 text-white font-black px-5 py-3 border-2 border-emerald-900 text-sm">Semak ✅</button>
+          </div>
+        </form>
+
+        <div id="semi-anzan-feedback" class="hidden rounded-2xl p-3 text-center text-xs font-black"></div>
       </div>
 
       <!-- 1. LATIHAN FLASH ANZAN (KILAS NOMBOR MINDA) -->
@@ -20029,7 +20102,7 @@ ${hostName} menjemput anda berlawan ${rawModeName} sekarang!
 
     window.switchAnzanTab = function(tabName) {
       playClick();
-      ['flash', 'drill', 'dictation'].forEach(t => {
+      ['semi', 'flash', 'drill', 'dictation'].forEach(t => {
         const panel = document.getElementById(`anzan-panel-${t}`);
         const btn = document.getElementById(`tab-anzan-${t}`);
         if (panel) panel.classList.toggle('hidden', t !== tabName);
@@ -20040,6 +20113,7 @@ ${hostName} menjemput anda berlawan ${rawModeName} sekarang!
         }
       });
       const anzanLabels = {
+        semi: 'Jambatan Pra-Anzan & Semi-Anzan',
         flash: 'Akademi Flash Anzan',
         drill: 'Pecut Bentuk Jari/Manik',
         dictation: 'Dikte Kiraan Suara'
@@ -23015,6 +23089,221 @@ ${hostName} menjemput anda berlawan ${rawModeName} sekarang!
         return _origSavePlayerCloud_v35(forceImmediate);
       };
     }
+
+    /* =========================================================================
+       FASA 4 (v2.3.36): HAB PRA-ANZAN & SEMI-ANZAN (3 TANGGA PERALIHAN)
+       ========================================================================= */
+    let activeSemiAnzanStep = 1; // 1 = Kilat Gaya 1.2s, 2 = Bayang Minda (Phantom Outline), 3 = Semi-Anzan Hibrid
+    let semiAnzanTargetAnswer = 0;
+    let semiAnzanTimers = [];
+
+    function clearSemiAnzanTimers() {
+      semiAnzanTimers.forEach(t => clearTimeout(t));
+      semiAnzanTimers = [];
+    }
+
+    function renderMiniStaticAbacusHtml(val, phantomOnly = false) {
+      const tens = Math.floor(val / 10) % 10;
+      const ones = val % 10;
+      const rods = [
+        { label: 'Puluh', d: phantomOnly ? 0 : tens },
+        { label: 'Sa', d: phantomOnly ? 0 : ones }
+      ];
+      return `
+        <div class="inline-flex gap-4 bg-amber-50/95 border-2 ${phantomOnly ? 'border-dashed border-amber-400 opacity-75' : 'border-amber-500'} rounded-2xl px-4 py-2.5 text-slate-900">
+          ${rods.map(r => {
+            const topOn = r.d >= 5;
+            const botCount = r.d % 5;
+            return `
+              <div class="flex flex-col items-center">
+                <div class="text-[10px] font-black text-amber-950 mb-1">${r.label}</div>
+                <div class="w-1.5 h-28 bg-amber-800 rounded-full flex flex-col items-center justify-between py-1">
+                  <div class="h-7 flex items-start justify-center">
+                    <div style="clip-path: polygon(16% 0%, 84% 0%, 100% 50%, 84% 100%, 16% 100%, 0% 50%);"
+                      class="w-8 h-3.5 ${phantomOnly ? 'border border-dashed border-rose-400 bg-transparent' : (topOn ? 'bg-rose-600 translate-y-2.5' : 'bg-rose-200')}"></div>
+                  </div>
+                  <div class="w-9 h-1 bg-amber-950 rounded-full"></div>
+                  <div class="flex flex-col gap-0.5 pt-0.5">
+                    ${[1, 2, 3, 4].map(b => {
+                      const on = b <= botCount;
+                      return `<div style="clip-path: polygon(16% 0%, 84% 0%, 100% 50%, 84% 100%, 16% 100%, 0% 50%);"
+                        class="w-8 h-3 ${phantomOnly ? 'border border-dashed border-amber-600 bg-transparent' : (on ? 'bg-amber-500 -translate-y-1' : 'bg-amber-200')}"></div>`;
+                    }).join('')}
+                  </div>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    function renderMiniFingerOrAbacusHtml(val, tool, phantomOnly = false) {
+      if (tool === 'abacus') {
+        return renderMiniStaticAbacusHtml(val, phantomOnly);
+      }
+      const st = phantomOnly
+        ? { left: [false, false, false, false, false], right: [false, false, false, false, false] }
+        : numberToFingerStates(val);
+      return `
+        <div class="inline-flex items-center justify-center gap-2 bg-white/95 rounded-2xl px-3 py-2 border-2 ${phantomOnly ? 'border-dashed border-sky-400 opacity-80' : 'border-sky-400'}">
+          ${renderRealisticHandSVG('left', st.left, false, 'w-24 h-28')}
+          ${renderRealisticHandSVG('right', st.right, false, 'w-24 h-28')}
+        </div>
+      `;
+    }
+
+    window.selectSemiAnzanStep = function(stepNum) {
+      playClick();
+      clearSemiAnzanTimers();
+      activeSemiAnzanStep = stepNum;
+      [1, 2, 3].forEach(n => {
+        const b = document.getElementById(`semi-step-btn-${n}`);
+        if (!b) return;
+        b.className = n === stepNum
+          ? 'bubbly-btn bg-amber-400 text-amber-950 border-2 border-amber-700 py-2 px-1 text-[10.5px] font-black leading-tight'
+          : 'bubbly-btn bg-white text-slate-700 border-2 border-slate-300 py-2 px-1 text-[10.5px] font-black leading-tight';
+      });
+      const badge = document.getElementById('semi-anzan-badge');
+      const vBox = document.getElementById('semi-anzan-visual-box');
+      const opCue = document.getElementById('semi-anzan-op-cue');
+      const form = document.getElementById('semi-anzan-answer-form');
+      const fb = document.getElementById('semi-anzan-feedback');
+      if (form) form.classList.add('hidden');
+      if (fb) fb.classList.add('hidden');
+      if (opCue) opCue.innerText = '';
+
+      const stepMeta = {
+        1: {
+          badge: 'Tangga 1: Kilat Gaya Jari/Manik (1.2 Saat)',
+          desc: 'Rajah jari atau manik akan dipaparkan selama <b>1.2 saat</b> sahaja. Rakam imejnya dan teka nilainya!'
+        },
+        2: {
+          badge: 'Tangga 2: Semi-Anzan Bayang Minda (Rangka Kosong)',
+          desc: 'Lihat rangka tangan/sempoa kosong sambil operasi muncul satu demi satu. Bayangkan pergerakan di atas rangka!'
+        },
+        3: {
+          badge: 'Tangga 3: Semi-Anzan Hibrid (Imej Mula + Operasi Mental)',
+          desc: 'Nombor pertama ditunjuk sebagai <b>imej jari/manik</b>, kemudian operasi seterusnya dikira dalam minda!'
+        }
+      };
+      const meta = stepMeta[stepNum] || stepMeta[1];
+      if (badge) badge.innerText = meta.badge;
+      if (vBox) vBox.innerHTML = `<div class="text-xs font-bold text-amber-200 px-3">${meta.desc}</div>`;
+    };
+
+    window.startSemiAnzanRound = function() {
+      playClick();
+      clearSemiAnzanTimers();
+      const tool = document.getElementById('semi-anzan-tool')?.value || 'finger';
+      const lvl = document.getElementById('semi-anzan-level')?.value || 'basic';
+      const maxVal = lvl === 'tens' ? 89 : 9;
+      const vBox = document.getElementById('semi-anzan-visual-box');
+      const opCue = document.getElementById('semi-anzan-op-cue');
+      const form = document.getElementById('semi-anzan-answer-form');
+      const fb = document.getElementById('semi-anzan-feedback');
+      const inp = document.getElementById('semi-anzan-user-input');
+
+      if (form) form.classList.add('hidden');
+      if (fb) fb.classList.add('hidden');
+      if (inp) inp.value = '';
+      if (opCue) opCue.innerText = '';
+
+      if (activeSemiAnzanStep === 1) {
+        // Tangga 1: Flash Subitizing (1.2s)
+        const target = Math.floor(Math.random() * maxVal) + 1;
+        semiAnzanTargetAnswer = target;
+        if (vBox) vBox.innerHTML = renderMiniFingerOrAbacusHtml(target, tool, false);
+        if (opCue) opCue.innerText = '👀 Perhatikan susunan ini...';
+        const t1 = setTimeout(() => {
+          if (vBox) {
+            vBox.innerHTML = `<div class="text-3xl font-black text-amber-300 py-6">❓ Hilang! Berapa nilainya tadi?</div>`;
+          }
+          if (opCue) opCue.innerText = '';
+          if (form) form.classList.remove('hidden');
+          if (inp) inp.focus();
+        }, 1200);
+        semiAnzanTimers.push(t1);
+      } else if (activeSemiAnzanStep === 2) {
+        // Tangga 2: Phantom Outline + 3 Sequential Operations
+        const n1 = Math.floor(Math.random() * (lvl === 'tens' ? 40 : 5)) + 1;
+        const n2 = Math.floor(Math.random() * (lvl === 'tens' ? 35 : 4)) + 1;
+        const n3 = Math.floor(Math.random() * Math.min(n1 + n2 - 1, lvl === 'tens' ? 25 : 4)) + 1;
+        semiAnzanTargetAnswer = n1 + n2 - n3;
+        if (vBox) vBox.innerHTML = renderMiniFingerOrAbacusHtml(0, tool, true);
+
+        const steps = [
+          { text: `Mula: +${n1}`, delay: 200 },
+          { text: `Tambah: +${n2}`, delay: 1600 },
+          { text: `Tolak: -${n3}`, delay: 3000 }
+        ];
+        steps.forEach(s => {
+          semiAnzanTimers.push(setTimeout(() => {
+            if (opCue) opCue.innerText = s.text;
+            if (typeof speakCikguKiko === 'function') speakCikguKiko(s.text.replace('+', 'tambah ').replace('-', 'tolak '), true);
+          }, s.delay));
+        });
+        semiAnzanTimers.push(setTimeout(() => {
+          if (opCue) opCue.innerText = '🧠 Berapa baki di atas bayangan anda?';
+          if (form) form.classList.remove('hidden');
+          if (inp) inp.focus();
+        }, 4400));
+      } else {
+        // Tangga 3: Hybrid (First number shown as actual Finger/Abacus image, followed by 2 mental ops)
+        const n1 = Math.floor(Math.random() * (lvl === 'tens' ? 45 : 6)) + 1;
+        const n2 = Math.floor(Math.random() * (lvl === 'tens' ? 30 : 3)) + 1;
+        const n3 = Math.floor(Math.random() * Math.min(n1 + n2 - 1, lvl === 'tens' ? 20 : 4)) + 1;
+        semiAnzanTargetAnswer = n1 + n2 - n3;
+
+        if (vBox) vBox.innerHTML = renderMiniFingerOrAbacusHtml(n1, tool, false);
+        if (opCue) opCue.innerText = `1️⃣ Gambar Mula (Rakam imej ini!)`;
+
+        semiAnzanTimers.push(setTimeout(() => {
+          if (vBox) vBox.innerHTML = renderMiniFingerOrAbacusHtml(0, tool, true);
+          if (opCue) opCue.innerText = `2️⃣ Tambah +${n2} dalam minda!`;
+        }, 1600));
+
+        semiAnzanTimers.push(setTimeout(() => {
+          if (opCue) opCue.innerText = `3️⃣ Tolak -${n3} dalam minda!`;
+        }, 3200));
+
+        semiAnzanTimers.push(setTimeout(() => {
+          if (vBox) vBox.innerHTML = `<div class="text-2xl font-black text-emerald-300 py-6">✨ Selesai! Taip jawapan anda</div>`;
+          if (opCue) opCue.innerText = '';
+          if (form) form.classList.remove('hidden');
+          if (inp) inp.focus();
+        }, 4700));
+      }
+    };
+
+    window.submitSemiAnzanAnswer = function(e) {
+      if (e) e.preventDefault();
+      const inp = document.getElementById('semi-anzan-user-input');
+      const fb = document.getElementById('semi-anzan-feedback');
+      const form = document.getElementById('semi-anzan-answer-form');
+      const vBox = document.getElementById('semi-anzan-visual-box');
+      const tool = document.getElementById('semi-anzan-tool')?.value || 'finger';
+      if (!inp || !fb) return;
+
+      const userVal = parseInt(inp.value, 10);
+      if (form) form.classList.add('hidden');
+      if (vBox) vBox.innerHTML = renderMiniFingerOrAbacusHtml(semiAnzanTargetAnswer, tool, false);
+
+      if (userVal === semiAnzanTargetAnswer) {
+        playCheer();
+        triggerConfetti(35);
+        if (typeof addPlayerReward === 'function') {
+          addPlayerReward(2, 15);
+        }
+        fb.className = 'rounded-2xl p-3 text-center text-xs font-black bg-emerald-100 text-emerald-950 border-2 border-emerald-400';
+        fb.innerHTML = `🎉 Tepat sekali! Jawapannya ialah <b>${semiAnzanTargetAnswer}</b>! Anda dapat <b>+2 Coin</b> & <b>+15 Markah</b>!`;
+      } else {
+        playWrong();
+        fb.className = 'rounded-2xl p-3 text-center text-xs font-black bg-rose-100 text-rose-950 border-2 border-rose-400';
+        fb.innerHTML = `💡 Hampir tepat! Jawapan anda <b>${isNaN(userVal) ? '-' : userVal}</b>, manakala susunan sebenar ialah <b>${semiAnzanTargetAnswer}</b>. Cuba lagi!`;
+      }
+      fb.classList.remove('hidden');
+    };
   </script>
 </body>
 

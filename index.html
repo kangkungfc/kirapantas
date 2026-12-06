@@ -401,7 +401,7 @@
             <div id="offline-saved-accounts-box" class="space-y-1"></div>
           </div>
           <span class="inline-block text-[9px] font-black text-amber-800 bg-amber-100/80 border border-amber-300 px-2.5 py-0.5 rounded-full tracking-wide">
-            Versi 2.3.37 • Fasa 5: Bengkel Formula Kawan 5/10 (2-Langkah), Pintasan Semi-Anzan & Diagnosis Kesilapan Pintar
+            Versi 2.3.39 • Pembaikan Global Scope & Pemisahan Skrin Khusus Hab Semi-Anzan vs Akademi Master Anzan
           </span>
         </div>
 
@@ -1375,30 +1375,27 @@
     <!-- ========================================================
          SKRIN 8: AKADEMI MASTER ANZAN & PECUT (FLASH, SPEED DRILL, DIKTE)
          ======================================================== -->
-    <section id="screen-anzan" class="hidden space-y-4">
+    <!-- ========================================================
+         SKRIN KHUSUS: HAB JAMBATAN PRA-ANZAN & SEMI-ANZAN + FORMULA 5/10
+         ======================================================== -->
+    <section id="screen-semi-anzan" class="hidden space-y-4">
       <div class="flex items-center justify-between">
-        <button id="btn-anzan-back" onclick="navTo('home')" class="bubbly-btn bg-white border-2 border-slate-300 px-3 py-2 text-xs font-black text-slate-700">⬅️ Menu Utama</button>
-        <div class="flex items-center gap-2"><img id="anzan-ops-panda-img" alt="Cikgu Kiko Anzan" class="w-16 h-16 sm:w-20 sm:h-20 object-contain flex-shrink-0 drop-shadow-sm panda-anim-teach" /><h2 id="anzan-screen-title" class="text-lg font-bold text-rose-950">🧠 Akademi Master Anzan</h2></div>
+        <button type="button" onclick="navTo('home')" class="bubbly-btn bg-white border-2 border-slate-300 px-3 py-2 text-xs font-black text-slate-700">⬅️ Menu Utama</button>
+        <div class="flex items-center gap-2">
+          <h2 id="semi-anzan-screen-title" class="text-base sm:text-lg font-bold text-amber-950">🌉 Hab Pra-Anzan & Semi-Anzan</h2>
+        </div>
       </div>
 
-      <!-- Tab 5 Latihan Teras Master Abakus & Jari (Jambatan Semi-Anzan + Bengkel Formula 5/10) -->
-      <div class="grid grid-cols-2 sm:grid-cols-5 gap-1.5">
-        <button onclick="switchAnzanTab('semi')" id="tab-anzan-semi" class="anzan-tab bubbly-btn bg-white text-slate-700 border-2 border-slate-300 py-2 px-1.5 text-[11px] font-black">
-          🌉 Semi-Anzan
+      <!-- Menu Khusus 2 Mod Jambatan (Terasing Sepenuhnya dari Master Anzan) -->
+      <div class="grid grid-cols-2 gap-2">
+        <button type="button" onclick="switchSemiAnzanHubTab('semi')" id="tab-anzan-semi" class="bubbly-btn bg-amber-500 text-white border-2 border-amber-800 py-2.5 px-2 text-xs font-black">
+          🌉 Semi-Anzan (3 Tangga)
         </button>
-        <button onclick="switchAnzanTab('formula')" id="tab-anzan-formula" class="anzan-tab bubbly-btn bg-white text-slate-700 border-2 border-slate-300 py-2 px-1.5 text-[11px] font-black">
+        <button type="button" onclick="switchSemiAnzanHubTab('formula')" id="tab-anzan-formula" class="bubbly-btn bg-white text-slate-700 border-2 border-slate-300 py-2.5 px-2 text-xs font-black">
           🧩 Formula 5/10
         </button>
-        <button onclick="switchAnzanTab('flash')" id="tab-anzan-flash" class="anzan-tab bubbly-btn bg-rose-500 text-white border-2 border-rose-800 py-2 px-1.5 text-[11px] font-black">
-          ⚡ Flash Anzan
-        </button>
-        <button onclick="switchAnzanTab('drill')" id="tab-anzan-drill" class="anzan-tab bubbly-btn bg-white text-slate-700 border-2 border-slate-300 py-2 px-1.5 text-[11px] font-black">
-          🎯 Pecut Jari/Manik
-        </button>
-        <button onclick="switchAnzanTab('dictation')" id="tab-anzan-dictation" class="anzan-tab bubbly-btn bg-white text-slate-700 border-2 border-slate-300 py-2 px-1.5 text-[11px] font-black col-span-2 sm:col-span-1">
-          👂 Dikte Suara
-        </button>
       </div>
+
 
       <!-- 0. HAB PRA-ANZAN & SEMI-ANZAN (3 TANGGA PERALIHAN FIZIKAL -> MENTAL) -->
       <div id="anzan-panel-semi" class="hidden bubbly-card bg-white border-4 border-amber-400 p-4 space-y-3">
@@ -1448,8 +1445,13 @@
 
         <!-- Pentas Visual Pra-Anzan / Semi-Anzan -->
         <div id="semi-anzan-stage" class="bg-gradient-to-b from-slate-900 to-indigo-950 text-white rounded-3xl p-4 text-center border-4 border-amber-500 min-h-[210px] flex flex-col items-center justify-center space-y-2">
-          <div id="semi-anzan-badge" class="text-[10px] font-black uppercase tracking-wider bg-amber-400 text-amber-950 px-3 py-0.5 rounded-full">
-            Tangga 1: Kilat Gaya Jari/Manik (1.2 Saat)
+          <div class="flex flex-wrap items-center justify-center gap-1.5">
+            <div id="semi-anzan-badge" class="text-[10px] font-black uppercase tracking-wider bg-amber-400 text-amber-950 px-3 py-0.5 rounded-full">
+              Tangga 1: Kilat Gaya Jari/Manik (1.2 Saat)
+            </div>
+            <div id="semi-anzan-mastery-pill" class="text-[10px] font-black bg-emerald-500/25 text-emerald-200 border border-emerald-400/50 px-2.5 py-0.5 rounded-full">
+              🏅 Rekod Mental: 0 Tepat
+            </div>
           </div>
           <div id="semi-anzan-visual-box" class="w-full flex items-center justify-center py-2">
             <div class="text-xs font-bold text-amber-200 px-3">
@@ -1485,21 +1487,29 @@
           <p class="text-[11px] font-bold text-slate-600">Kuasai teknik pinjaman 2-pergerakan pada sempoa & jari langkah demi langkah!</p>
         </div>
 
-        <div class="grid grid-cols-2 gap-2 bg-teal-50 p-2.5 rounded-2xl border-2 border-teal-200">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-1.5 bg-teal-50 p-2.5 rounded-2xl border-2 border-teal-200">
           <div>
-            <label class="block text-[10px] font-black text-teal-950 mb-0.5">🎯 Pilih Keluarga Formula</label>
+            <label class="block text-[10px] font-black text-teal-950 mb-0.5">🎯 Keluarga Formula</label>
             <select id="formula-ws-family" onchange="startFormulaWorkshopRound()" class="w-full text-xs font-black bg-white border-2 border-teal-300 rounded-xl px-2 py-1.5">
-              <option value="k5_add" selected>✋ Kawan Kecil 5 (+4, +3, +2, +1)</option>
-              <option value="k5_sub">✋ Kawan Kecil 5 (-4, -3, -2, -1)</option>
-              <option value="k10_add">🔟 Kawan Besar 10 (+9 hingga +1)</option>
-              <option value="k10_sub">🔟 Kawan Besar 10 (-9 hingga -1)</option>
+              <option value="k5_add" selected>✋ Kawan 5 (+4..+1)</option>
+              <option value="k5_sub">✋ Kawan 5 (-4..-1)</option>
+              <option value="k10_add">🔟 Kawan 10 (+9..+1)</option>
+              <option value="k10_sub">🔟 Kawan 10 (-9..-1)</option>
+              <option value="combo">🔥 Kombo (Kawan 5 + 10)</option>
             </select>
           </div>
           <div>
-            <label class="block text-[10px] font-black text-teal-950 mb-0.5">🖐️ / 🧮 Mod Paparan</label>
+            <label class="block text-[10px] font-black text-teal-950 mb-0.5">🖐️/🧮 Alat</label>
             <select id="formula-ws-tool" onchange="renderFormulaWorkshopBoard()" class="w-full text-xs font-black bg-white border-2 border-teal-300 rounded-xl px-2 py-1.5">
-              <option value="abacus" selected>🧮 Sempoa 2-Tiang (Puluh & Sa)</option>
-              <option value="finger">🖐️ Jari Chisanbop (0 - 99)</option>
+              <option value="abacus" selected>🧮 Sempoa 2-Tiang</option>
+              <option value="finger">🖐️ Jari Chisanbop</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[10px] font-black text-teal-950 mb-0.5">👆 Cara Latihan</label>
+            <select id="formula-ws-mode" onchange="renderFormulaWorkshopBoard()" class="w-full text-xs font-black bg-white border-2 border-teal-300 rounded-xl px-2 py-1.5">
+              <option value="touch" selected>👆 Uji Sentuhan Manik/Jari</option>
+              <option value="demo">▶️ Panduan Klik Langkah</option>
             </select>
           </div>
         </div>
@@ -1528,6 +1538,27 @@
         <div id="formula-ws-feedback" class="hidden rounded-2xl p-3 text-center text-xs font-black bg-emerald-100 text-emerald-950 border-2 border-emerald-400"></div>
       </div>
 
+
+    </section>
+
+    <section id="screen-anzan" class="hidden space-y-4">
+      <div class="flex items-center justify-between">
+        <button id="btn-anzan-back" onclick="navTo('home')" class="bubbly-btn bg-white border-2 border-slate-300 px-3 py-2 text-xs font-black text-slate-700">⬅️ Menu Utama</button>
+        <div class="flex items-center gap-2"><img id="anzan-ops-panda-img" alt="Cikgu Kiko Anzan" class="w-16 h-16 sm:w-20 sm:h-20 object-contain flex-shrink-0 drop-shadow-sm panda-anim-teach" /><h2 id="anzan-screen-title" class="text-lg font-bold text-rose-950">🧠 Akademi Master Anzan</h2></div>
+      </div>
+
+      <!-- Tab 3 Latihan Teras Master Abakus & Jari (Kemas & Tidak Bercampur) -->
+      <div class="grid grid-cols-3 gap-1.5">
+        <button onclick="switchAnzanTab('flash')" id="tab-anzan-flash" class="anzan-tab bubbly-btn bg-rose-500 text-white border-2 border-rose-800 py-2.5 px-2 text-xs font-black">
+          ⚡ Flash Anzan
+        </button>
+        <button onclick="switchAnzanTab('drill')" id="tab-anzan-drill" class="anzan-tab bubbly-btn bg-white text-slate-700 border-2 border-slate-300 py-2.5 px-2 text-xs font-black">
+          🎯 Pecut Jari/Manik
+        </button>
+        <button onclick="switchAnzanTab('dictation')" id="tab-anzan-dictation" class="anzan-tab bubbly-btn bg-white text-slate-700 border-2 border-slate-300 py-2.5 px-2 text-xs font-black">
+          👂 Dikte Suara
+        </button>
+      </div>
       <!-- 1. LATIHAN FLASH ANZAN (KILAS NOMBOR MINDA) -->
       <div id="anzan-panel-flash" class="bubbly-card bg-white border-4 border-rose-400 p-4 space-y-3">
         <div class="text-center">
@@ -15220,7 +15251,43 @@ Klik pautan di bawah untuk cuba sekarang (percuma & daftar nama dalam 10 saat sa
     }
 
     window.navTo = function(screenName) {
-      if (typeof syncPandaMascotImages === 'function') syncPandaMascotImages();
+      
+    // Expose ES-module functions & live state variables to global window for classic scripts
+    Object.assign(window, {
+      playClick,
+      playCheer,
+      playWrong,
+      triggerConfetti,
+      addPlayerReward,
+      savePlayerCloud,
+      syncPlayerUI,
+      renderHelperFingersBoard,
+      renderHelperAbacus,
+      numberToFingerStates,
+      renderRealisticHandSVG,
+      renderScoreboardList,
+      showAppToast,
+      applyAppLanguageUI,
+      evaluateKinaestheticPracticeMatch,
+      isQuestionVisualReadingType,
+      renderCurrentModuleQuestion,
+      JARI_TRACK_IDS,
+      helperAbacusState,
+      get checkModuleQuestionAnswer() { return checkModuleQuestionAnswer; },
+      set checkModuleQuestionAnswer(fn) { checkModuleQuestionAnswer = fn; },
+      get currentPlayer() { return currentPlayer; },
+      set currentPlayer(v) { currentPlayer = v; },
+      get activeModId() { return activeModId; },
+      get activeModIndex() { return activeModIndex; },
+      get activeModQuestions() { return activeModQuestions; },
+      get isKinaestheticPracticeActive() { return isKinaestheticPracticeActive; },
+      get isCurrentModDemoRunning() { return isCurrentModDemoRunning; },
+      get kinaestheticAutoSubmitted() { return kinaestheticAutoSubmitted; },
+      get helperFingerLeft() { return helperFingerLeft; },
+      get helperFingerRight() { return helperFingerRight; },
+      get lastScoreboardPlayers() { return lastScoreboardPlayers; }
+    });
+    if (typeof syncPandaMascotImages === 'function') syncPandaMascotImages();
       playClick();
       if (screenName === 'arena') setAdaptiveBgmScene('arena');
       else if (screenName === 'anzan') setAdaptiveBgmScene('muted_focus');
@@ -15228,7 +15295,7 @@ Klik pautan di bawah untuk cuba sekarang (percuma & daftar nama dalam 10 saat sa
       if (screenName !== 'reflex' && typeof clearReflexDrillTimer === 'function') {
         clearReflexDrillTimer();
       }
-      ['home', 'modules', 'reflex', 'simulator', 'abacus', 'quiz', 'rewards', 'scoreboard', 'anzan', 'account', 'admin', 'arena', 'parent'].forEach(s => {
+      ['home', 'modules', 'reflex', 'simulator', 'abacus', 'quiz', 'rewards', 'scoreboard', 'anzan', 'semi-anzan', 'account', 'admin', 'arena', 'parent'].forEach(s => {
         const el = document.getElementById(`screen-${s}`);
         if (el) el.classList.add('hidden');
       });
@@ -20177,7 +20244,7 @@ ${hostName} menjemput anda berlawan ${rawModeName} sekarang!
 
     window.switchAnzanTab = function(tabName) {
       playClick();
-      ['semi', 'formula', 'flash', 'drill', 'dictation'].forEach(t => {
+      ['flash', 'drill', 'dictation'].forEach(t => {
         const panel = document.getElementById(`anzan-panel-${t}`);
         const btn = document.getElementById(`tab-anzan-${t}`);
         if (panel) panel.classList.toggle('hidden', t !== tabName);
@@ -23388,11 +23455,35 @@ ${hostName} menjemput anda berlawan ${rawModeName} sekarang!
     /* =========================================================================
        FASA 5 (v2.3.37): BENGKEL FORMULA KAWAN 5/10 & DIAGNOSIS KESILAPAN PINTAR
        ========================================================================= */
-    window.openSemiAnzanHubDirect = function() {
-      navTo('anzan');
-      if (typeof switchAnzanTab === 'function') {
-        switchAnzanTab('semi');
+    window.switchSemiAnzanHubTab = function(tabName) {
+      if (typeof playClick === 'function') playClick();
+      const semiPanel = document.getElementById('anzan-panel-semi');
+      const formPanel = document.getElementById('anzan-panel-formula');
+      const semiBtn = document.getElementById('tab-anzan-semi');
+      const formBtn = document.getElementById('tab-anzan-formula');
+      const isSemi = tabName !== 'formula';
+      if (semiPanel) semiPanel.classList.toggle('hidden', !isSemi);
+      if (formPanel) formPanel.classList.toggle('hidden', isSemi);
+      if (semiBtn) {
+        semiBtn.className = isSemi
+          ? 'bubbly-btn bg-amber-500 text-white border-2 border-amber-800 py-2.5 px-2 text-xs font-black'
+          : 'bubbly-btn bg-white text-slate-700 border-2 border-slate-300 py-2.5 px-2 text-xs font-black';
       }
+      if (formBtn) {
+        formBtn.className = !isSemi
+          ? 'bubbly-btn bg-teal-600 text-white border-2 border-teal-900 py-2.5 px-2 text-xs font-black'
+          : 'bubbly-btn bg-white text-slate-700 border-2 border-slate-300 py-2.5 px-2 text-xs font-black';
+      }
+      if (!isSemi && typeof startFormulaWorkshopRound === 'function') {
+        startFormulaWorkshopRound();
+      } else if (isSemi && typeof syncSemiAnzanMasteryUI === 'function') {
+        syncSemiAnzanMasteryUI();
+      }
+    };
+
+    window.openSemiAnzanHubDirect = function(initialTab = 'semi') {
+      navTo('semi-anzan');
+      window.switchSemiAnzanHubTab(initialTab);
     };
 
     let formulaWsState = {
@@ -23545,6 +23636,249 @@ ${hostName} menjemput anda berlawan ${rawModeName} sekarang!
             fb.innerHTML += `<br><span class="inline-block mt-1 bg-amber-100 text-amber-950 border border-amber-400 px-2.5 py-0.5 rounded-lg text-[11px]">${tip}</span>`;
           }
         }
+      };
+    }
+
+    /* =========================================================================
+       FASA 6 (v2.3.38): UJI SENTUHAN FORMULA KOMBO, PENJEJAK MENTAL & 4-BAHASA
+       ========================================================================= */
+    let formulaWsInteractiveVal = 0;
+
+    function getStudentMentalRankBadge() {
+      if (!currentPlayer) return '';
+      const sStats = currentPlayer.semiAnzanStats || { step1: 0, step2: 0, step3: 0 };
+      const fCount = Number(currentPlayer.formulaWsMastered || 0);
+      const totalMental = (sStats.step1 || 0) + (sStats.step2 || 0) + (sStats.step3 || 0) + fCount;
+      if (totalMental >= 15) return '🧠 Lencana Mental: Master Semi-Anzan & Formula';
+      if (totalMental >= 6) return '👁️ Lencana Mental: Bayang Minda Aktif';
+      if (totalMental >= 1) return '🦅 Lencana Mental: Mata Helang Kilat';
+      return '';
+    }
+
+    function syncSemiAnzanMasteryUI() {
+      const pill = document.getElementById('semi-anzan-mastery-pill');
+      if (!pill || !currentPlayer) return;
+      const sStats = currentPlayer.semiAnzanStats || { step1: 0, step2: 0, step3: 0 };
+      const tot = (sStats.step1 || 0) + (sStats.step2 || 0) + (sStats.step3 || 0);
+      pill.innerText = `🏅 Rekod Mental: ${tot} Tepat (T1:${sStats.step1 || 0} • T2:${sStats.step2 || 0} • T3:${sStats.step3 || 0})`;
+    }
+
+    // Extend `buildFormulaWorkshopProblem` to include `'combo'` (Kawan 5 + Kawan 10 combined!)
+    const _origBuildFormulaProblem_v38 = buildFormulaWorkshopProblem;
+    buildFormulaWorkshopProblem = function(family) {
+      if (family === 'combo') {
+        const pairs = [
+          { s: 6, d: 7, s1: 11, f: 13, rule: '+7 = +10 − 5 + 2 (Kombo)', h1: 'Langkah 1: Naikkan +10 (Puluh) & tolak −5 (Langit) → jadi 11', h2: 'Langkah 2: Tambah +2 (manik bawah) → hasil 13!' },
+          { s: 7, d: 6, s1: 12, f: 13, rule: '+6 = +10 − 5 + 1 (Kombo)', h1: 'Langkah 1: Naikkan +10 (Puluh) & tolak −5 (Langit) → jadi 12', h2: 'Langkah 2: Tambah +1 (manik bawah) → hasil 13!' },
+          { s: 13, d: -7, s1: 8, f: 6, rule: '−7 = −10 + 5 − 2 (Kombo)', h1: 'Langkah 1: Tolak −10 (Puluh) & turun +5 (Langit) → jadi 8', h2: 'Langkah 2: Tolak −2 (manik bawah) → hasil 6!' },
+          { s: 14, d: -8, s1: 9, f: 6, rule: '−8 = −10 + 5 − 3 (Kombo)', h1: 'Langkah 1: Tolak −10 (Puluh) & turun +5 (Langit) → jadi 9', h2: 'Langkah 2: Tolak −3 (manik bawah) → hasil 6!' }
+        ];
+        const p = pairs[Math.floor(Math.random() * pairs.length)];
+        return {
+          startVal: p.s,
+          deltaVal: p.d,
+          step1Val: p.s1,
+          finalVal: p.f,
+          currentStep: 0,
+          eqText: `${p.s} ${p.d >= 0 ? '+' : '−'} ${Math.abs(p.d)} = ?`,
+          ruleText: `Formula: ${p.rule}`,
+          step1Hint: p.h1,
+          step2Hint: p.h2
+        };
+      }
+      return _origBuildFormulaProblem_v38(family);
+    };
+
+    window.toggleFormulaWsInteractiveAbacus = function(rodIdx, part, beadIdx) {
+      playClick();
+      const tens = Math.floor(formulaWsInteractiveVal / 10) % 10;
+      const ones = formulaWsInteractiveVal % 10;
+      let d = rodIdx === 0 ? tens : ones;
+      let top = d >= 5;
+      let bot = d % 5;
+      if (part === 'top') {
+        top = !top;
+      } else {
+        bot = (bot === beadIdx) ? beadIdx - 1 : beadIdx;
+      }
+      const newD = (top ? 5 : 0) + bot;
+      formulaWsInteractiveVal = rodIdx === 0 ? (newD * 10 + ones) : (tens * 10 + newD);
+      renderFormulaWorkshopBoard();
+      checkFormulaWsInteractiveGoal();
+    };
+
+    window.toggleFormulaWsInteractiveFinger = function(side, idx) {
+      playClick();
+      const st = numberToFingerStates(formulaWsInteractiveVal);
+      if (side === 'left') st.left[idx] = !st.left[idx];
+      else st.right[idx] = !st.right[idx];
+      const calcH = (arr, m) => (arr[0] ? 5 * m : 0) + [1, 2, 3, 4].reduce((acc, i) => acc + (arr[i] ? m : 0), 0);
+      formulaWsInteractiveVal = calcH(st.left, 10) + calcH(st.right, 1);
+      renderFormulaWorkshopBoard();
+      checkFormulaWsInteractiveGoal();
+    };
+
+    function checkFormulaWsInteractiveGoal() {
+      const mode = document.getElementById('formula-ws-mode')?.value || 'touch';
+      if (mode !== 'touch') return;
+      if (formulaWsState.currentStep === 0 && formulaWsInteractiveVal === formulaWsState.step1Val) {
+        advanceFormulaWorkshopStep();
+      } else if (formulaWsState.currentStep === 1 && formulaWsInteractiveVal === formulaWsState.finalVal) {
+        advanceFormulaWorkshopStep();
+      }
+    }
+
+    function renderInteractiveFormulaBoardHtml(val, tool) {
+      if (tool === 'finger') {
+        const st = numberToFingerStates(val);
+        return `
+          <div class="inline-flex flex-col items-center gap-1 bg-white/95 rounded-2xl px-3 py-2 border-2 border-teal-400 text-slate-900">
+            <div class="flex items-center justify-center gap-2">
+              ${renderRealisticHandSVG('left', st.left, true, 'w-24 h-28', 'toggleFormulaWsInteractiveFinger')}
+              ${renderRealisticHandSVG('right', st.right, true, 'w-24 h-28', 'toggleFormulaWsInteractiveFinger')}
+            </div>
+            <div class="text-xs font-black text-teal-950">Bacaan Jari Semasa: <span class="text-emerald-700 text-sm">${val}</span></div>
+          </div>
+        `;
+      }
+      const tens = Math.floor(val / 10) % 10;
+      const ones = val % 10;
+      const rods = [
+        { label: 'Puluh', d: tens },
+        { label: 'Sa', d: ones }
+      ];
+      return `
+        <div class="inline-flex flex-col items-center gap-1 bg-amber-50/95 border-2 border-amber-500 rounded-2xl px-4 py-2 text-slate-900">
+          <div class="flex gap-5">
+            ${rods.map((r, rIdx) => {
+              const topOn = r.d >= 5;
+              const botCount = r.d % 5;
+              return `
+                <div class="flex flex-col items-center">
+                  <div class="text-[10px] font-black text-amber-950 mb-1">${r.label}</div>
+                  <div class="w-1.5 h-28 bg-amber-800 rounded-full flex flex-col items-center justify-between py-1">
+                    <div class="h-7 flex items-start justify-center">
+                      <button type="button" onclick="toggleFormulaWsInteractiveAbacus(${rIdx}, 'top', 0)"
+                        style="clip-path: polygon(16% 0%, 84% 0%, 100% 50%, 84% 100%, 16% 100%, 0% 50%);"
+                        class="bead-transition w-8 h-3.5 ${topOn ? 'bg-rose-600 translate-y-2.5' : 'bg-rose-200'}"></button>
+                    </div>
+                    <div class="w-9 h-1 bg-amber-950 rounded-full"></div>
+                    <div class="flex flex-col gap-0.5 pt-0.5">
+                      ${[1, 2, 3, 4].map(b => {
+                        const on = b <= botCount;
+                        return `<button type="button" onclick="toggleFormulaWsInteractiveAbacus(${rIdx}, 'bot', ${b})"
+                          style="clip-path: polygon(16% 0%, 84% 0%, 100% 50%, 84% 100%, 16% 100%, 0% 50%);"
+                          class="bead-transition w-8 h-3 ${on ? 'bg-amber-500 -translate-y-1' : 'bg-amber-200'}"></button>`;
+                      }).join('')}
+                    </div>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+          <div class="text-xs font-black text-amber-950 mt-0.5">Bacaan Sempoa Semasa: <span class="text-emerald-700 text-sm">${val}</span></div>
+        </div>
+      `;
+    }
+
+    // Override `renderFormulaWorkshopBoard` & `startFormulaWorkshopRound` & `advanceFormulaWorkshopStep` to support Interactive Touch Mode & track mastery
+    const _origStartFormulaRound_v38 = startFormulaWorkshopRound;
+    startFormulaWorkshopRound = function() {
+      _origStartFormulaRound_v38();
+      formulaWsInteractiveVal = formulaWsState.startVal;
+      renderFormulaWorkshopBoard();
+    };
+
+    renderFormulaWorkshopBoard = function() {
+      const board = document.getElementById('formula-ws-board');
+      const tool = document.getElementById('formula-ws-tool')?.value || 'abacus';
+      const mode = document.getElementById('formula-ws-mode')?.value || 'touch';
+      if (!board) return;
+      if (mode === 'touch') {
+        board.innerHTML = renderInteractiveFormulaBoardHtml(formulaWsInteractiveVal, tool);
+      } else {
+        const displayVal = formulaWsState.currentStep === 0
+          ? formulaWsState.startVal
+          : (formulaWsState.currentStep === 1 ? formulaWsState.step1Val : formulaWsState.finalVal);
+        board.innerHTML = renderMiniFingerOrAbacusHtml(displayVal, tool, false);
+      }
+    };
+
+    const _origAdvanceFormulaStep_v38 = advanceFormulaWorkshopStep;
+    advanceFormulaWorkshopStep = function() {
+      if (formulaWsState.currentStep === 0) {
+        formulaWsInteractiveVal = formulaWsState.step1Val;
+      } else if (formulaWsState.currentStep === 1) {
+        formulaWsInteractiveVal = formulaWsState.finalVal;
+        if (currentPlayer) {
+          currentPlayer.formulaWsMastered = (Number(currentPlayer.formulaWsMastered) || 0) + 1;
+          savePlayerCloud();
+        }
+      }
+      _origAdvanceFormulaStep_v38();
+    };
+
+    // Track Semi-Anzan mastery per step in `submitSemiAnzanAnswer`
+    const _origSubmitSemiAns_v38 = submitSemiAnzanAnswer;
+    submitSemiAnzanAnswer = function(e) {
+      const inp = document.getElementById('semi-anzan-user-input');
+      const userVal = inp ? parseInt(inp.value, 10) : NaN;
+      const isRight = userVal === semiAnzanTargetAnswer;
+      _origSubmitSemiAns_v38(e);
+      if (isRight && currentPlayer) {
+        if (!currentPlayer.semiAnzanStats) currentPlayer.semiAnzanStats = { step1: 0, step2: 0, step3: 0 };
+        const key = `step${activeSemiAnzanStep}`;
+        currentPlayer.semiAnzanStats[key] = (Number(currentPlayer.semiAnzanStats[key]) || 0) + 1;
+        syncSemiAnzanMasteryUI();
+        savePlayerCloud();
+      }
+    };
+
+    // Render Mental Mastery Badge on Achievement Certificate Canvas
+    if (typeof renderAchievementCertificateCanvas === 'function') {
+      const _origRenderCert_v38 = renderAchievementCertificateCanvas;
+      renderAchievementCertificateCanvas = function(customTitle, customScore) {
+        _origRenderCert_v38(customTitle, customScore);
+        const canvas = document.getElementById('achievement-cert-canvas');
+        if (!canvas || !currentPlayer) return;
+        const badgeText = getStudentMentalRankBadge();
+        if (!badgeText) return;
+        const ctx = canvas.getContext('2d');
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#0369A1';
+        ctx.font = '800 16px "Nunito", sans-serif';
+        ctx.fillText(badgeText, canvas.width / 2, 538);
+      };
+    }
+
+    // 4-Language translation synchronization for Fasa 3-6 labels
+    if (typeof applyAppLanguageUI === 'function') {
+      const _origApplyLang_v38 = applyAppLanguageUI;
+      applyAppLanguageUI = function(langCode) {
+        _origApplyLang_v38(langCode);
+        const l10n = {
+          ms: { semiTab: '🌉 Semi-Anzan', formulaTab: '🧩 Formula 5/10', guestBtn: 'Cuba Kira 60s', audioOff: 'Kira Dengar: OFF', audioOn: 'Kira Dengar: ON' },
+          en: { semiTab: '🌉 Semi-Anzan', formulaTab: '🧩 5/10 Formulas', guestBtn: 'Try 60s Math', audioOff: 'Audio Drill: OFF', audioOn: 'Audio Drill: ON' },
+          zh: { semiTab: '🌉 半珠心算', formulaTab: '🧩 补数口诀', guestBtn: '60秒免费试玩', audioOff: '听算模式: 关', audioOn: '听算模式: 开' },
+          ar: { semiTab: '🌉 شبه أنزان', formulaTab: '🧩 صيغ 5 و 10', guestBtn: 'جرب 60 ثانية', audioOff: 'الحساب السماعي: إيقاف', audioOn: 'الحساب السماعي: تشغيل' }
+        };
+        const tr = l10n[langCode] || l10n.ms;
+        const tSemi = document.getElementById('tab-anzan-semi');
+        const tForm = document.getElementById('tab-anzan-formula');
+        const gBtn = document.querySelector('[data-i18n="guestTryBtn"]');
+        const aLbl = document.getElementById('mod-audio-dictation-label');
+        if (tSemi) tSemi.innerText = tr.semiTab;
+        if (tForm) tForm.innerText = tr.formulaTab;
+        if (gBtn) gBtn.innerText = tr.guestBtn;
+        if (aLbl) aLbl.innerText = isModAudioDictationActive ? tr.audioOn : tr.audioOff;
+      };
+    }
+
+    if (typeof syncPlayerUI === 'function') {
+      const _origSyncUI_v38 = syncPlayerUI;
+      syncPlayerUI = function() {
+        _origSyncUI_v38();
+        syncSemiAnzanMasteryUI();
       };
     }
   </script>

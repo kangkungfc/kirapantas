@@ -401,7 +401,7 @@
             <div id="offline-saved-accounts-box" class="space-y-1"></div>
           </div>
           <span class="inline-block text-[9px] font-black text-amber-800 bg-amber-100/80 border border-amber-300 px-2.5 py-0.5 rounded-full tracking-wide">
-            Versi 2.3.42 • Pembaikan Enjin Suara Mod Kira Dengar & Penyelarasan Ganjaran Tahap 1–6 Cabaran Kilat
+            Versi 2.3.44 • Lencana Avatar Profil Murid & Koleksi Bintang Pada Sijil Pencapaian Rasmi
           </span>
         </div>
 
@@ -15245,7 +15245,7 @@ Klik pautan di bawah untuk cuba sekarang (percuma & daftar nama dalam 10 saat sa
 
       if (optGrid) {
         optGrid.innerHTML = choices.map(val => `
-          <button type="button" onclick="answerReflexQuestion(${val})" class="bubbly-btn bg-white hover:bg-amber-100 border-3 border-fuchsia-300 py-3.5 text-xl font-black text-slate-900 active:scale-95">
+          <button type="button" onclick="answerReflexQuestion(${val}, this)" class="bubbly-btn bg-white hover:bg-amber-100 border-3 border-fuchsia-300 py-3.5 text-xl font-black text-slate-900 active:scale-95 transition-colors">
             ${val}
           </button>
         `).join('');
@@ -15280,10 +15280,16 @@ Klik pautan di bawah untuk cuba sekarang (percuma & daftar nama dalam 10 saat sa
       }, 100);
     };
 
-    window.answerReflexQuestion = function(chosenVal) {
-      if (!reflexIsRunning) return;
+    window.answerReflexQuestion = function(chosenVal, btnEl) {
+      if (!reflexIsRunning) {
+        startReflexDrillSession();
+        return;
+      }
       if (chosenVal === reflexCurrentAnswer) {
-        playCorrect();
+        if (typeof playCorrect === 'function') playCorrect();
+        if (btnEl) {
+          btnEl.className = 'bubbly-btn bg-emerald-500 text-white border-3 border-emerald-800 py-3.5 text-xl font-black scale-95';
+        }
         const rt = Math.max(120, performance.now() - reflexQuestionStartMs);
         reflexReactionTimesMs.push(rt);
         reflexCorrectCount++;
@@ -15294,9 +15300,19 @@ Klik pautan di bawah untuk cuba sekarang (percuma & daftar nama dalam 10 saat sa
           const avgSec = (reflexReactionTimesMs.reduce((a, b) => a + b, 0) / reflexReactionTimesMs.length) / 1000;
           avgEl.innerText = `${avgSec.toFixed(2)}s`;
         }
-        nextReflexQuestion();
+        setTimeout(() => {
+          if (reflexIsRunning) nextReflexQuestion();
+        }, 110);
       } else {
-        playWrong();
+        if (typeof playWrong === 'function') playWrong();
+        if (btnEl) {
+          btnEl.className = 'bubbly-btn bg-rose-500 text-white border-3 border-rose-800 py-3.5 text-xl font-black';
+          setTimeout(() => {
+            if (btnEl && btnEl.isConnected) {
+              btnEl.className = 'bubbly-btn bg-white hover:bg-amber-100 border-3 border-fuchsia-300 py-3.5 text-xl font-black text-slate-900 active:scale-95 transition-colors';
+            }
+          }, 260);
+        }
       }
     };
 
@@ -15341,6 +15357,7 @@ Klik pautan di bawah untuk cuba sekarang (percuma & daftar nama dalam 10 saat sa
     // Expose ES-module functions & live state variables to global window for classic scripts
     Object.assign(window, {
       playClick,
+      playCorrect,
       playCheer,
       playWrong,
       triggerConfetti,
@@ -22906,7 +22923,60 @@ ${hostName} menjemput anda berlawan ${rawModeName} sekarang!
       return '🌱 Pelajar Akademi KiraKilat';
     }
 
-    function renderAchievementCertificateCanvas(customTitle, customScore) {
+    function computeStudentTotalStarsForCert(playerObj) {
+      if (!playerObj) return 0;
+      const allIds = [1, 'jari2', 'jari3', 2, 3, 4, 5, 6];
+      const modScores = playerObj.modScores || {};
+      return allIds.reduce((sum, id) => {
+        const sc = Math.max(0, Math.min(50, Number(modScores[id]) || 0));
+        return sum + Math.floor(sc / 10);
+      }, 0);
+    }
+
+    function drawCertAvatarMedallion(ctx, cx, cy, radius, avatarImg, fallbackName) {
+      ctx.save();
+      // Bulatan latar gradien langit lembut
+      const avGrad = ctx.createRadialGradient(cx, cy - 8, 6, cx, cy, radius);
+      avGrad.addColorStop(0, '#FFFFFF');
+      avGrad.addColorStop(1, '#DBEAFE');
+      ctx.fillStyle = avGrad;
+      ctx.beginPath();
+      ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Klip bulatan untuk gambar avatar
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(cx, cy, radius - 3, 0, Math.PI * 2);
+      ctx.clip();
+      if (avatarImg && avatarImg.complete && avatarImg.naturalWidth > 0) {
+        ctx.drawImage(avatarImg, cx - radius + 3, cy - radius + 3, (radius - 3) * 2, (radius - 3) * 2);
+      } else {
+        ctx.fillStyle = '#1D4ED8';
+        ctx.font = '900 32px "Fredoka", "Nunito", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        const initial = String(fallbackName || 'K').trim().charAt(0).toUpperCase();
+        ctx.fillText(initial, cx, cy + 2);
+      }
+      ctx.restore();
+
+      // Bingkai emas berkembar di sekeliling avatar
+      ctx.strokeStyle = '#D97706';
+      ctx.lineWidth = 4.5;
+      ctx.beginPath();
+      ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+      ctx.stroke();
+
+      ctx.strokeStyle = '#FEF3C7';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(cx, cy, radius - 4, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function renderAchievementCertificateCanvas(customTitle, customScore, preloadedAvatarImg = null) {
       const canvas = document.getElementById('achievement-cert-canvas');
       if (!canvas || !currentPlayer) return;
       const ctx = canvas.getContext('2d');
@@ -22933,64 +23003,67 @@ ${hostName} menjemput anda berlawan ${rawModeName} sekarang!
       // Header Akademi
       ctx.textAlign = 'center';
       ctx.fillStyle = '#0369A1';
-      ctx.font = '900 26px "Nunito", sans-serif';
-      ctx.fillText('AKADEMI KIRA PANTAS JARI & SEMPOA', W / 2, 105);
+      ctx.font = '900 24px "Nunito", sans-serif';
+      ctx.fillText('AKADEMI KIRA PANTAS JARI & SEMPOA', W / 2, 92);
 
       ctx.fillStyle = '#B45309';
-      ctx.font = '900 54px "Fredoka", "Nunito", sans-serif';
-      ctx.fillText('SIJIL PENCAPAIAN', W / 2, 168);
+      ctx.font = '900 50px "Fredoka", "Nunito", sans-serif';
+      ctx.fillText('SIJIL PENCAPAIAN', W / 2, 148);
 
       ctx.fillStyle = '#475569';
-      ctx.font = '700 22px "Nunito", sans-serif';
-      ctx.fillText('Dengan bangganya dianugerahkan kepada', W / 2, 222);
+      ctx.font = '700 20px "Nunito", sans-serif';
+      ctx.fillText('Dengan bangganya dianugerahkan kepada', W / 2, 184);
+
+      // Lencana Avatar Profil Murid di atas nama
+      const playerName = String(currentPlayer.name || 'Pelajar Cemerlang');
+      drawCertAvatarMedallion(ctx, W / 2, 236, 40, preloadedAvatarImg, playerName);
 
       // Nama Murid
-      const playerName = String(currentPlayer.name || 'Pelajar Cemerlang');
       ctx.fillStyle = '#0F172A';
-      ctx.font = '900 48px "Fredoka", "Nunito", sans-serif';
-      ctx.fillText(playerName, W / 2, 286);
+      ctx.font = '900 44px "Fredoka", "Nunito", sans-serif';
+      ctx.fillText(playerName, W / 2, 322);
 
       // Garis bawah nama
       ctx.strokeStyle = '#F59E0B';
       ctx.lineWidth = 3;
       ctx.beginPath();
-      ctx.moveTo(W / 2 - 240, 304);
-      ctx.lineTo(W / 2 + 240, 304);
+      ctx.moveTo(W / 2 - 240, 336);
+      ctx.lineTo(W / 2 + 240, 336);
       ctx.stroke();
 
       // Pencapaian / Tahap
       const pts = Number(currentPlayer.totalPoints) || 0;
-      const coins = Number(currentPlayer.stars) || 0;
+      const totalEarnedStars = computeStudentTotalStarsForCert(currentPlayer);
       const rankTitle = getStudentRankTitleForCert(pts);
       const allIds = [1, 'jari2', 'jari3', 2, 3, 4, 5, 6];
       const modScores = currentPlayer.modScores || {};
       const mastered = allIds.filter(id => (modScores[id] || 0) >= 40).length;
 
       ctx.fillStyle = '#1E3A8A';
-      ctx.font = '800 24px "Nunito", sans-serif';
-      ctx.fillText(customTitle || 'Kecemerlangan Pengiraan Mental & Jari Kira', W / 2, 355);
+      ctx.font = '800 22px "Nunito", sans-serif';
+      ctx.fillText(customTitle || 'Kecemerlangan Pengiraan Mental & Jari Kira', W / 2, 374);
 
       if (customScore) {
         ctx.fillStyle = '#047857';
-        ctx.font = '900 22px "Nunito", sans-serif';
-        ctx.fillText(`Skor Ujian Tahap: ${customScore}/50 Bintang`, W / 2, 392);
+        ctx.font = '900 21px "Nunito", sans-serif';
+        ctx.fillText(`Skor Ujian Tahap: ${customScore}/50 Markah Ujian`, W / 2, 406);
       } else {
         ctx.fillStyle = '#047857';
-        ctx.font = '900 22px "Nunito", sans-serif';
-        ctx.fillText(`Pangkat Semasa: ${rankTitle}`, W / 2, 392);
+        ctx.font = '900 21px "Nunito", sans-serif';
+        ctx.fillText(`Pangkat Semasa: ${rankTitle}`, W / 2, 406);
       }
 
-      // 3 Kotak Statistik Pencapaian
+      // 3 Kotak Statistik Pencapaian Kekal (Markah, Tahap Dikuasai & Koleksi Bintang)
       const stats = [
         { label: 'JUMLAH MARKAH', val: `${pts.toLocaleString()} Pts`, color: '#4338CA' },
         { label: 'TAHAP DIKUASAI', val: `${mastered} / 8 Tahap`, color: '#047857' },
-        { label: 'KOLEKSI COIN', val: `${coins.toLocaleString()} Coin`, color: '#B45309' }
+        { label: 'KOLEKSI BINTANG', val: `⭐ ${totalEarnedStars} / 40 Bintang`, color: '#B45309' }
       ];
       stats.forEach((st, i) => {
-        const boxW = 245;
-        const boxH = 88;
-        const startX = (W - (boxW * 3 + 40)) / 2 + i * (boxW + 20);
-        const startY = 428;
+        const boxW = 250;
+        const boxH = 86;
+        const startX = (W - (boxW * 3 + 36)) / 2 + i * (boxW + 18);
+        const startY = 434;
 
         ctx.fillStyle = '#FFFFFF';
         ctx.strokeStyle = '#FCD34D';
@@ -23001,19 +23074,40 @@ ${hostName} menjemput anda berlawan ${rawModeName} sekarang!
         ctx.stroke();
 
         ctx.fillStyle = '#64748B';
-        ctx.font = '800 15px "Nunito", sans-serif';
-        ctx.fillText(st.label, startX + boxW / 2, startY + 32);
+        ctx.font = '800 14px "Nunito", sans-serif';
+        ctx.fillText(st.label, startX + boxW / 2, startY + 30);
 
         ctx.fillStyle = st.color;
-        ctx.font = '900 26px "Fredoka", "Nunito", sans-serif';
-        ctx.fillText(st.val, startX + boxW / 2, startY + 68);
+        ctx.font = '900 24px "Fredoka", "Nunito", sans-serif';
+        ctx.fillText(st.val, startX + boxW / 2, startY + 65);
       });
 
       // Tarikh & Pengesahan Cikgu Kiko
       const dateStr = new Date().toLocaleDateString('ms-MY', { day: 'numeric', month: 'long', year: 'numeric' });
       ctx.fillStyle = '#475569';
       ctx.font = '700 17px "Nunito", sans-serif';
-      ctx.fillText(`Dikeluarkan oleh KiraKilat • Cikgu Kiko • ${dateStr}`, W / 2, 566);
+      ctx.fillText(`Dikeluarkan oleh KiraKilat • Cikgu Kiko • ${dateStr}`, W / 2, 568);
+
+      // Muatkan SVG avatar profil murid secara tak segerak untuk dilukis pada kanvas
+      if (!preloadedAvatarImg && typeof renderRealisticAvatarSVG === 'function') {
+        try {
+          const svgMarkup = renderRealisticAvatarSVG(currentPlayer.avatarConfig, 'w-full h-full');
+          const cleanSvg = svgMarkup.includes('xmlns=')
+            ? svgMarkup
+            : svgMarkup.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" ');
+          const svgBlob = new Blob([cleanSvg], { type: 'image/svg+xml;charset=utf-8' });
+          const url = URL.createObjectURL(svgBlob);
+          const img = new Image();
+          img.onload = function() {
+            URL.revokeObjectURL(url);
+            drawCertAvatarMedallion(ctx, W / 2, 236, 40, img, playerName);
+          };
+          img.onerror = function() {
+            URL.revokeObjectURL(url);
+          };
+          img.src = url;
+        } catch (e) {}
+      }
     }
 
     window.openAchievementCertificateModal = function(customTitle = '', customScore = 0) {
@@ -23061,7 +23155,8 @@ ${hostName} menjemput anda berlawan ${rawModeName} sekarang!
       if (cCode) urlParams.set('kelas', cCode);
       const inviteLink = `${baseUrl}?${urlParams.toString()}`;
       const classLine = cCode ? `\n🏫 Kod Kelas: *${cCode}*` : '';
-      const shareText = `🏅 *Sijil Pencapaian KiraKilat!*\nTahniah *${currentPlayer.name}* (${getStudentRankTitleForCert(pts)}) berjaya mengumpul *${pts.toLocaleString()} Markah* dalam latihan kira pantas Jari & Sempoa! 🧮🖐️${classLine}\n\n🎮 Cuba percuma & sertai rakan di sini:\n${inviteLink}`;
+      const totalStarsCert = computeStudentTotalStarsForCert(currentPlayer);
+      const shareText = `🏅 *Sijil Pencapaian KiraKilat!*\nTahniah *${currentPlayer.name}* (${getStudentRankTitleForCert(pts)}) berjaya mengumpul *${pts.toLocaleString()} Markah* & *⭐ ${totalStarsCert}/40 Bintang* dalam latihan kira pantas Jari & Sempoa! 🧮🖐️${classLine}\n\n🎮 Cuba percuma & sertai rakan di sini:\n${inviteLink}`;
 
       try {
         if (navigator.share && navigator.canShare) {

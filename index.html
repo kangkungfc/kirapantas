@@ -148,6 +148,15 @@
     .animate-reward-burst {
       animation: floatRewardBurst 1.15s ease-out forwards;
     }
+    @keyframes targetGlowPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.75); transform: scale(1); }
+      50% { box-shadow: 0 0 12px 4px rgba(250, 204, 21, 0.95); transform: scale(1.06); }
+    }
+    .target-bead-pulse {
+      animation: targetGlowPulse 1.1s ease-in-out infinite;
+      outline: 2.5px solid #10B981;
+      outline-offset: 1px;
+    }
     /* Penyesuaian Responsif Skrin Telefon Bimbit (320px - 430px) */
     select {
       max-width: 100%;
@@ -288,7 +297,7 @@
           <div class="grid grid-cols-2 gap-1.5">
             <button type="button" onclick="startGuestDemoMode()" class="w-full bubbly-btn bg-gradient-to-r from-amber-400 via-yellow-300 to-orange-400 text-amber-950 font-black text-[11px] sm:text-xs py-2 px-2 border-2 border-amber-700 shadow-sm flex items-center justify-center gap-1">
               <span class="text-sm">🎮</span>
-              <span data-i18n="guestTryBtn">Cuba Main Terus</span>
+              <span data-i18n="guestTryBtn">Cuba Kira 60s</span>
             </button>
             <button type="button" onclick="toggleTeacherClassCodeDrawer()" class="w-full bubbly-btn bg-gradient-to-r from-emerald-500 to-teal-600 text-white font-black text-[11px] sm:text-xs py-2 px-2 border-2 border-teal-900 shadow-sm flex items-center justify-center gap-1">
               <span class="text-sm">🏫</span>
@@ -392,7 +401,7 @@
             <div id="offline-saved-accounts-box" class="space-y-1"></div>
           </div>
           <span class="inline-block text-[9px] font-black text-amber-800 bg-amber-100/80 border border-amber-300 px-2.5 py-0.5 rounded-full tracking-wide">
-            Versi 2.3.34 • Fasa 2: Sijil Pencapaian Bergambar (PNG & WhatsApp) & Penapis Papan Skor Kelas Saya
+            Versi 2.3.35 • Fasa 3: Petunjuk Denyutan Jari/Manik (4s), Mod Kira Dengar & Cuba Kira 60 Saat
           </span>
         </div>
 
@@ -953,6 +962,9 @@
                 </button>
                 <button type="button" onclick="toggleKinaestheticPracticeMode()" id="mod-kinaesthetic-toggle-btn" class="bubbly-btn bg-fuchsia-100 hover:bg-fuchsia-200 border-2 border-fuchsia-500 px-2.5 py-1.5 text-[11px] font-black text-fuchsia-950 flex items-center gap-1 flex-shrink-0" title="Gerakkan jari atau manik hingga tepat menyamai jawapan untuk sahkan secara automatik!">
                   <span>🎯</span> <span id="mod-kinaesthetic-toggle-label">Praktis Gerak: OFF</span>
+                </button>
+                <button type="button" onclick="toggleModAudioDictationMode()" id="mod-audio-dictation-btn" class="bubbly-btn bg-indigo-100 hover:bg-indigo-200 border-2 border-indigo-500 px-2.5 py-1.5 text-[11px] font-black text-indigo-950 flex items-center gap-1 flex-shrink-0" title="Latih pendengaran: Cikgu Kiko sebut nombor & operasi tanpa tunjuk teks soalan!">
+                  <span>🎧</span> <span id="mod-audio-dictation-label">Kira Dengar: OFF</span>
                 </button>
               </div>
               <div class="flex items-center gap-1.5"><img id="mod-helper-idea-panda-img" alt="Idea Cikgu Kiko" class="w-14 h-14 sm:w-16 sm:h-16 object-contain flex-shrink-0 panda-anim-idea" /><span id="mod-helper-hint-text" class="text-[10px] font-extrabold text-slate-500 text-left sm:text-right">Praktis gerakkan jari untuk memori otot!</span></div>
@@ -8447,13 +8459,23 @@
         return svg.replace(/<g /g, (m, offset) => m);
       };
 
-      const renderClickableHand = (handSide, fingerState) => {
-        return renderRealisticHandSVG(handSide, fingerState, true, 'w-full max-w-[132px] h-auto', 'toggleHelperFinger');
+      let leftDeltas = null;
+      let rightDeltas = null;
+      if (typeof getKinaestheticTargetFingerDeltas === 'function') {
+        const dObj = getKinaestheticTargetFingerDeltas();
+        if (dObj) {
+          leftDeltas = dObj.left;
+          rightDeltas = dObj.right;
+        }
+      }
+
+      const renderClickableHand = (handSide, fingerState, deltas) => {
+        return renderRealisticHandSVG(handSide, fingerState, true, 'w-full max-w-[132px] h-auto', 'toggleHelperFinger', deltas);
       };
 
       board.innerHTML = `
-        ${renderClickableHand('left', helperFingerLeft)}
-        ${renderClickableHand('right', helperFingerRight)}
+        ${renderClickableHand('left', helperFingerLeft, leftDeltas)}
+        ${renderClickableHand('right', helperFingerRight, rightDeltas)}
       `;
       const calcHand = (arr, mult) => {
         let s = arr[0] ? 5 * mult : 0;
@@ -9918,7 +9940,13 @@
       let html = `<div class="bg-amber-50 rounded-xl p-2 relative border-2 border-amber-700">`;
       html += `<div class="grid grid-cols-4 gap-1.5 text-center">`;
 
+      const targetBeadPlan = (ctxKey === 'mod' && typeof getKinaestheticTargetAbacusPlan === 'function')
+        ? getKinaestheticTargetAbacusPlan()
+        : null;
+
       st.rods.forEach((rod, rIdx) => {
+        const rodPlan = targetBeadPlan ? targetBeadPlan[rIdx] : null;
+        const pulseTopCls = (rodPlan && rodPlan.pulseTop) ? ' target-bead-pulse' : '';
         html += `<div class="flex flex-col items-center relative">`;
         html += `<div class="text-[9px] font-black text-amber-950 mb-0.5">${rod.label}</div>`;
         html += `<div class="w-1.5 h-36 bg-amber-800 rounded-full relative flex flex-col items-center justify-between py-1">`;
@@ -9927,7 +9955,7 @@
           <div class="h-10 flex items-start justify-center z-10">
             <button type="button" onclick="toggleHelperTop('${ctxKey}', ${rIdx})"
               style="clip-path: polygon(16% 0%, 84% 0%, 100% 50%, 84% 100%, 16% 100%, 0% 50%);"
-              class="bead-transition flex-shrink-0 w-9 sm:w-10 h-[18px] shadow-md ${rod.top ? 'bg-gradient-to-b from-rose-400 via-rose-500 to-rose-700 translate-y-4' : 'bg-gradient-to-b from-rose-200 via-rose-300 to-rose-400 translate-y-0'}">
+              class="bead-transition flex-shrink-0 w-9 sm:w-10 h-[18px] shadow-md ${rod.top ? 'bg-gradient-to-b from-rose-400 via-rose-500 to-rose-700 translate-y-4' : 'bg-gradient-to-b from-rose-200 via-rose-300 to-rose-400 translate-y-0'}${pulseTopCls}">
             </button>
           </div>
         `;
@@ -9937,10 +9965,11 @@
         html += `<div class="flex flex-col gap-0.5 z-10 pb-0.5 pt-1">`;
         for (let b = 1; b <= 4; b++) {
           const active = b <= rod.bot;
+          const pulseBotCls = (rodPlan && rodPlan.pulseBot === b) ? ' target-bead-pulse' : '';
           html += `
             <button type="button" onclick="setHelperBot('${ctxKey}', ${rIdx}, ${b})"
               style="clip-path: polygon(16% 0%, 84% 0%, 100% 50%, 84% 100%, 16% 100%, 0% 50%);"
-              class="bead-transition flex-shrink-0 w-9 sm:w-10 h-[14px] shadow-sm ${active ? 'bg-gradient-to-b from-amber-300 via-amber-500 to-amber-700 -translate-y-1.5' : 'bg-gradient-to-b from-amber-100 via-amber-200 to-amber-300 translate-y-0'}">
+              class="bead-transition flex-shrink-0 w-9 sm:w-10 h-[14px] shadow-sm ${active ? 'bg-gradient-to-b from-amber-300 via-amber-500 to-amber-700 -translate-y-1.5' : 'bg-gradient-to-b from-amber-100 via-amber-200 to-amber-300 translate-y-0'}${pulseBotCls}">
             </button>
           `;
         }
@@ -13080,11 +13109,23 @@ Klik pautan di bawah untuk cuba sekarang (percuma & daftar nama dalam 10 saat sa
         ownedAvatarItems: ['boy_leo', 'girl_hana', 'out_hoodie_amber', 'out_crew_charcoal', 'hair_quiff', 'hair_wavy_girl', 'hw_none', 'fr_none'],
         targetAvatarSetId: ''
       };
+      const pendingRefKelas = sessionStorage.getItem('kirakilat_pending_kelas_v1') || '';
+      if (pendingRefKelas) {
+        currentPlayer.classCode = pendingRefKelas;
+      }
       document.getElementById('screen-login').classList.add('hidden');
       document.getElementById('app-header').classList.remove('hidden');
       syncPlayerUI();
       startPlayerSessionTimer();
-      navTo('home');
+      window._guestQuickTrialActive = true;
+      window._guestQuickTrialCount = 0;
+      navTo('modules');
+      if (typeof openModuleDetail === 'function') {
+        openModuleDetail(1);
+        showAppToast('🎮 Cuba Kira 60 Saat! Selesaikan 3 soalan pertama bersama Cikgu Kiko!');
+      } else {
+        navTo('home');
+      }
       showAppToast('🎮 Selamat mencuba! Anda diberi 10 Coin permulaan percuma.');
       setTimeout(() => openKidTutorialModal(), 500);
     };
@@ -22703,7 +22744,16 @@ ${hostName} menjemput anda berlawan ${rawModeName} sekarang!
       if (!canvas || !currentPlayer) return;
       playClick();
       const pts = Number(currentPlayer.totalPoints) || 0;
-      const shareText = `🏅 *Sijil Pencapaian KiraKilat!*\nTahniah *${currentPlayer.name}* (${getStudentRankTitleForCert(pts)}) berjaya mengumpul *${pts.toLocaleString()} Markah* dalam latihan kira pantas Jari & Sempoa! 🧮🖐️`;
+      const baseUrl = window.location.origin && window.location.origin !== 'null'
+        ? `${window.location.origin}${window.location.pathname}`
+        : window.location.href.split('?')[0];
+      const urlParams = new URLSearchParams();
+      if (currentPlayer.name) urlParams.set('ref', currentPlayer.name);
+      const cCode = normalizeClassCodeValue(currentPlayer.classCode);
+      if (cCode) urlParams.set('kelas', cCode);
+      const inviteLink = `${baseUrl}?${urlParams.toString()}`;
+      const classLine = cCode ? `\n🏫 Kod Kelas: *${cCode}*` : '';
+      const shareText = `🏅 *Sijil Pencapaian KiraKilat!*\nTahniah *${currentPlayer.name}* (${getStudentRankTitleForCert(pts)}) berjaya mengumpul *${pts.toLocaleString()} Markah* dalam latihan kira pantas Jari & Sempoa! 🧮🖐️${classLine}\n\n🎮 Cuba percuma & sertai rakan di sini:\n${inviteLink}`;
 
       try {
         if (navigator.share && navigator.canShare) {
@@ -22732,6 +22782,237 @@ ${hostName} menjemput anda berlawan ${rawModeName} sekarang!
       syncPlayerUI = function() {
         _origSyncPlayerUI_v34();
         syncStudentClassCodeUI();
+      };
+    }
+
+    /* =========================================================================
+       FASA 3 (v2.3.35): TARGET GLOW HINT (4s), MOD KIRA DENGAR & DEEP-LINK REFERRAL
+       ========================================================================= */
+    let isKinaestheticHintPulsing = false;
+    let kinaestheticIdleTimer = null;
+    let isModAudioDictationActive = false;
+
+    function resetKinaestheticIdleTimer() {
+      if (kinaestheticIdleTimer) {
+        clearTimeout(kinaestheticIdleTimer);
+        kinaestheticIdleTimer = null;
+      }
+      const wasPulsing = isKinaestheticHintPulsing;
+      isKinaestheticHintPulsing = false;
+      if (wasPulsing) {
+        const isJariTrack = typeof JARI_TRACK_IDS !== 'undefined' && JARI_TRACK_IDS.includes(activeModId);
+        if (isJariTrack && typeof renderHelperFingersBoard === 'function') {
+          renderHelperFingersBoard();
+        } else if (!isJariTrack && typeof renderHelperAbacus === 'function') {
+          renderHelperAbacus('mod');
+        }
+      }
+
+      if (!isKinaestheticPracticeActive || isCurrentModDemoRunning || kinaestheticAutoSubmitted) return;
+      kinaestheticIdleTimer = setTimeout(() => {
+        if (!isKinaestheticPracticeActive || isCurrentModDemoRunning || kinaestheticAutoSubmitted) return;
+        const modView = document.getElementById('module-detail-view');
+        if (!modView || modView.classList.contains('hidden')) return;
+        isKinaestheticHintPulsing = true;
+        const pillEl = document.getElementById('mod-kinaesthetic-match-pill');
+        if (pillEl) {
+          pillEl.className = 'bg-amber-300 border border-amber-700 text-amber-950 px-2 py-0.5 rounded-full text-[10px] whitespace-nowrap animate-pulse';
+          pillEl.innerText = '💡 Sentuh Jari/Manik Berkelip!';
+        }
+        const isJariTrack = typeof JARI_TRACK_IDS !== 'undefined' && JARI_TRACK_IDS.includes(activeModId);
+        if (isJariTrack && typeof renderHelperFingersBoard === 'function') {
+          renderHelperFingersBoard();
+        } else if (!isJariTrack && typeof renderHelperAbacus === 'function') {
+          renderHelperAbacus('mod');
+        }
+      }, 4000);
+    }
+
+    function getKinaestheticTargetFingerDeltas() {
+      if (!isKinaestheticPracticeActive || !isKinaestheticHintPulsing) return null;
+      const q = activeModQuestions[activeModIndex];
+      if (!q) return null;
+      const ans = Number(q.answer);
+      if (!Number.isFinite(ans) || ans < 0 || ans > 99) return null;
+      const targetStates = numberToFingerStates(ans);
+      const left = [0, 1, 2, 3, 4].map(i => {
+        if (!!helperFingerLeft[i] === !!targetStates.left[i]) return null;
+        return targetStates.left[i] ? 'open' : 'fold';
+      });
+      const right = [0, 1, 2, 3, 4].map(i => {
+        if (!!helperFingerRight[i] === !!targetStates.right[i]) return null;
+        return targetStates.right[i] ? 'open' : 'fold';
+      });
+      return { left, right };
+    }
+
+    function getKinaestheticTargetAbacusPlan() {
+      if (!isKinaestheticPracticeActive || !isKinaestheticHintPulsing) return null;
+      const q = activeModQuestions[activeModIndex];
+      const st = helperAbacusState && helperAbacusState.mod;
+      if (!q || !st) return null;
+      const ans = Math.max(0, Math.min(9999, Math.round(Math.abs(Number(q.answer) || 0))));
+      const targetDigits = [
+        Math.floor(ans / 1000) % 10,
+        Math.floor(ans / 100) % 10,
+        Math.floor(ans / 10) % 10,
+        ans % 10
+      ];
+      return st.rods.map((rod, rIdx) => {
+        const d = targetDigits[rIdx];
+        const wantTop = d >= 5;
+        const wantBot = d % 5;
+        return {
+          pulseTop: Boolean(rod.top) !== wantTop,
+          pulseBot: rod.bot !== wantBot ? wantBot : 0
+        };
+      });
+    }
+
+    function formatQuestionPromptForVoice(rawPrompt) {
+      return String(rawPrompt || '')
+        .replace(/×/g, ' darab ')
+        .replace(/÷/g, ' bahagi ')
+        .replace(/\+/g, ' tambah ')
+        .replace(/-/g, ' tolak ')
+        .replace(/=/g, ' sama dengan berapa?');
+    }
+
+    window.speakCurrentModuleDictation = function() {
+      const q = activeModQuestions[activeModIndex];
+      if (!q) return;
+      const voiceLine = `Dengar elok-elok: ${formatQuestionPromptForVoice(q.prompt)}`;
+      if (typeof speakCikguKiko === 'function') {
+        speakCikguKiko(voiceLine, true);
+      }
+    };
+
+    function applyModAudioDictationDisplay() {
+      const btn = document.getElementById('mod-audio-dictation-btn');
+      const lbl = document.getElementById('mod-audio-dictation-label');
+      const promptEl = document.getElementById('mod-q-prompt');
+      const q = activeModQuestions[activeModIndex];
+      if (btn && lbl) {
+        if (isModAudioDictationActive) {
+          btn.className = 'bubbly-btn bg-indigo-600 text-white border-2 border-indigo-950 px-2.5 py-1.5 text-[11px] font-black flex items-center gap-1 flex-shrink-0 shadow-sm';
+          lbl.innerText = 'Kira Dengar: ON';
+        } else {
+          btn.className = 'bubbly-btn bg-indigo-100 hover:bg-indigo-200 border-2 border-indigo-500 px-2.5 py-1.5 text-[11px] font-black text-indigo-950 flex items-center gap-1 flex-shrink-0';
+          lbl.innerText = 'Kira Dengar: OFF';
+        }
+      }
+      if (!promptEl || !q) return;
+      if (isModAudioDictationActive && !isQuestionVisualReadingType(q)) {
+        promptEl.innerHTML = `
+          <div class="inline-flex flex-col items-center gap-1.5 bg-indigo-50 border-2 border-indigo-300 rounded-2xl px-4 py-2">
+            <span class="text-xs sm:text-sm font-black text-indigo-950">🎧 Dengar Suara Cikgu Kiko & Kira!</span>
+            <button type="button" onclick="speakCurrentModuleDictation()" class="bubbly-btn bg-indigo-600 text-white border border-indigo-900 px-3 py-1 text-[11px] font-black">
+              🔊 Ulang Sebutan Soalan
+            </button>
+          </div>
+        `;
+        speakCurrentModuleDictation();
+      } else {
+        promptEl.innerText = q.prompt;
+      }
+    }
+
+    window.toggleModAudioDictationMode = function() {
+      playClick();
+      isModAudioDictationActive = !isModAudioDictationActive;
+      applyModAudioDictationDisplay();
+    };
+
+    // Hook `renderCurrentModuleQuestion` & `evaluateKinaestheticPracticeMatch` & `checkModuleQuestionAnswer`
+    if (typeof renderCurrentModuleQuestion === 'function') {
+      const _origRenderModQ_v35 = renderCurrentModuleQuestion;
+      renderCurrentModuleQuestion = function() {
+        _origRenderModQ_v35();
+        applyModAudioDictationDisplay();
+        resetKinaestheticIdleTimer();
+      };
+    }
+
+    if (typeof evaluateKinaestheticPracticeMatch === 'function') {
+      const _origEvalKin_v35 = evaluateKinaestheticPracticeMatch;
+      evaluateKinaestheticPracticeMatch = function(currentVal, sourceKind) {
+        resetKinaestheticIdleTimer();
+        _origEvalKin_v35(currentVal, sourceKind);
+      };
+    }
+
+    if (typeof checkModuleQuestionAnswer === 'function') {
+      const _origCheckAns_v35 = checkModuleQuestionAnswer;
+      checkModuleQuestionAnswer = function(chosen, btnEl) {
+        if (kinaestheticIdleTimer) {
+          clearTimeout(kinaestheticIdleTimer);
+          kinaestheticIdleTimer = null;
+        }
+        isKinaestheticHintPulsing = false;
+        _origCheckAns_v35(chosen, btnEl);
+        if (currentPlayer && currentPlayer.isGuest && window._guestQuickTrialActive) {
+          window._guestQuickTrialCount = (window._guestQuickTrialCount || 0) + 1;
+          if (window._guestQuickTrialCount >= 3) {
+            window._guestQuickTrialActive = false;
+            setTimeout(() => {
+              if (typeof promptUpgradeGuestToAccount === 'function') {
+                showAppToast('🎉 Hebat! Anda selesaikan 3 soalan percubaan! Daftar nama percuma untuk simpan markah & avatar.');
+                promptUpgradeGuestToAccount();
+              }
+            }, 1350);
+          }
+        }
+      };
+    }
+
+    // Deep-link Referral & Class Code Auto-Prefill (`?kelas=...&ref=...`)
+    (function initDeepLinkReferralAndClass() {
+      try {
+        const params = new URLSearchParams(window.location.search || '');
+        const refKelas = normalizeClassCodeValue(params.get('kelas') || '');
+        const refFriend = String(params.get('ref') || '').trim().slice(0, 25);
+        if (refKelas) {
+          sessionStorage.setItem('kirakilat_pending_kelas_v1', refKelas);
+          const clsInp = document.getElementById('class-join-room-code');
+          if (clsInp && /^\d{4}$/.test(refKelas)) clsInp.value = refKelas;
+        }
+        if (refFriend) {
+          sessionStorage.setItem('kirakilat_pending_ref_v1', refFriend);
+        }
+        if (refKelas || refFriend) {
+          setTimeout(() => {
+            const msg = refKelas && refFriend
+              ? `🎁 Jemputan daripada ${refFriend}! Kod Kelas "${refKelas}" telah disediakan secara automatik.`
+              : (refKelas
+                ? `🏫 Kod Kelas "${refKelas}" telah disediakan! Daftar atau Cuba Kira untuk sertai kelas.`
+                : `🎁 Jemputan rakan daripada ${refFriend}! Daftar akaun baharu untuk terima +25 Coin bonus!`);
+            if (typeof showAppToast === 'function') showAppToast(msg);
+          }, 900);
+        }
+      } catch (e) {}
+    })();
+
+    // Apply pending deep-link classCode & +25 Coin referral bonus when a new account is created or guest upgrades
+    if (typeof savePlayerCloud === 'function') {
+      const _origSavePlayerCloud_v35 = savePlayerCloud;
+      savePlayerCloud = async function(forceImmediate) {
+        if (currentPlayer && !currentPlayer.isGuest && !currentPlayer.isAdmin) {
+          const pendingKelas = sessionStorage.getItem('kirakilat_pending_kelas_v1');
+          const pendingRef = sessionStorage.getItem('kirakilat_pending_ref_v1');
+          if (pendingKelas && !currentPlayer.classCode) {
+            currentPlayer.classCode = pendingKelas;
+            sessionStorage.removeItem('kirakilat_pending_kelas_v1');
+          }
+          if (pendingRef && !currentPlayer._referralBonusClaimed) {
+            currentPlayer._referralBonusClaimed = true;
+            currentPlayer.stars = (Number(currentPlayer.stars) || 0) + 25;
+            sessionStorage.removeItem('kirakilat_pending_ref_v1');
+            if (typeof showAppToast === 'function') {
+              showAppToast(`🎁 Tahniah! Anda terima +25 Coin bonus jemputan daripada ${pendingRef}!`);
+            }
+          }
+        }
+        return _origSavePlayerCloud_v35(forceImmediate);
       };
     }
   </script>

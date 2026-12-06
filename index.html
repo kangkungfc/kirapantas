@@ -401,7 +401,7 @@
             <div id="offline-saved-accounts-box" class="space-y-1"></div>
           </div>
           <span class="inline-block text-[9px] font-black text-amber-800 bg-amber-100/80 border border-amber-300 px-2.5 py-0.5 rounded-full tracking-wide">
-            Versi 2.3.45 • Pembaikan Pendedahan Fungsi Global Modul & Sijil Pencapaian Rasmi
+            Versi 2.3.46 • Paparan Avatar 3D Penuh Pada Lencana Sijil Pencapaian Rasmi
           </span>
         </div>
 
@@ -22956,8 +22956,8 @@ ${hostName} menjemput anda berlawan ${rawModeName} sekarang!
       ctx.beginPath();
       ctx.arc(cx, cy, radius - 3, 0, Math.PI * 2);
       ctx.clip();
-      if (avatarImg && avatarImg.complete && avatarImg.naturalWidth > 0) {
-        ctx.drawImage(avatarImg, cx - radius + 3, cy - radius + 3, (radius - 3) * 2, (radius - 3) * 2);
+      if (avatarImg && avatarImg.complete) {
+        ctx.drawImage(avatarImg, cx - radius + 2, cy - radius + 2, (radius - 2) * 2, (radius - 2) * 2);
       } else {
         ctx.fillStyle = '#1D4ED8';
         ctx.font = '900 32px "Fredoka", "Nunito", sans-serif';
@@ -23095,25 +23095,25 @@ ${hostName} menjemput anda berlawan ${rawModeName} sekarang!
       ctx.font = '700 17px "Nunito", sans-serif';
       ctx.fillText(`Dikeluarkan oleh KiraKilat • Cikgu Kiko • ${dateStr}`, W / 2, 568);
 
-      // Muatkan SVG avatar profil murid secara tak segerak untuk dilukis pada kanvas
+      // Muatkan SVG avatar profil murid dengan dimensi eksplisit (width & height) supaya pelayar melukisnya dengan tajam
       if (!preloadedAvatarImg && typeof renderRealisticAvatarSVG === 'function') {
         try {
-          const svgMarkup = renderRealisticAvatarSVG(currentPlayer.avatarConfig, 'w-full h-full');
-          const cleanSvg = svgMarkup.includes('xmlns=')
-            ? svgMarkup
-            : svgMarkup.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" ');
-          const svgBlob = new Blob([cleanSvg], { type: 'image/svg+xml;charset=utf-8' });
-          const url = URL.createObjectURL(svgBlob);
+          const rawSvg = renderRealisticAvatarSVG(currentPlayer.avatarConfig, 'w-full h-full').trim();
+          let cleanSvg = rawSvg.includes('xmlns=')
+            ? rawSvg
+            : rawSvg.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" ');
+          if (!/\bwidth=/.test(cleanSvg.slice(0, 140))) {
+            cleanSvg = cleanSvg.replace('<svg ', '<svg width="240" height="240" ');
+          }
+          const dataUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(cleanSvg);
           const img = new Image();
           img.onload = function() {
-            URL.revokeObjectURL(url);
-            drawCertAvatarMedallion(ctx, W / 2, 236, 40, img, playerName);
+            drawCertAvatarMedallion(ctx, W / 2, 236, 42, img, playerName);
           };
-          img.onerror = function() {
-            URL.revokeObjectURL(url);
-          };
-          img.src = url;
-        } catch (e) {}
+          img.src = dataUrl;
+        } catch (e) {
+          console.warn('Cert avatar render warning:', e);
+        }
       }
     }
 

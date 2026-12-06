@@ -401,7 +401,7 @@
             <div id="offline-saved-accounts-box" class="space-y-1"></div>
           </div>
           <span class="inline-block text-[9px] font-black text-amber-800 bg-amber-100/80 border border-amber-300 px-2.5 py-0.5 rounded-full tracking-wide">
-            Versi 2.3.44 • Lencana Avatar Profil Murid & Koleksi Bintang Pada Sijil Pencapaian Rasmi
+            Versi 2.3.45 • Pembaikan Pendedahan Fungsi Global Modul & Sijil Pencapaian Rasmi
           </span>
         </div>
 
@@ -4094,6 +4094,10 @@
     function playWrong() {
       playTone(220, 'sawtooth', 0.15, 0.09);
       setTimeout(() => playTone(185, 'sawtooth', 0.2, 0.09), 120);
+    }
+
+    function playCorrect() {
+      playCheer();
     }
 
     setTimeout(() => { updateAudioToggleButtonsUI(); if (isAppBgmOn) restartAdaptiveBgmLoop(); }, 0);
@@ -15352,46 +15356,47 @@ Klik pautan di bawah untuk cuba sekarang (percuma & daftar nama dalam 10 saat sa
       }
     }
 
+    function exposeKiraKilatGlobals() {
+      Object.assign(window, {
+        playClick,
+        playCorrect,
+        playCheer,
+        playWrong,
+        triggerConfetti,
+        addPlayerReward,
+        savePlayerCloud,
+        syncPlayerUI,
+        renderHelperFingersBoard,
+        renderHelperAbacus,
+        numberToFingerStates,
+        renderRealisticHandSVG,
+        renderScoreboardList,
+        showAppToast,
+        applyAppLanguageUI,
+        evaluateKinaestheticPracticeMatch,
+        isQuestionVisualReadingType,
+        get renderCurrentModuleQuestion() { return renderCurrentModuleQuestion; },
+        set renderCurrentModuleQuestion(fn) { renderCurrentModuleQuestion = fn; },
+        JARI_TRACK_IDS,
+        helperAbacusState,
+        get checkModuleQuestionAnswer() { return checkModuleQuestionAnswer; },
+        set checkModuleQuestionAnswer(fn) { checkModuleQuestionAnswer = fn; },
+        get currentPlayer() { return currentPlayer; },
+        set currentPlayer(v) { currentPlayer = v; },
+        get activeModId() { return activeModId; },
+        get activeModIndex() { return activeModIndex; },
+        get activeModQuestions() { return activeModQuestions; },
+        get isKinaestheticPracticeActive() { return isKinaestheticPracticeActive; },
+        get isCurrentModDemoRunning() { return isCurrentModDemoRunning; },
+        get kinaestheticAutoSubmitted() { return kinaestheticAutoSubmitted; },
+        get helperFingerLeft() { return helperFingerLeft; },
+        get helperFingerRight() { return helperFingerRight; },
+        get lastScoreboardPlayers() { return lastScoreboardPlayers; }
+      });
+    }
+
     window.navTo = function(screenName) {
-      
-    // Expose ES-module functions & live state variables to global window for classic scripts
-    Object.assign(window, {
-      playClick,
-      playCorrect,
-      playCheer,
-      playWrong,
-      triggerConfetti,
-      addPlayerReward,
-      savePlayerCloud,
-      syncPlayerUI,
-      renderHelperFingersBoard,
-      renderHelperAbacus,
-      numberToFingerStates,
-      renderRealisticHandSVG,
-      renderScoreboardList,
-      showAppToast,
-      applyAppLanguageUI,
-      evaluateKinaestheticPracticeMatch,
-      isQuestionVisualReadingType,
-      formatQuestionPromptForVoice,
-      get renderCurrentModuleQuestion() { return renderCurrentModuleQuestion; },
-      set renderCurrentModuleQuestion(fn) { renderCurrentModuleQuestion = fn; },
-      JARI_TRACK_IDS,
-      helperAbacusState,
-      get checkModuleQuestionAnswer() { return checkModuleQuestionAnswer; },
-      set checkModuleQuestionAnswer(fn) { checkModuleQuestionAnswer = fn; },
-      get currentPlayer() { return currentPlayer; },
-      set currentPlayer(v) { currentPlayer = v; },
-      get activeModId() { return activeModId; },
-      get activeModIndex() { return activeModIndex; },
-      get activeModQuestions() { return activeModQuestions; },
-      get isKinaestheticPracticeActive() { return isKinaestheticPracticeActive; },
-      get isCurrentModDemoRunning() { return isCurrentModDemoRunning; },
-      get kinaestheticAutoSubmitted() { return kinaestheticAutoSubmitted; },
-      get helperFingerLeft() { return helperFingerLeft; },
-      get helperFingerRight() { return helperFingerRight; },
-      get lastScoreboardPlayers() { return lastScoreboardPlayers; }
-    });
+      exposeKiraKilatGlobals();
     if (typeof syncPandaMascotImages === 'function') syncPandaMascotImages();
       playClick();
       if (screenName === 'arena') setAdaptiveBgmScene('arena');
@@ -21158,6 +21163,8 @@ ${hostName} menjemput anda berlawan ${rawModeName} sekarang!
       }
     };
     if (typeof syncPandaMascotImages === 'function') syncPandaMascotImages();
+  
+    exposeKiraKilatGlobals();
   </script>
 
   <script>

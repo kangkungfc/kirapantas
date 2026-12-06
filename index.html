@@ -401,7 +401,7 @@
             <div id="offline-saved-accounts-box" class="space-y-1"></div>
           </div>
           <span class="inline-block text-[9px] font-black text-amber-800 bg-amber-100/80 border border-amber-300 px-2.5 py-0.5 rounded-full tracking-wide">
-            Versi 2.3.40 • Fasa 7: Menu Utama 4-Zon Berpandu, Isyarat Bunyi Blip & Titik Langkah Semi-Anzan, serta Ganjaran Coin Bertingkat
+            Versi 2.3.41 • Susunan Aliran Semi-Anzan → Master Anzan & Penyelarasan Penuh Tahap Soalan Cabaran Kilat
           </span>
         </div>
 
@@ -723,11 +723,11 @@
           </div>
         </div>
 
-        <!-- ZON 2: JAMBATAN KEPANTASAN & BAYANGAN MINDA (PERALIHAN FIZIKAL -> MENTAL) -->
+        <!-- ZON 2: LATIHAN MENTAL BERPERINGKAT (SEMI-ANZAN -> MASTER ANZAN) -->
         <div class="space-y-2 pt-1">
           <div class="flex items-center justify-between px-1">
-            <span class="text-[11px] font-black uppercase tracking-wider text-amber-950">🌉 Zon 2: Jambatan Kepantasan & Bayangan Minda</span>
-            <span class="text-[10px] font-extrabold text-amber-800">Peralihan Mental</span>
+            <span class="text-[11px] font-black uppercase tracking-wider text-amber-950">🧠 Zon 2: Latihan Mental (Semi-Anzan → Master Anzan)</span>
+            <span class="text-[10px] font-extrabold text-amber-800">Langkah Demi Langkah</span>
           </div>
           <div class="grid grid-cols-1 gap-2.5">
             <button onclick="navTo('reflex')" class="bubbly-card bg-gradient-to-r from-fuchsia-500 via-pink-500 to-rose-500 border-4 border-rose-900 p-3 text-left text-white flex items-center justify-between gap-3">
@@ -735,7 +735,7 @@
                 <div class="w-11 h-11 rounded-2xl bg-white/25 flex items-center justify-center text-2xl shadow-inner flex-shrink-0">⚡</div>
                 <div class="min-w-0">
                   <div class="flex items-center gap-1.5">
-                    <span class="bg-amber-300 text-amber-950 text-[9px] font-black px-2 py-0.5 rounded-full">REFLEKS • 30 SAAT</span>
+                    <span class="bg-amber-300 text-amber-950 text-[9px] font-black px-2 py-0.5 rounded-full">LANGKAH 2A • REFLEKS 30s</span>
                   </div>
                   <div class="text-sm sm:text-base font-bold leading-tight truncate mt-0.5">Latihan Refleks Kawan 5 & 10</div>
                   <div class="text-[10.5px] font-bold text-pink-100 truncate">Asah tindak balas pantas pasangan nombor (&lt;0.8s)!</div>
@@ -749,7 +749,7 @@
                 <div class="w-11 h-11 rounded-2xl bg-white/25 flex items-center justify-center text-2xl shadow-inner flex-shrink-0">🌉</div>
                 <div class="min-w-0">
                   <div class="flex items-center gap-1.5">
-                    <span class="bg-white text-amber-950 text-[9px] font-black px-2 py-0.5 rounded-full">SKRIN KHAS • 2 MOD</span>
+                    <span class="bg-white text-amber-950 text-[9px] font-black px-2 py-0.5 rounded-full">LANGKAH 2B • JAMBATAN MENTAL</span>
                   </div>
                   <div class="text-sm sm:text-base font-bold leading-tight truncate mt-0.5">Hab Pra-Anzan & Semi-Anzan + Formula 5/10</div>
                   <div class="text-[10.5px] font-bold text-amber-100 truncate">3 Tangga Bayangan Minda • Bengkel Sentuhan Formula</div>
@@ -757,39 +757,45 @@
               </div>
               <span class="bg-white/25 px-3 py-1.5 rounded-xl text-xs font-black flex-shrink-0">Latih →</span>
             </button>
+
+            <button onclick="navTo('anzan')" class="bubbly-card bg-gradient-to-r from-rose-600 via-pink-600 to-red-600 border-4 border-rose-950 p-3.5 text-left text-white flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-12 h-12 rounded-2xl bg-white/25 flex items-center justify-center text-2xl shadow-inner flex-shrink-0">🧠</div>
+                <div class="min-w-0">
+                  <div class="flex items-center gap-1.5">
+                    <span class="bg-amber-300 text-amber-950 text-[9px] font-black px-2 py-0.5 rounded-full">LANGKAH 2C • MENTAL PENUH</span>
+                  </div>
+                  <div id="menu-title-anzan" class="text-sm sm:text-base font-bold leading-tight truncate mt-0.5">Akademi Master Anzan & Pecut</div>
+                  <div id="menu-sub-anzan" class="text-[10.5px] font-bold text-pink-100 truncate">Flash Anzan • Pecut Jari/Manik • Dikte Suara</div>
+                </div>
+              </div>
+              <span class="bg-white/25 px-3 py-1.5 rounded-xl text-xs font-black flex-shrink-0">Master →</span>
+            </button>
           </div>
         </div>
 
-        <!-- ZON 3: CABARAN MENTAL PENUH & PERTANDINGAN -->
+        <!-- ZON 3: UJIAN KELAJUAN & ARENA PERTANDINGAN -->
         <div class="space-y-2 pt-1">
           <div class="flex items-center justify-between px-1">
-            <span class="text-[11px] font-black uppercase tracking-wider text-indigo-950">🚀 Zon 3: Cabaran Mental Penuh & Pertandingan</span>
-            <span class="text-[10px] font-extrabold text-indigo-700">Tahap Juara</span>
+            <span class="text-[11px] font-black uppercase tracking-wider text-indigo-950">🏆 Zon 3: Ujian Kelajuan & Arena Pertandingan</span>
+            <span class="text-[10px] font-extrabold text-indigo-700">Uji Diri & Rakan</span>
           </div>
-          <div class="grid grid-cols-2 gap-3">
-            <button onclick="navTo('anzan')" class="bubbly-card bg-gradient-to-br from-rose-500 to-pink-600 border-4 border-rose-900 p-3.5 text-left text-white flex flex-col justify-between min-h-[126px]">
-              <div class="flex items-center justify-between">
-                <div class="w-11 h-11 rounded-2xl bg-white/25 flex items-center justify-center text-2xl shadow-inner">🧠</div>
-                <span class="bg-amber-300 text-amber-950 text-[9px] font-black px-2 py-0.5 rounded-full">MASTER</span>
+          <div class="grid grid-cols-1 gap-2.5">
+            <button onclick="navTo('quiz')" class="bubbly-card bg-gradient-to-r from-purple-600 to-indigo-700 border-4 border-indigo-950 p-3.5 text-left text-white flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-11 h-11 rounded-2xl bg-white/25 flex items-center justify-center text-2xl shadow-inner flex-shrink-0">⚡</div>
+                <div class="min-w-0">
+                  <div class="flex items-center gap-1.5">
+                    <span class="bg-amber-300 text-amber-950 text-[9px] font-black px-2 py-0.5 rounded-full">UJIAN NYAWA • IKUT TAHAP</span>
+                  </div>
+                  <div id="menu-title-quiz" class="text-sm sm:text-base font-bold leading-tight truncate mt-0.5">Cabaran Kilat</div>
+                  <div id="menu-sub-quiz" class="text-[10.5px] font-bold text-purple-100 truncate">Uji kepantasan mengikut tahap pilihan anda</div>
+                </div>
               </div>
-              <div>
-                <div id="menu-title-anzan" class="text-sm sm:text-base font-bold leading-tight">Akademi Anzan</div>
-                <div id="menu-sub-anzan" class="text-[10px] font-bold text-pink-100 mt-0.5">Flash, Pecut & Suara</div>
-              </div>
+              <span class="bg-white/25 px-3 py-1.5 rounded-xl text-xs font-black flex-shrink-0">Uji →</span>
             </button>
 
-            <button onclick="navTo('quiz')" class="bubbly-card bg-gradient-to-br from-purple-500 to-indigo-700 border-4 border-indigo-900 p-3.5 text-left text-white flex flex-col justify-between min-h-[126px]">
-              <div class="flex items-center justify-between">
-                <div class="w-11 h-11 rounded-2xl bg-white/25 flex items-center justify-center text-2xl shadow-inner">⚡</div>
-                <span class="bg-black/20 text-white text-[9px] font-black px-2 py-0.5 rounded-full">60 SAAT</span>
-              </div>
-              <div>
-                <div id="menu-title-quiz" class="text-sm sm:text-base font-bold leading-tight">Cabaran Kilat</div>
-                <div id="menu-sub-quiz" class="text-[10px] font-bold text-purple-100 mt-0.5">Uji kepantasan rawak</div>
-              </div>
-            </button>
-
-            <button onclick="navTo('arena')" class="col-span-2 bubbly-card bg-gradient-to-r from-violet-600 via-fuchsia-600 to-rose-600 border-4 border-purple-950 p-3.5 text-left text-white flex items-center justify-between gap-3 relative">
+            <button onclick="navTo('arena')" class="bubbly-card bg-gradient-to-r from-violet-600 via-fuchsia-600 to-rose-600 border-4 border-purple-950 p-3.5 text-left text-white flex items-center justify-between gap-3 relative">
               <div class="flex items-center gap-3 min-w-0">
                 <div class="w-12 h-12 rounded-2xl bg-white/25 flex items-center justify-center text-2xl shadow-inner flex-shrink-0">⚔️</div>
                 <div class="min-w-0">
@@ -1232,12 +1238,12 @@
             <span class="text-[10px] font-black bg-indigo-100 text-indigo-900 px-2 py-1 rounded-xl">🏆 Rekod: <span id="blitz-best-score">0</span></span>
           </div>
           <select id="blitz-difficulty" onchange="resetBlitzLivesAndStart()" class="w-full sm:w-auto sm:flex-1 min-w-0 text-xs font-black bg-white border-2 border-purple-300 rounded-xl px-2.5 py-1.5 text-purple-900">
-            <option value="jari_all" selected>🖐️ Jari Sahaja (Asas & Formula)</option>
-            <option value="basic">🖐️ Jari Asas Terus (0 - 99)</option>
-            <option value="friends">🖐️ Jari Formula 5, 10 & Gabungan</option>
-            <option value="all">🧮 Campur Semua (Jari & Sempoa)</option>
-            <option value="twodigit">🧮 Sempoa Dua Digit (10 - 99)</option>
-            <option value="hundreds">🧮 Sempoa Ratus & Ribu (>99)</option>
+            <option value="basic" selected>🖐️ Tahap 1: Jari Asas Terus (0 – 99)</option>
+            <option value="friends">🖐️ Tahap 2: Formula Kawan 5, 10 & Gabungan</option>
+            <option value="jari_all">🖐️ Tahap 3: Campur Semua Jari (0 – 99)</option>
+            <option value="twodigit">🧮 Tahap 4: Sempoa Dua Digit (10 – 99)</option>
+            <option value="hundreds">🧮 Tahap 5: Sempoa Ratus & Ribu (&gt;99)</option>
+            <option value="all">🏆 Tahap 6: Cabaran Master Semua Topik</option>
           </select>
         </div>
 
@@ -8334,17 +8340,37 @@
             : diff);
 
         if (mode === 'basic') {
-          tag = 'Asas Sa (1-9)';
-          const a = Math.floor(Math.random() * 8) + 1;
-          const b = Math.floor(Math.random() * (9 - a)) + 1;
-          if (Math.random() > 0.4) {
-            qText = `${a} + ${b} = ?`;
-            ans = a + b;
+          tag = '🖐️ Tahap 1: Jari Asas Terus (0–99)';
+          // Soalan terus pada jari (0-99) tanpa pinjaman formula (tiang Sa & Puluh serasi)
+          const useTwoDigits = Math.random() > 0.35;
+          if (useTwoDigits) {
+            const t1 = Math.floor(Math.random() * 7) + 1; // 1..7
+            const t2 = Math.floor(Math.random() * (9 - t1)) + 1; // t1+t2 <= 9
+            // Sa terus tanpa formula Kawan 5 atau Kawan 10:
+            const directAddPairs = [[1,2],[1,3],[2,2],[5,1],[5,2],[5,3],[5,4],[6,2],[6,3],[7,2]];
+            const [o1, o2] = directAddPairs[Math.floor(Math.random() * directAddPairs.length)];
+            const a = t1 * 10 + o1;
+            const b = t2 * 10 + o2;
+            if (Math.random() > 0.45) {
+              qText = `${a} + ${b} = ?`;
+              ans = a + b;
+            } else {
+              const big = (t1 + t2) * 10 + (o1 + o2);
+              const small = t2 * 10 + o2;
+              qText = `${big} − ${small} = ?`;
+              ans = big - small;
+            }
           } else {
-            const top = Math.max(a, b) + 1;
-            const sub = Math.min(a, b);
-            qText = `${top} - ${sub} = ?`;
-            ans = top - sub;
+            const directSingleAdd = [[1,2],[1,3],[2,2],[5,1],[5,2],[5,3],[5,4],[6,1],[6,3],[7,2]];
+            const [a, b] = directSingleAdd[Math.floor(Math.random() * directSingleAdd.length)];
+            if (Math.random() > 0.45) {
+              qText = `${a} + ${b} = ?`;
+              ans = a + b;
+            } else {
+              const top = a + b;
+              qText = `${top} − ${b} = ?`;
+              ans = a;
+            }
           }
         } else if (mode === 'friends') {
           const subKind = Math.floor(Math.random() * 3);
